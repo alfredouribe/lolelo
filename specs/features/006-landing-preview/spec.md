@@ -1,0 +1,49 @@
+# 006 — Landing y preview sin cuenta
+
+> Estado: **✅ Aprobada v0.1.0 (2026-11-16)** · Fase 1 · Dueños: FE (principal) + BE · Depende de 003, 004
+
+## Contexto y objetivo
+La landing explica el producto a streamers de LATAM y convierte: el visitante escribe su Riot ID y ve **sus** stats en un template real, sin registrarse. Luego un CTA lo lleva al login con Google. Incluye las páginas legales que Google OAuth y Riot exigen.
+
+## Historias de usuario
+- **US-006-1** Como visitante, quiero entender en 5 segundos qué hace el producto.
+- **US-006-2** Como visitante, quiero probar con mi Riot ID y ver cómo quedaría mi overlay.
+- **US-006-3** Como visitante convencido, quiero crear mi cuenta y conservar lo que probé.
+
+## Criterios de aceptación
+- **AC-006-01** *Given* `home`, *Then* se muestra: hero (titular, subtítulo, CTA "Entrar con Google"), formulario "Pruébalo con tu cuenta", galería de los 4 templates renderizados con `sampleVariables`, sección de diferenciadores (templates minimalistas, modo código *próximamente*, stats de sesión *próximamente*), FAQ breve (¿cómo lo pongo en OBS?, ¿es gratis?, ¿es oficial de Riot?) y footer con aviso legal de Riot y enlaces a `legal.terms` / `legal.privacy`.
+- **AC-006-02** *Given* el formulario de prueba, *Then* tiene Riot ID (un solo campo `Nombre#TAG`, parseado con `parseRiotId` de 002), plataforma (`platforms`, default `defaultPlatform` = LA1), cola y template (default `card`).
+- **AC-006-03** *When* envía, *Then* POST `try.preview` (JSON, `TryPreviewRequestData`, con CSRF del dominio principal) y muestra el template elegido con `TryPreviewResponseData.variables` y `config`; el visitante puede cambiar de template sin nuevo request (solo cambia `templateSlug` y `config` = `defaultConfig` del template, del lado cliente).
+- **AC-006-04** Backend de `try.preview`: resuelve Riot ID (cache 10 min por Riot ID+plataforma), obtiene league-v4 + summoner-v4 **síncronamente** con timeout total de 6 s, calcula variables sin racha (`streak = 0`, sin match-v5 para ahorrar cupo) y **no persiste** nada en DB. Resultado cacheado 5 min por puuid+cola.
+- **AC-006-05** Errores: 404 → "No encontramos {riotId} en {plataforma}"; 422 → errores por campo; 429 propio → "Hiciste muchas pruebas, espera {retryAfter} s"; 503 → "Riot no responde, intenta en un momento". El formulario conserva lo escrito.
+- **AC-006-06** Rate limit `try-preview`: 5/min y 30/día por IP (contract.md).
+- **AC-006-07** Tras ver la preview, CTA "Crear mi widget con esta cuenta" → guarda `{riotId, platform, queue, templateSlug}` en `sessionStorage` y navega a `auth.google.redirect`. Tras el login, si existe ese borrador, el dashboard ofrece "Continuar donde quedaste" (prellena el formulario de vinculación de 002 y luego el editor de 004). *Nada se crea automáticamente.*
+- **AC-006-08** Usuario ya autenticado en `home` → el CTA principal cambia a "Ir a mi panel".
+- **AC-006-09** SEO básico: `<title>`, meta description, Open Graph (imagen estática), `lang="es"`. Lighthouse ≥ 90 en Performance y Accessibility (móvil).
+- **AC-006-10** `legal.terms` y `legal.privacy`: páginas estáticas en español con el contenido provisto por producto; la de privacidad describe los datos de Google que guardamos (C-PRIV-1) y cómo borrar la cuenta.
+- **AC-006-11** Aviso legal de Riot en el footer de todas las páginas del dominio principal (texto exacto requerido por las políticas de Riot, en es/en).
+- **AC-006-12** Estados del formulario: enviando (botón con spinner, inputs deshabilitados), error (mensaje bajo el campo o banner), éxito (preview con animación de entrada respetando `prefers-reduced-motion`).
+
+## Reglas de negocio
+- **BR-006-1** La preview nunca expone puuid ni ids (C-SEC-3) — el DTO solo tiene `WidgetVariablesData` + config.
+- **BR-006-2** La preview no crea filas ni dispara `SyncRiotAccountJob`.
+- **BR-006-3** Las llamadas de la landing cuentan contra el mismo `RiotRateLimiter`; si el cupo está bajo (< 20 % de la ventana), `try.preview` responde 503 `RIOT_RATE_LIMITED` para priorizar widgets de usuarios.
+
+## Casos borde y errores
+- Riot ID sin `#` → error en el campo antes de enviar.
+- Cuenta sin rango en la cola elegida → se muestra el template con "Sin clasificar" y sugerencia "Prueba con la otra cola".
+- Bots/scrapers → rate limit; *Q-006-1* sobre captcha.
+- JS deshabilitado → la landing es legible (Inertia requiere JS; aceptado: contenido estático principal con `<noscript>`).
+
+## Fuera de alcance
+Blog, pricing (Fase 3), versión en inglés de la landing (i18n preparado, contenido después), galería comunitaria.
+
+## Dependencias
+- 001 (botón login), 003 (`RiotClient`, `VariablesBuilder`, limiter), 004 (componentes de templates).
+- Contrato: `LandingPageData`, `TryPreviewRequestData`, `TryPreviewResponseData`, `ErrorData`, `PlatformOptionData`, `TemplateSummaryData`.
+- Rutas: `home`, `try.preview`, `legal.terms`, `legal.privacy`.
+
+## Preguntas abiertas
+- **Q-006-1** ¿Agregar Cloudflare Turnstile al formulario de prueba desde el inicio? *Propuesta: no en MVP; activarlo si se detecta abuso.* **→ Resuelta 2026-11-16: se acepta la propuesta.**
+- **Q-006-2** Copy final, nombre del producto y textos legales: los provee producto. **→ Pendiente de producto (no bloquea la implementación).**
+- **Q-006-3** ¿Mostrar un contador social ("X streamers ya lo usan")? *Propuesta: después del lanzamiento.* **→ Resuelta 2026-11-16: se acepta la propuesta.**

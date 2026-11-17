@@ -1,0 +1,64 @@
+# 003 — Sincronización de datos de Riot
+
+> Estado: **✅ Aprobada v0.1.0 (2026-11-16)** · Fase 1 · Dueño: BE (FE solo consume `riot-accounts.variables` y el botón "Actualizar")
+
+## Contexto y objetivo
+Los widgets muestran rango, LP, W/L, winrate y racha casi en tiempo real, sin que el navegador toque la Riot API y sin exceder los límites de la API key. Esta feature define el cliente Riot, el rate limiter, los jobs, la caché y el cálculo de variables.
+
+## Historias de usuario
+- **US-003-1** Como streamer, quiero que mi widget refleje mi LP poco después de terminar una partida.
+- **US-003-2** Como streamer, quiero forzar una actualización si veo datos viejos.
+- **US-003-3** Como operador, quiero que la app nunca sea baneada por exceder los límites de Riot.
+
+## Criterios de aceptación
+- **AC-003-01** *Given* una cuenta Riot, *When* corre `SyncRiotAccountJob`, *Then* se consultan: summoner-v4 by-puuid (nivel, ícono), account-v1 by-puuid (Riot ID actual, BR-002-6), league-v4 entries by-puuid (ambas colas), y match-v5 ids by-puuid para cada cola con `count=20` desde la última partida conocida; solo se descargan los detalles de matches nuevos.
+- **AC-003-02** *Given* el resultado del sync, *Then* se inserta un `rank_snapshot` por cola **solo si** cambió `(tier, division, lp, wins, losses)`, se insertan `match_results` nuevos, se actualiza `last_synced_at`, se limpia `last_sync_error`, y se escribe en Redis `stats:{puuid}:{queue}` para ambas colas con `fresh_until = now + TTL`.
+- **AC-003-03** *Given* que la cuenta tuvo una vista de widget en los últimos 5 min (`widgets.last_viewed_at`), *Then* TTL = 60 s; si no, TTL = 10 min. Ambos en `config/riot.php`.
+- **AC-003-04** *Given* un lector (render 005, preview 004) pide variables, *When* la entrada de caché está fresca, *Then* se devuelve con `status = ok`; *When* está vencida, *Then* se devuelve igual con `status = stale` y se despacha el sync (deduplicado); *When* no existe, *Then* `status = pending`, `variables = null` y se despacha el sync.
+- **AC-003-05** `SyncRiotAccountJob` es `ShouldBeUnique` por puuid (lock 120 s): N widgets/lectores simultáneos producen un solo sync.
+- **AC-003-06** *Given* Riot responde 429, *Then* el rate limiter respeta `Retry-After`, el job se libera (`release`) con ese delay, y la caché anterior se sigue sirviendo como `stale`.
+- **AC-003-07** *Given* Riot responde 5xx / timeout (5 s), *Then* 3 reintentos con backoff (10 s, 30 s, 60 s); al agotarlos se guarda `last_sync_error = RIOT_UNAVAILABLE`. Si no hay caché previa, los lectores reciben `status = unavailable`.
+- **AC-003-08** *Given* summoner-v4/account-v1 responde 404 para un PUUID guardado, *Then* `last_sync_error = RIOT_ACCOUNT_NOT_FOUND`, no se reintenta, y el dashboard lo muestra en la tarjeta de la cuenta.
+- **AC-003-09** El rate limiter central limita **por app** (lee `X-App-Rate-Limit`, p. ej. `20:1,100:120`) y **por método** (`X-Method-Rate-Limit`) por plataforma/región, usando Redis. Antes de cada llamada reserva cupo; si no hay, lanza `RiotRateLimited` con el tiempo de espera (el job se libera, el request síncrono responde error).
+- **AC-003-10** *Given* un usuario pulsa "Actualizar" en una cuenta, *When* POST `riot-accounts.sync`, *Then* se despacha el sync ignorando `fresh_until` (sigue deduplicado), flash "Actualizando…"; máx 1/min por cuenta (limiter `riot-sync`).
+- **AC-003-11** *Given* GET `riot-accounts.variables?queue=X&locale=Y` de una cuenta propia, *Then* responde `VariablesPreviewData` según AC-003-04 sin actualizar `last_viewed_at`.
+- **AC-003-12** Cálculos (backend):
+  - `games = wins + losses`; `winrate = round(wins / games * 100, 1)` o null si games = 0.
+  - `streak`: recorrer `match_results` de la cola por `played_at` desc excluyendo `remake`; contar consecutivos del mismo resultado; positivo si victorias, negativo si derrotas; 0 si no hay partidas.
+  - `rank_label`: `"{tier} {division}"` traducido; Master/Grandmaster/Challenger sin división; null tier → "Sin clasificar".
+  - `queue_label`: "Solo/Dúo" / "Flexible" (es), "Solo/Duo" / "Flex" (en).
+  - `icon_url`: Data Dragon con versión cacheada; `emblem_url`: CommunityDragon por tier.
+  - `session_*`: null (Fase 2).
+- **AC-003-13** Data Dragon: la versión actual (`/api/versions.json`, primer elemento) se cachea 6 h (`ddragon:version`); si falla se usa la última conocida o `config('riot.ddragon_fallback_version')`.
+- **AC-003-14** La API key nunca aparece en logs ni excepciones (header redactado). Test explícito.
+- **AC-003-15** Job programado diario `PruneRiotDataJob`: snapshots > 90 días (conservando el último por cuenta+cola) y `match_results` más allá de 100 por cuenta+cola.
+
+## Reglas de negocio
+- **BR-003-1** La caché se indexa por **puuid**, no por `riot_account_id` (D-07): la misma cuenta vinculada por varios usuarios comparte caché y sync. Los snapshots/match_results se guardan para cada `riot_account` vinculada (escritura barata) — *alternativa a evaluar: tablas por puuid*.
+- **BR-003-2** Las variables en caché se guardan sin localizar (tier/division crudos); `rank_label`/`queue_label` se calculan al leer según el locale pedido.
+- **BR-003-3** Ninguna lectura pública espera a la Riot API (C-PERF-3).
+- **BR-003-4** CI nunca llama a la API real: `RiotClient` es una interfaz con `HttpRiotClient` y `FakeRiotClient`.
+
+## Casos borde y errores
+- Cuenta sin entrada en league-v4 para una cola → variables con tier null, wins/losses 0.
+- Remakes → `remake = true`, no cuentan para racha.
+- Partidas de otras colas (ARAM, normales) → no se descargan (filtro `queue` en match-v5 ids).
+- Cambio de temporada (reset de rango) → snapshot nuevo con tier null o colocación; racha sigue basada en partidas.
+- Cuenta renombrada → se actualiza Riot ID en `riot_accounts` y en caché.
+- Riot devuelve un tier desconocido (nuevo tier futuro) → log error, se trata como sin clasificar hasta CR.
+- Cientos de widgets activos de la misma cuenta → un solo sync por TTL.
+- Dev key (20 req/s, 100 req/2 min) → con ~6 llamadas por sync, ~16 syncs / 2 min. **Production key obligatoria antes del lanzamiento.**
+
+## Fuera de alcance
+Historial de partidas en widget, mastery, campeón más jugado (Fase 3), LP por partida (la API no lo da), sesiones (010), webhooks/push.
+
+## Dependencias
+- Ninguna feature previa (el cliente base se adelanta en 002).
+- Contrato: `WidgetVariablesData`, `VariablesPreviewData`, `VariablesPreviewQueryData`, `ErrorCode`.
+- Rutas: `riot-accounts.sync`, `riot-accounts.variables`.
+- Externo: Riot Developer Portal (key de desarrollo → production key).
+
+## Preguntas abiertas
+- **Q-003-1** ¿Cuál es el límite real de la production key que obtendremos? Define cuántas cuentas activas soportamos (dimensionar). **→ Pendiente de producto (no bloquea la implementación).**
+- **Q-003-2** ¿Snapshots/match_results por `riot_account` (duplica filas si varios usuarios vinculan la misma cuenta) o por `puuid` (tabla `riot_players`)? *Propuesta Fase 1: por riot_account, simple; revisar en Fase 3.* **→ Resuelta 2026-11-16: se acepta la propuesta.**
+- **Q-003-3** ¿Usar el `hotStreak` de league-v4 como respaldo si match-v5 falla? *Propuesta: no; streak = último valor conocido.* **→ Resuelta 2026-11-16: se acepta la propuesta.**

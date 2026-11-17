@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Data\Riot;
+
+use App\Data\Enums\Platform;
+use Spatie\LaravelData\Attributes\Validation\Max;
+use Spatie\LaravelData\Attributes\Validation\Min;
+use Spatie\LaravelData\Attributes\Validation\Regex;
+use Spatie\LaravelData\Data;
+
+/**
+ * Request for POST /riot-accounts (riot-accounts.store).
+ * The backend trims both parts and strips a leading "#" from tagLine before validating.
+ */
+final class LinkRiotAccountData extends Data
+{
+    public function __construct(
+        #[Min(3), Max(16)]
+        public string $gameName,
+        #[Regex('/^[\p{L}\p{N}]{2,5}$/u')]
+        public string $tagLine,
+        public Platform $platform,
+    ) {}
+}
