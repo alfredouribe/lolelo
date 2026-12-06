@@ -46,3 +46,6 @@ Textos de UI en `resources/js/i18n/{es,en}.ts` (clave → string) con un helper 
 
 ## D-15 — Ziggy para rutas en el frontend
 `tightenco/ziggy` expone las rutas nombradas al frontend (`route('widgets.edit', id)`), evitando URLs hardcodeadas. Es la convención de los starter kits de Laravel + Inertia.
+
+## D-16 — Redis vía `predis` (✅ 2026-11-16, Fase 0)
+El PHP de Laragon no trae la extensión `phpredis`; usamos `predis/predis ^3.5` (misma versión que Prixma) con `REDIS_CLIENT=predis`. Producción puede cambiar a `phpredis` solo con la variable de entorno. Redis es caché + colas + locks (`ShouldBeUnique`) según C-PERF-3; en local hay que arrancarlo desde Laragon (Menú → Redis).

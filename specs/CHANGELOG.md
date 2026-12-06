@@ -15,9 +15,9 @@ Aprobado por el dueño del producto el 2026-11-16 (redactado el 2026-11-15): con
 ### Añadido
 - Constitución, glosario, modelo de datos, decisiones de arquitectura.
 - Specs completas (spec/plan/tasks) de 001–006; borradores de 007–010 y backlog de Fase 3.
-- Contrato de Fase 1 (`contract.md`), DTOs en `app/Data/`, enums en `app/Data/Enums/`, fixtures en `app/Data/Fixtures/`, tipos TS generados en `resources/js/types/generated.d.ts`.
+- Contrato de Fase 1 (`contract.md`), DTOs en `app/Data/`, enums en `app/Data/Enums/`, fixtures en `app/Data/Fixtures/`, tipos TS generados en `resources/js/types/generated.ts`.
 
-### Desviaciones respecto al brief original (a aprobar)
+### Desviaciones respecto al brief original (aprobadas)
 - **Nueva tabla `match_results`** (003) para calcular rachas y, en Fase 2, sesiones. La Riot API no da rachas (solo `hotStreak` booleano).
 - **`riot_accounts`**: unicidad `(user_id, puuid)` en lugar de "puuid único por plataforma" (ver D-07). Nuevas columnas `verification_requested_at`, `profile_icon_id` renombrado de `summoner_icon_id` (nombre que usa Riot). `region` se deriva de `platform` pero se persiste por conveniencia.
 - **`templates.html` / `templates.css` nullable** en Fase 1: los templates de sistema son componentes del entry `render` (D-04).

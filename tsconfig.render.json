@@ -1,0 +1,17 @@
+{
+  // Type-checks the render entry point against Preact. Deliberately NOT named tsconfig.json
+  // and NOT inside resources/js/render: esbuild applies the nearest tsconfig.json to every
+  // importer, and templates must compile as React when the dashboard imports them (D-04).
+  // In the render build, @preact/preset-vite swaps react → preact/compat (D-05).
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "jsxImportSource": "preact",
+    "paths": {
+      "@/*": ["resources/js/*"],
+      "react": ["node_modules/preact/compat"],
+      "react-dom": ["node_modules/preact/compat"]
+    }
+  },
+  "include": ["resources/js/render/main.tsx", "resources/js/vite-env.d.ts"],
+  "exclude": []
+}

@@ -1,0 +1,2 @@
+# /etc/cron.d/lolelo  (C-OPS-1) — Laravel scheduler, every minute.
+* * * * * www-data cd /var/www/lolelo && php artisan schedule:run >> /dev/null 2>&1

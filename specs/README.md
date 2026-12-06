@@ -36,7 +36,7 @@ Columnas: **S** spec · **P** plan · **T** tasks escritos — **Apr** aprobada 
 
 | # | Feature | Fase | Estado | S | P | T | Apr | BE | FE | Tests | DoD | Tareas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 000 | [foundations](features/000-foundations/tasks.md) | 0 | 🚧 En implementación | — | — | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 6/15 |
+| 000 | [foundations](features/000-foundations/tasks.md) | 0 | 🏁 Terminada | — | — | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | 15/15 |
 | 001 | [auth-google](features/001-auth-google/spec.md) | 1 | ✅ Aprobada | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 0/19 |
 | 002 | [riot-account-link](features/002-riot-account-link/spec.md) | 1 | ✅ Aprobada | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 0/20 |
 | 003 | [riot-data-sync](features/003-riot-data-sync/spec.md) | 1 | ✅ Aprobada | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 0/22 |
@@ -52,8 +52,8 @@ Columnas: **S** spec · **P** plan · **T** tasks escritos — **Apr** aprobada 
 ### Próximo paso
 
 1. ~~Dueño del producto: aprobar documentos base + 001–006.~~ ✅ Aprobado 2026-11-16.
-2. **Orquestador:** terminar las 9 tareas pendientes de [000-foundations](features/000-foundations/tasks.md).
-3. Implementar 001 → 006 en orden.
+2. ~~Orquestador: Fase 0 (000-foundations).~~ 🏁 Terminada 2026-11-16.
+3. **Siguiente:** feature 001 (auth-google) — requiere `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` para probar contra Google real (en modo stub no hacen falta).
 
 ## Proceso
 

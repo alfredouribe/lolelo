@@ -33,7 +33,7 @@
 ## 4. Contrato y tipos
 
 - **C-CON-1** Props de páginas Inertia y respuestas JSON son **DTOs de `spatie/laravel-data`** en `app/Data/`. Los controllers nunca devuelven modelos Eloquent crudos.
-- **C-CON-2** Los tipos TS se **generan** (`php artisan typescript:transform`) en `resources/js/types/generated.d.ts`. Prohibido escribir a mano un tipo que exista como DTO. CI falla si los tipos generados no están al día.
+- **C-CON-2** Los tipos TS se **generan** (`php artisan typescript:transform`) en `resources/js/types/generated.ts`. Prohibido escribir a mano un tipo que exista como DTO. CI falla si los tipos generados no están al día.
 - **C-CON-3** Convención de nombres en JSON/props: `camelCase`. **Única excepción**: `WidgetVariablesData`, cuyas claves son `snake_case` porque son la API pública del motor de templates (`{{session_wins}}`).
 - **C-CON-4** Fechas en JSON: ISO 8601 en UTC (`2026-11-15T18:30:00Z`).
 - **C-CON-5** El contrato se versiona con SemVer (`specs/CHANGELOG.md`). Campo nuevo opcional = minor; quitar/renombrar/cambiar tipo = major (requiere CR).

@@ -56,6 +56,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Render domain & stubs (specs/decisions.md D-10, D-14)
+    |--------------------------------------------------------------------------
+    |
+    | render_domain: host that serves public widgets (/w/{token}); no session.
+    | stubs: answer every contract route with fixtures (never in production).
+    |
+    */
+
+    'render_domain' => env('RENDER_DOMAIN', 'render.lolelo.test'),
+
+    'stubs' => (bool) env('APP_STUBS', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
     |

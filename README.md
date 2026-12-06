@@ -1,9 +1,9 @@
 # lolelo
 
-Widgets de estadísticas de League of Legends para streams (Browser Source de OBS/Streamlabs). Laravel 12 + PHP 8.3, desarrollado con **Spec-Driven Development**: nada se implementa sin una spec aprobada en [`specs/`](specs/).
+Widgets de estadísticas de League of Legends para streams (Browser Source de OBS/Streamlabs). Laravel 12 + PHP 8.3 + Inertia 2 + React 19, desarrollado con **Spec-Driven Development**: nada se implementa sin una spec aprobada en [`specs/`](specs/).
 
 > **Estado del proyecto:** ver el [tablero de estado](specs/README.md#tablero-de-estado).
-> Hoy el repo es el **esqueleto de Fase 0**: Laravel + DTOs del contrato (`app/Data/`) + tipos TS generados. Todavía no hay Inertia/React, PostgreSQL, Redis ni Docker (están en [000-foundations](specs/features/000-foundations/tasks.md)).
+> Fase 0 terminada: contrato v0.1.0 aprobado, herramientas listas y **modo stub** con todas las rutas del contrato. Las features (001–006) aún no están implementadas: lo que ves en el navegador son datos de ejemplo.
 
 ---
 
@@ -11,11 +11,13 @@ Widgets de estadísticas de League of Legends para streams (Browser Source de OB
 
 | Herramienta | Versión | En Laragon |
 |---|---|---|
-| PHP | 8.3 (extensiones: `pdo_sqlite`, `mbstring`, `openssl`, `fileinfo`) | `C:\laragon\bin\php\php-8.3.30-Win32-vs16-x64` |
+| PHP | 8.3 (`pdo_mysql`, `pdo_sqlite`, `mbstring`, `intl`) | `C:\laragon\bin\php\php-8.3.30-Win32-vs16-x64` |
 | Composer | 2.x | `C:\laragon\bin\composer` |
 | Node.js | 20.19+ o 22.12+ (lo pide Vite 7) | `C:\laragon\bin\nodejs` |
+| MySQL | 8.x | Laragon trae 8.4 (usuario `root`, sin contraseña) |
+| Redis | opcional en local | Laragon: Menú → Redis → Start |
 
-Abre la **terminal de Laragon** (botón *Terminal*): ya trae `php`, `composer` y `node` en el PATH. En otra terminal (PowerShell, Git Bash, VS Code) agrégalos antes:
+Abre la **terminal de Laragon** (botón *Terminal*): ya trae `php`, `composer` y `node` en el PATH. En otra terminal agrégalos antes:
 
 ```powershell
 # PowerShell
@@ -27,65 +29,62 @@ $env:PATH = "C:\laragon\bin\php\php-8.3.30-Win32-vs16-x64;C:\laragon\bin\compose
 export PATH="/c/laragon/bin/php/php-8.3.30-Win32-vs16-x64:/c/laragon/bin/composer:$PATH"
 ```
 
-Comprueba con `php -v` (debe decir 8.3.x) y `composer -V`.
-
 ---
 
 ## Instalación (primera vez)
 
-```bash
-composer setup
-```
-
-Ese script hace todo:
-
-1. `composer install`
-2. Copia `.env.example` → `.env` (si no existe)
-3. `php artisan key:generate`
-4. `php artisan migrate --force` (SQLite en `database/database.sqlite`)
-5. `npm install` + `npm run build`
-
-<details>
-<summary>Paso a paso manual (si algo falla)</summary>
-
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate
-npm install
-npm run build
-```
-
-Si `migrate` se queja de que no existe la base de datos, crea el archivo vacío `database/database.sqlite` y vuelve a correrlo.
-</details>
+1. En Laragon: **Start All** (arranca MySQL).
+2. Crea la base de datos `lolelo` (HeidiSQL desde Laragon, o):
+   ```bash
+   php -r "(new PDO('mysql:host=127.0.0.1','root',''))->exec('CREATE DATABASE IF NOT EXISTS lolelo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');"
+   ```
+3. Instala todo:
+   ```bash
+   composer setup
+   ```
+   Hace: `composer install` → copia `.env.example` a `.env` → `key:generate` → `migrate` → `npm install` → `npm run build`.
+4. **Sin Redis corriendo**, edita `.env`: `CACHE_STORE=database` y `QUEUE_CONNECTION=database`.
+5. Para el dominio de widgets, agrega al archivo `C:\Windows\System32\drivers\etc\hosts` (como administrador):
+   ```
+   127.0.0.1 render.lolelo.test
+   ```
+   (Laragon ya crea `lolelo.test` automáticamente.)
 
 ---
 
 ## Correr en local
 
-### Opción A — `composer dev` (recomendada)
+### Opción A — Virtual host de Laragon (recomendada)
+
+Con Laragon iniciado, la app vive en **<http://lolelo.test>** (`APP_URL=http://lolelo.test` en `.env`). Para hot reload de JS/CSS:
+
+```bash
+npm run dev   # levanta los dos servidores de Vite: app (5173) y render (5174)
+```
+
+Sin `npm run dev` se usan los assets compilados de `npm run build`.
+
+### Opción B — `composer dev`
 
 ```bash
 composer dev
 ```
 
-Levanta en paralelo, con logs de colores en una sola terminal:
+Levanta en una sola terminal: `php artisan serve` (<http://localhost:8000>), `queue:listen`, `pail` (logs en vivo) y los dos Vite. `Ctrl+C` detiene todo. Con esta opción usa `APP_URL=http://localhost:8000`.
 
-| Proceso | Qué hace |
+### Modo stub (`APP_STUBS=true`, viene así en `.env.example`)
+
+Todas las rutas del [contrato](specs/contract.md) responden con datos de ejemplo de `app/Data/Fixtures/`, sin Google ni Riot:
+
+| URL | Qué ves |
 |---|---|
-| `server` | `php artisan serve` → <http://localhost:8000> |
-| `queue` | `php artisan queue:listen` (jobs en la tabla `jobs`) |
-| `logs` | `php artisan pail` (logs en vivo) |
-| `vite` | `npm run dev` (hot reload de CSS/JS) |
+| `/` | Landing |
+| `/auth/google/redirect` | "Login" directo con el usuario de ejemplo → dashboard |
+| `/dashboard` · `/dashboard?empty=1` | Dashboard con widgets / vacío |
+| `/riot-accounts` · `/profile` · `/widgets/create` | Resto de páginas |
+| `http://render.lolelo.test/w/Xk3pQ9vLm2Rt7Yw8Za1Bc4De5Fg6Hj0N` | Widget público (`?status=stale\|pending\|unavailable\|disabled`) |
 
-`Ctrl+C` detiene todo.
-
-### Opción B — Virtual host de Laragon
-
-1. En Laragon: *Start All* (Laragon crea `http://lolelo.test` apuntando a `public/`).
-2. En `.env`: `APP_URL=http://lolelo.test`.
-3. Para hot reload de assets: `npm run dev` en otra terminal. Sin eso, usa los assets compilados de `npm run build`.
+Las páginas que aún no existen en `resources/js/Pages/` muestran un marcador con el nombre de la página y sus props. Todos los interruptores están en la cabecera de [routes/stubs.php](routes/stubs.php). El modo stub nunca se activa con `APP_ENV=production`.
 
 Comprobación rápida: `GET /up` responde `200` si la app está viva.
 
@@ -93,13 +92,18 @@ Comprobación rápida: `GET /up` responde `200` si la app está viva.
 
 ## Tests y calidad
 
-```bash
-composer test          # = php artisan config:clear + php artisan test (PHPUnit 11)
-vendor/bin/pint        # formatea PHP (preset laravel)
-vendor/bin/pint --test # solo verifica, sin modificar
-```
+| Comando | Qué hace |
+|---|---|
+| `vendor/bin/pest` | Tests backend (Unit, Feature, Contract) — SQLite en memoria |
+| `vendor/bin/phpstan analyse` | Larastan nivel 6 |
+| `vendor/bin/pint` | Formatea PHP (`--test` solo verifica) |
+| `npm test` | Vitest |
+| `npm run typecheck` | `tsc` del entry app (React) y del entry render (Preact) |
+| `npm run lint` · `npm run format` | ESLint · Prettier |
+| `npm run test:e2e` | Playwright en modo stub (primera vez: `npx playwright install chromium`) |
+| `npm run build && npm run size` | Compila y verifica que el widget pese < 60 KB gz |
 
-> La constitución exige Pest + Larastan; se instalan en Fase 0 (aún pendiente).
+CI (`.github/workflows/ci.yml`) corre todo lo anterior, Pest también contra MySQL 8, y falla si los tipos TS generados no están al día.
 
 ---
 
@@ -111,30 +115,26 @@ Los DTOs de `app/Data/` son el contrato entre backend y frontend. Los tipos TS *
 php artisan typescript:transform   # → resources/js/types/generated.ts
 ```
 
-Córrelo siempre que cambie algo en `app/Data/` y commitea el resultado (CI fallará si `resources/js/types` no está al día).
-
----
-
-## Comandos útiles
-
-| Comando | Para qué |
-|---|---|
-| `php artisan migrate:fresh` | Borra y recrea la BD local |
-| `php artisan optimize:clear` | Limpia cachés de config, rutas y vistas |
-| `php artisan about` | Versiones y configuración actual |
-| `npm run build` | Compila assets para producción en `public/build/` |
+Córrelo cada vez que cambie algo en `app/Data/` y commitea el resultado. En tests, `assertInertiaPropsMatch(DTO::class)` y `assertJsonMatchesDto(DTO::class)` verifican que una respuesta cumple su DTO.
 
 ---
 
 ## Estructura
 
 ```
-app/Data/             DTOs del contrato, Enums/ y Fixtures/ (solo los edita el orquestador)
-resources/js/types/   Tipos TS generados (no editar a mano)
-specs/                Fuente de verdad: constitución, contrato, modelo de datos, features
-  README.md           Índice + tablero de estado + proceso SDD
-  features/NNN-*/     spec.md · plan.md · tasks.md por feature
+app/Data/                DTOs del contrato, Enums/ y Fixtures/ (solo los edita el orquestador)
+routes/stubs.php         Rutas del contrato con fixtures (APP_STUBS=true)
+resources/js/app.tsx     Entry `app`: Inertia + React (dashboard, editor, landing)
+resources/js/Pages/      Páginas Inertia (las que faltan → _Placeholder.tsx)
+resources/js/render/     Entry `render`: widget público para OBS, build aparte con Preact
+resources/js/types/      Tipos TS generados (no editar a mano)
+tests/Contract/          Tests de contrato (rutas ↔ DTOs)
+tests/Support/           Aserciones de contrato
+deploy/                  deploy.sh + plantillas Nginx / Supervisor / cron
+specs/                   Fuente de verdad: constitución, contrato, modelo de datos, features
 ```
+
+Builds: `vite.config.ts` (app) y `vite.render.config.ts` (render → `public/build-render`). **No** agregues un `tsconfig.json` dentro de `resources/js/render/` (ver [000-foundations](specs/features/000-foundations/tasks.md)).
 
 ## Cómo se trabaja (SDD)
 
@@ -142,3 +142,7 @@ specs/                Fuente de verdad: constitución, contrato, modelo de datos
 2. Solo se implementan specs en estado **✅ Aprobada** del [tablero](specs/README.md#tablero-de-estado).
 3. Cambios al contrato → Change Request en [`specs/change-requests/`](specs/change-requests/).
 4. Código, commits y ramas en inglés (`feat/NNN-nombre`, Conventional Commits). Specs y UI en español.
+
+## Deploy
+
+Un VPS (Nginx + PHP-FPM + MySQL 8 + Redis, C-OPS-1). Plantillas en [`deploy/`](deploy/); en el servidor: `./deploy/deploy.sh main`.
