@@ -1,0 +1,217 @@
+[
+  {
+    "name": "upper",
+    "template": "{{ rank_label | upper }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "PLATINO II"
+  },
+  {
+    "name": "lower",
+    "template": "{{ tier | lower }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "platinum"
+  },
+  {
+    "name": "default on null",
+    "template": "{{ lp | default:\"–\" }}",
+    "variables": "unranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "–"
+  },
+  {
+    "name": "default not used",
+    "template": "{{ lp | default:\"–\" }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "57"
+  },
+  {
+    "name": "default with escaped quotes",
+    "template": "{{ lp | default:\"\\\"x\\\"\" }}",
+    "variables": "unranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "&quot;x&quot;"
+  },
+  {
+    "name": "number en",
+    "template": "{{ lp | number }}",
+    "variables": "ranked",
+    "locale": "en",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "lp": 1184
+    },
+    "html": "1,184"
+  },
+  {
+    "name": "number es",
+    "template": "{{ lp | number }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "lp": 1184
+    },
+    "html": "1 184"
+  },
+  {
+    "name": "number small",
+    "template": "{{ lp | number }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "57"
+  },
+  {
+    "name": "percent",
+    "template": "{{ winrate | percent }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "55%"
+  },
+  {
+    "name": "percent one decimal",
+    "template": "{{ winrate | percent:1 }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "55.0%"
+  },
+  {
+    "name": "percent rounds",
+    "template": "{{ winrate | percent }}",
+    "variables": "master",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "53%"
+  },
+  {
+    "name": "percent of null then default",
+    "template": "{{ winrate | percent | default:\"–\" }}",
+    "variables": "unranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "–"
+  },
+  {
+    "name": "signed positive",
+    "template": "{{ session_lp_delta | signed }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "session_lp_delta": 24
+    },
+    "html": "+24"
+  },
+  {
+    "name": "signed negative uses the minus sign",
+    "template": "{{ session_lp_delta | signed }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "session_lp_delta": -3
+    },
+    "html": "−3"
+  },
+  {
+    "name": "signed zero",
+    "template": "{{ session_lp_delta | signed }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "session_lp_delta": 0
+    },
+    "html": "0"
+  },
+  {
+    "name": "abs",
+    "template": "{{ streak | abs }}",
+    "variables": "master",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "2"
+  },
+  {
+    "name": "chain abs then signed",
+    "template": "{{ streak | abs | signed }}",
+    "variables": "master",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "+2"
+  },
+  {
+    "name": "time ago minutes es",
+    "template": "{{ updated_at | time_ago }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "hace 5 min"
+  },
+  {
+    "name": "time ago minutes en",
+    "template": "{{ updated_at | time_ago }}",
+    "variables": "ranked",
+    "locale": "en",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "5 min ago"
+  },
+  {
+    "name": "time ago just now",
+    "template": "{{ updated_at | time_ago }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:30:30Z",
+    "html": "hace un momento"
+  },
+  {
+    "name": "time ago hours",
+    "template": "{{ updated_at | time_ago }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T21:30:00Z",
+    "html": "hace 3 h"
+  },
+  {
+    "name": "time ago days",
+    "template": "{{ updated_at | time_ago }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-17T18:30:00Z",
+    "html": "hace 2 d"
+  },
+  {
+    "name": "time ago in the future is now",
+    "template": "{{ updated_at | time_ago }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:00:00Z",
+    "html": "hace un momento"
+  },
+  {
+    "name": "default then upper",
+    "template": "{{ tier | default:\"unranked\" | upper }}",
+    "variables": "unranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "UNRANKED"
+  },
+  {
+    "name": "number default numeric",
+    "template": "{{ lp | default:0 | signed }}",
+    "variables": "unranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "0"
+  }
+]

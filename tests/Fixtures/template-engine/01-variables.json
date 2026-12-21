@@ -1,0 +1,162 @@
+[
+  {
+    "name": "plain html passes through",
+    "template": "<div class=\"w\">Hola</div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<div class=\"w\">Hola</div>"
+  },
+  {
+    "name": "variable",
+    "template": "{{ lp }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "57"
+  },
+  {
+    "name": "no spaces",
+    "template": "{{lp}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "57"
+  },
+  {
+    "name": "extra spaces",
+    "template": "{{   summoner_name   }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "Kaiser"
+  },
+  {
+    "name": "riot id",
+    "template": "{{ riot_id }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "Kaiser#LAN"
+  },
+  {
+    "name": "rank label",
+    "template": "{{ rank_label }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "Platino II"
+  },
+  {
+    "name": "tier and division",
+    "template": "{{ tier }} {{ division }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "PLATINUM II"
+  },
+  {
+    "name": "apex has no division",
+    "template": "{{ division }}",
+    "variables": "master",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": ""
+  },
+  {
+    "name": "null lp prints nothing",
+    "template": "{{ lp }}",
+    "variables": "unranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": ""
+  },
+  {
+    "name": "integral float without decimals",
+    "template": "{{ winrate }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "55"
+  },
+  {
+    "name": "float keeps its decimal",
+    "template": "{{ winrate }}",
+    "variables": "master",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "53.1"
+  },
+  {
+    "name": "negative streak",
+    "template": "{{ streak }}",
+    "variables": "master",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "-2"
+  },
+  {
+    "name": "enum value",
+    "template": "{{ streak_type }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "win"
+  },
+  {
+    "name": "derived boolean false",
+    "template": "{{ is_ranked }}",
+    "variables": "unranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "false"
+  },
+  {
+    "name": "derived boolean true",
+    "template": "{{ has_division }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "true"
+  },
+  {
+    "name": "session vars are null in phase 1",
+    "template": "{{ session_wins }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": ""
+  },
+  {
+    "name": "utf-8 label",
+    "template": "{{ queue_label }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "Solo/Dúo"
+  },
+  {
+    "name": "datetime as is",
+    "template": "{{ updated_at }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "2026-11-15T18:30:00Z"
+  },
+  {
+    "name": "mixed text",
+    "template": "{{ games }} partidas",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "218 partidas"
+  },
+  {
+    "name": "whitespace and newlines preserved",
+    "template": "<div>\n  {{ lp }}\n</div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<div>\n  57\n</div>"
+  }
+]

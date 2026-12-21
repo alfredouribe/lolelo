@@ -1,0 +1,573 @@
+[
+  {
+    "name": "unknown variable",
+    "template": "{{ lpp }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "UNKNOWN_VARIABLE",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "position on another line",
+    "template": "<b>\n  {{ lpp }}</b>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "UNKNOWN_VARIABLE",
+        "line": 2,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "name": "columns count characters",
+    "template": "ñññ{{ lpp }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "UNKNOWN_VARIABLE",
+        "line": 1,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "name": "unknown filter",
+    "template": "{{ lp | percen }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "UNKNOWN_FILTER",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "filter on the wrong type",
+    "template": "{{ tier | percent }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "FILTER_TYPE_MISMATCH",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "upper on a number",
+    "template": "{{ lp | upper }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "FILTER_TYPE_MISMATCH",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "default without argument",
+    "template": "{{ lp | default }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "BAD_FILTER_ARGUMENT",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "percent with too many decimals",
+    "template": "{{ winrate | percent:5 }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "BAD_FILTER_ARGUMENT",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "argument on a filter that takes none",
+    "template": "{{ lp | abs:1 }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "BAD_FILTER_ARGUMENT",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "unclosed block",
+    "template": "{{#if is_ranked}}x",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "UNCLOSED_BLOCK",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "unexpected close",
+    "template": "x{{/if}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "UNEXPECTED_CLOSE",
+        "line": 1,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "name": "mismatched close",
+    "template": "{{#if is_ranked}}x{{/unless}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "MISMATCHED_CLOSE",
+        "line": 1,
+        "column": 19
+      }
+    ]
+  },
+  {
+    "name": "else outside",
+    "template": "{{else}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "ELSE_OUTSIDE_BLOCK",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "duplicate else",
+    "template": "{{#if is_ranked}}a{{else}}b{{else}}c{{/if}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "DUPLICATE_ELSE",
+        "line": 1,
+        "column": 28
+      }
+    ]
+  },
+  {
+    "name": "unknown block variable",
+    "template": "{{#if ranked}}x{{/if}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "UNKNOWN_VARIABLE",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "four levels deep",
+    "template": "{{#if is_ranked}}{{#if is_ranked}}{{#if is_ranked}}{{#if is_ranked}}x{{/if}}{{/if}}{{/if}}{{/if}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "TOO_DEEP",
+        "line": 1,
+        "column": 52
+      }
+    ]
+  },
+  {
+    "name": "block inside an attribute",
+    "template": "<div class=\"{{#if is_ranked}}r{{/if}}\"></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "BLOCK_IN_TAG",
+        "line": 1,
+        "column": 13
+      },
+      {
+        "code": "BLOCK_IN_TAG",
+        "line": 1,
+        "column": 31
+      }
+    ]
+  },
+  {
+    "name": "block inside a tag",
+    "template": "<div {{#if is_ranked}}hidden{{/if}}></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "BLOCK_IN_TAG",
+        "line": 1,
+        "column": 6
+      },
+      {
+        "code": "BLOCK_IN_TAG",
+        "line": 1,
+        "column": 29
+      }
+    ]
+  },
+  {
+    "name": "variable as an attribute",
+    "template": "<div {{ lp }}></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 6
+      }
+    ]
+  },
+  {
+    "name": "variable as a tag name",
+    "template": "<{{ tier }}></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "name": "variable as a closing tag name",
+    "template": "<b></{{ tier }}>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 6
+      }
+    ]
+  },
+  {
+    "name": "variable inside an attribute name",
+    "template": "<div data-{{ tier }}=\"x\"></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 11
+      }
+    ]
+  },
+  {
+    "name": "unquoted attribute value",
+    "template": "<div class={{ lp }}></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 12
+      }
+    ]
+  },
+  {
+    "name": "event handler attribute",
+    "template": "<b onclick=\"{{ lp }}\"></b>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "name": "href",
+    "template": "<b href=\"{{ icon_url }}\"></b>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 10
+      }
+    ]
+  },
+  {
+    "name": "src with a prefix",
+    "template": "<img src=\"https://x/{{ icon_url }}\">",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 21
+      }
+    ]
+  },
+  {
+    "name": "src with a non-url variable",
+    "template": "<img src=\"{{ lp }}\">",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 11
+      }
+    ]
+  },
+  {
+    "name": "src with a filter",
+    "template": "<img src=\"{{ icon_url | default:\"x\" }}\">",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 11
+      }
+    ]
+  },
+  {
+    "name": "src on a div",
+    "template": "<div src=\"{{ icon_url }}\"></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 11
+      }
+    ]
+  },
+  {
+    "name": "two variables in src",
+    "template": "<img src=\"{{ icon_url }}{{ emblem_url }}\">",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 11
+      },
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 25
+      }
+    ]
+  },
+  {
+    "name": "string variable in style",
+    "template": "<div style=\"{{ summoner_name }}\"></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "name": "non style-safe filter in style",
+    "template": "<div style=\"width:{{ lp | number }}px\"></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 19
+      }
+    ]
+  },
+  {
+    "name": "variable in an html comment",
+    "template": "<!-- {{ lp }} -->",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 6
+      }
+    ]
+  },
+  {
+    "name": "variable in a style element",
+    "template": "<style>.a{width:{{ lp }}px}</style>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "VARIABLE_NOT_ALLOWED_HERE",
+        "line": 1,
+        "column": 17
+      }
+    ]
+  },
+  {
+    "name": "unclosed marker",
+    "template": "{{ lp",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "UNCLOSED_TAG",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "raw output",
+    "template": "{{{ lp }}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "RAW_OUTPUT",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "expressions are not supported",
+    "template": "{{ lp + 1 }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "SYNTAX_ERROR",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "unknown block helper",
+    "template": "{{#each games}}x{{/each}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "SYNTAX_ERROR",
+        "line": 1,
+        "column": 1
+      },
+      {
+        "code": "SYNTAX_ERROR",
+        "line": 1,
+        "column": 17
+      }
+    ]
+  },
+  {
+    "name": "several errors in order",
+    "template": "{{ a1 }}\n{{ b2 }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "errors": [
+      {
+        "code": "UNKNOWN_VARIABLE",
+        "line": 1,
+        "column": 1
+      },
+      {
+        "code": "UNKNOWN_VARIABLE",
+        "line": 2,
+        "column": 1
+      }
+    ]
+  }
+]
