@@ -4,7 +4,7 @@ Fuente de verdad del proyecto (Spec-Driven Development). Si el código y una spe
 
 ## Tablero de estado
 
-> Última actualización: **2026-12-21** · Contrato **v0.2.0**. Lo actualiza el orquestador cada vez que una spec o feature cambia de estado (y también la línea `> Estado:` al inicio de cada `spec.md`).
+> Última actualización: **2026-12-21** · Contrato **v0.3.0**. Lo actualiza el orquestador cada vez que una spec o feature cambia de estado (y también la línea `> Estado:` al inicio de cada `spec.md`).
 
 ### Estados
 
@@ -24,8 +24,8 @@ Fuente de verdad del proyecto (Spec-Driven Development). Si el código y una spe
 |---|---|---|
 | [constitution.md](constitution.md) | Principios no negociables | ✅ Aprobado v0.1.0 |
 | [glossary.md](glossary.md) | Términos del dominio | ✅ Aprobado v0.1.0 |
-| [data-model.md](data-model.md) | Entidades, columnas, índices, relaciones | ✅ Aprobado v0.2.0 |
-| [contract.md](contract.md) | Rutas, props Inertia, endpoints JSON, errores (Fase 1) | ✅ Aprobado v0.2.0 |
+| [data-model.md](data-model.md) | Entidades, columnas, índices, relaciones | ✅ Aprobado v0.3.0 |
+| [contract.md](contract.md) | Rutas, props Inertia, endpoints JSON, errores (Fases 1–2) | ✅ Aprobado v0.3.0 |
 | [decisions.md](decisions.md) | Decisiones de arquitectura | ✅ Aprobado v0.1.0 |
 | [CHANGELOG.md](CHANGELOG.md) | Historial de versiones del contrato y las specs | — |
 | [change-requests/](change-requests/) | Solicitudes de cambio al contrato | CR-001 en pausa (magic link) · CR-002 ✅ aplicado en v0.2.0 (jugador dentro del widget) |
@@ -43,9 +43,9 @@ Columnas: **S** spec · **P** plan · **T** tasks escritos — **Apr** aprobada 
 | 004 | [widgets-templates](features/004-widgets-templates/spec.md) | 1 | 🚧 Implementada, en `main` (diseño de templates pendiente de visto bueno) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 28/29 |
 | 005 | [public-render](features/005-public-render/spec.md) | 1 | 🚧 Implementada, en `main` (falta pasada manual en OBS) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 18/19 |
 | 006 | [landing-preview](features/006-landing-preview/spec.md) | 1 | 🚧 Implementada, en `main` (hero rehecho por CR-003; textos provisionales; Lighthouse 82, re-medir) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 16/18 |
-| 007 | [custom-code-editor](features/007-custom-code-editor/spec.md) | 2 | 📝 Borrador · ⛔ por 008, 009 | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | — |
-| 008 | [template-engine](features/008-template-engine/spec.md) | 2 | 📝 Borrador | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | — |
-| 009 | [sanitization-sandbox](features/009-sanitization-sandbox/spec.md) | 2 | 📝 Borrador | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | — |
+| 007 | [custom-code-editor](features/007-custom-code-editor/spec.md) | 2 | ✅ Aprobada (CR-004) · implementar después de 008 y 009 | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | — |
+| 008 | [template-engine](features/008-template-engine/spec.md) | 2 | ✅ Aprobada (CR-004) · siguiente | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | — |
+| 009 | [sanitization-sandbox](features/009-sanitization-sandbox/spec.md) | 2 | ✅ Aprobada (CR-004) · spike S-1 en OBS antes del render | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | — |
 | 010 | [stream-session](features/010-stream-session/spec.md) | 2 | 📝 Borrador | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | — |
 | — | [phase-3-backlog](features/phase-3-backlog.md) | 3 | 📝 Borrador | — | — | — | — | — | — | — | — | — |
 

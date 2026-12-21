@@ -118,12 +118,28 @@ Seed: `compact-line`, `card`, `badge-only`, `vertical`.
 | config | json | | `WidgetConfigData` serializado. |
 | custom_html | text | sí | Fase 2. |
 | custom_css | text | sí | Fase 2. |
-| compiled_html | text | sí | Fase 2, ya sanitizado. |
+| compiled_html | text | sí | Fase 2, ya sanitizado (con los marcadores del motor 008). |
+| compiled_css | text | sí | **CR-004.** Sanitizado y con selectores prefijados con `#w` (009). |
+| compiled_ast | json | sí | **CR-004.** AST serializado del motor (008), con `format`. |
+| code_revision | int unsigned | | **CR-004.** default 0. Sube en cada guardado que cambia el código; es la `templateVersion` de un widget custom. |
 | is_active | boolean | | default true. Inactivo → render responde estado `disabled`. |
 | last_viewed_at | timestamp | sí | **Nuevo**. Actualizado (con throttling de 60 s) por el endpoint de datos; define si el jugador está "activo" para el TTL de caché. |
 | created_at / updated_at | timestamp | | |
 
 Índices: `unique(public_token)`, `index(user_id)`, `index(player_id)`.
+
+## widget_code_revisions (CR-004, 007)
+
+| Columna | Tipo | Nulo | Notas |
+|---|---|---|---|
+| id | bigint PK | | |
+| widget_id | FK widgets (uuid) | | cascade |
+| custom_html | text | | Original del usuario |
+| custom_css | text | | Original del usuario |
+| size_bytes | int unsigned | | html + css |
+| created_at | timestamp | | Sin `updated_at` |
+
+Índice `(widget_id, created_at)`. Máximo 20 por widget: al crear la 21.ª se borra la más vieja (007).
 
 ## stream_sessions (Fase 2 — solo esquema tentativo)
 

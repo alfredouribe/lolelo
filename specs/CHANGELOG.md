@@ -2,6 +2,20 @@
 
 Formato: [SemVer](https://semver.org/lang/es/). Ver regla C-CON-5 en la constitución.
 
+## [0.3.0] — 2026-12-21 — ✅ APROBADO ([CR-004](change-requests/CR-004-custom-code.md))
+
+Modo código (specs 007, 008, 009 aprobadas el mismo día). Cambio *minor*: todo es aditivo.
+
+### Añadido
+- Rutas `widgets.preview` (JSON) y `widgets.revisions.show` (JSON); limiter `widgets-preview` (60/min por usuario).
+- DTOs `CustomPreviewRequestData`, `CustomPreviewData`, `CodeDiagnosticData`, `CodeStarterData`, `CodeRevisionSummaryData`, `CodeRevisionData`, `TemplateVariableDocData`, `TemplateFilterDocData`; enum `WidgetMode`; `ErrorCode` `CUSTOM_CODE_DISABLED`, `TEMPLATE_INVALID`.
+- Campos: `WidgetDetailData.mode|customHtml|customCss|codeRevision`, `WidgetSummaryData.mode`, `WidgetFormPageData.customCodeEnabled|starters|revisions|templateVariables|templateFilters`, `WidgetUpsertData.mode|customHtml|customCss` (`templateSlug` pasa a requerido solo en modo plantilla), `WidgetRenderData.customHtml|customCss|customHash`.
+- Tabla `widget_code_revisions`; columnas `widgets.compiled_css|compiled_ast|code_revision`.
+- Interruptor global `CUSTOM_CODE_ENABLED` (config `features.custom_code`).
+
+### Nota de implementación
+Los DTOs nuevos e independientes se crean con 008; los campos nuevos de DTOs existentes llegan con la feature que los llena (009: render; 007: editor), para no publicar campos sin productor.
+
 ## Spec 006 — 2026-12-21 — ✅ APROBADO ([CR-003](change-requests/CR-003-landing-orbiting-hero.md)) · contrato sin cambios (sigue 0.2.0)
 
 Hero de la landing con nube orbital de widgets en vivo y modal de preview. AC-006-01 reescrito; nuevos AC-006-13..17; se retira la galería de 4 templates. Sin cambios en DTOs, rutas ni fixtures.

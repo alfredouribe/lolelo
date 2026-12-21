@@ -1,4 +1,4 @@
-# Contrato — Fase 1 (v0.2.0)
+# Contrato — Fases 1–2 (v0.3.0)
 
 > **Fuente de verdad ejecutable:** DTOs en [`app/Data/`](../app/Data/) y enums en [`app/Data/Enums/`](../app/Data/Enums/). Tipos TS generados en [`resources/js/types/generated.ts`](../resources/js/types/generated.ts).
 > Este documento describe rutas, qué DTO usa cada una, reglas de validación, errores y rate limits. Si hay discrepancia entre este documento y un DTO, **gana el DTO** y se abre un CR para alinear el documento.
@@ -50,6 +50,8 @@ Además Ziggy (`ziggy`) y `errors` (bag estándar de Inertia), que no son DTOs.
 | DELETE | `/widgets/{widget}` | `widgets.destroy` | ✔ | 302 → `dashboard` + flash | — | 004 |
 | POST | `/widgets/{widget}/sync` | `widgets.sync` | ✔ | 302 back + flash | — | 003 |
 | POST | `/widgets/{widget}/token` | `widgets.token.regenerate` | ✔ | 302 back + flash | — | 005 |
+| POST | `/widgets/preview` | `widgets.preview` | ✔ | JSON `CustomPreviewData` | `CustomPreviewRequestData` | 007 |
+| GET | `/widgets/{widget}/revisions/{revision}` | `widgets.revisions.show` | ✔ | JSON `CodeRevisionData` | — | 007 |
 
 `{widget}` = uuid, con `WidgetPolicy`: widget ajeno → **404**. Desde CR-002 no hay rutas de "cuentas Riot": el jugador se elige dentro del widget por Riot ID + plataforma.
 
@@ -153,15 +155,17 @@ Token inexistente → 404 (HTML mínimo transparente en `show`, `ErrorData{code:
 | locale | `Locale` | Idioma de etiquetas del widget |
 
 - **`TemplateSummaryData`** `{ slug: TemplateSlug, name: string, description: string|null, version: number, defaultConfig: WidgetConfigData }`
-- **`WidgetSummaryData`** `{ id: string, name: string, templateSlug: TemplateSlug|null, templateName: string|null, player: PlayerData, queue: Queue, isActive: boolean, publicUrl: string, lastViewedAt: string|null, updatedAt: string }`
-- **`WidgetDetailData`** `{ id: string, name: string, templateSlug: TemplateSlug|null, player: PlayerData, queue: Queue, config: WidgetConfigData, isActive: boolean, publicUrl: string, createdAt: string, updatedAt: string }`
+- **`WidgetSummaryData`** `{ id: string, name: string, mode: WidgetMode, templateSlug: TemplateSlug|null, templateName: string|null, player: PlayerData, queue: Queue, isActive: boolean, publicUrl: string, lastViewedAt: string|null, updatedAt: string }`
+- **`WidgetDetailData`** `{ id: string, name: string, mode: WidgetMode, templateSlug: TemplateSlug|null, player: PlayerData, queue: Queue, config: WidgetConfigData, customHtml: string|null, customCss: string|null, codeRevision: number, isActive: boolean, publicUrl: string, createdAt: string, updatedAt: string }` — `customHtml`/`customCss` son los **originales** del usuario (CR-004).
 - **`WidgetOptionsData`** `{ queues: Queue[], fields: WidgetField[], fonts: FontFamily[], sizes: WidgetSize[], aligns: TextAlign[], locales: Locale[] }`
-- **`WidgetFormPageData`** `{ widget: WidgetDetailData|null, templates: TemplateSummaryData[], platforms: PlatformOptionData[], defaultPlatform: Platform, options: WidgetOptionsData, limits: LimitsData }`
+- **`WidgetFormPageData`** `{ widget: WidgetDetailData|null, templates: TemplateSummaryData[], platforms: PlatformOptionData[], defaultPlatform: Platform, options: WidgetOptionsData, limits: LimitsData, customCodeEnabled: boolean, starters: CodeStarterData[], revisions: CodeRevisionSummaryData[], templateVariables: TemplateVariableDocData[], templateFilters: TemplateFilterDocData[] }` — los 5 últimos, CR-004 (007).
 - **`DashboardPageData`** `{ widgets: WidgetSummaryData[], limits: LimitsData }`
 - **`WidgetUpsertData`** (request)
   - `name`: string 1..60.
   - `gameName`, `tagLine`, `platform`: el jugador, con las mismas reglas que `PlayerLookupQueryData`. Se resuelve al guardar (usa la caché si se acaba de buscar). Errores: `gameName` ← `RIOT_ACCOUNT_NOT_FOUND`; `platform` ← existe pero sin invocador en esa plataforma; general `riot` ← `RIOT_RATE_LIMITED`, `RIOT_UNAVAILABLE`.
-  - `templateSlug`: `TemplateSlug`.
+  - `mode`: `WidgetMode`, default `template` (CR-004).
+  - `templateSlug`: `TemplateSlug`; requerido solo si `mode = template`.
+  - `customHtml`, `customCss`: string ≤ 50 KB; requeridos si `mode = custom`. Errores de compilación (008/009) → 422 con `errors.customHtml` / `errors.customCss` = mensajes `L{línea}:C{columna} {mensaje}`. Warnings → se guarda y el flash los cuenta. Interruptor apagado → error general `widget` ← `CUSTOM_CODE_DISABLED`.
   - `queue`: `Queue`.
   - `config`: `WidgetConfigData` (validación anidada, errores con clave `config.colors.text`, etc.).
   - `isActive`: boolean.
@@ -180,8 +184,25 @@ Token inexistente → 404 (HTML mínimo transparente en `show`, `ErrorData{code:
 | variables | `WidgetVariablesData`\|null | null si `pending` o `disabled` |
 | pollIntervalSeconds | number | 30..60 normal; 5 si `pending`; 300 si `disabled` |
 | serverTime | string | Para cálculos relativos ("hace 2 min") |
+| customHtml | string\|null | Solo widgets custom (CR-004): body ya renderizado y re-sanitizado (009). Null si `pending`/`disabled` |
+| customCss | string\|null | Solo widgets custom y solo en `render.show` (en `render.data` siempre null) |
+| customHash | string\|null | sha1 de `customHtml`; el cliente solo reemplaza el iframe si cambió |
+
+Widget custom: `templateSlug = null` y `templateVersion = code_revision` (cambia al guardar código → el Browser Source se recarga, como en 005).
 
 `WidgetStatus`: `ok` (caché fresca) · `stale` (caché vencida, sync encolado) · `pending` (sin datos aún) · `unavailable` (Riot falló y no hay caché) · `disabled` (`is_active = false`).
+
+### 007–009 — Modo código (CR-004)
+
+- **`WidgetMode`** `'template' | 'custom'`.
+- **`CustomPreviewRequestData`** (JSON body) `{ html: string ≤ 50 KB, css: string ≤ 50 KB, locale: Locale, source: 'sample' | 'player', sample: 'ranked' | 'apex' | 'unranked' | 'losing' | null, gameName: string|null, tagLine: string|null, platform: Platform|null, queue: Queue|null }` — `sample` requerido si `source = sample`; Riot ID + plataforma + cola si `source = player` (mismas reglas que `PlayerLookupQueryData`).
+- **`CustomPreviewData`** `{ html: string|null, css: string|null, diagnostics: CodeDiagnosticData[], variables: WidgetVariablesData }` — con errores de compilación responde **200** con `html: null` y los diagnósticos (la preview no es un guardado). Errores: 404 `RIOT_ACCOUNT_NOT_FOUND` (source player), 429 `RATE_LIMITED`, 503 `CUSTOM_CODE_DISABLED`.
+- **`CodeDiagnosticData`** `{ severity: 'error' | 'warning', source: 'html' | 'css', line: number, column: number, code: string, message: string }` — línea y columna 1-based; `message` ya traducido.
+- **`CodeStarterData`** `{ slug: TemplateSlug, name: string, html: string, css: string }`
+- **`CodeRevisionSummaryData`** `{ id: number, createdAt: string, sizeBytes: number }`
+- **`CodeRevisionData`** `{ id: number, createdAt: string, html: string, css: string }` — revisión de otro widget → 404.
+- **`TemplateVariableDocData`** `{ name: string, type: 'string' | 'number' | 'boolean' | 'url' | 'datetime', nullable: boolean, description: string, example: string }`
+- **`TemplateFilterDocData`** `{ name: string, signature: string, description: string, example: string }`
 
 ### 006 — Landing
 
@@ -207,6 +228,7 @@ Token inexistente → 404 (HTML mínimo transparente en `show`, `ErrorData{code:
 | `WidgetSize` | `sm`, `md`, `lg`, `xl` |
 | `TextAlign` | `left`, `center`, `right` |
 | `WidgetStatus` | `ok`, `stale`, `pending`, `unavailable`, `disabled` |
+| `WidgetMode` | `template`, `custom` |
 | `ErrorCode` | ver abajo |
 
 ### `ErrorCode`
@@ -221,6 +243,8 @@ Token inexistente → 404 (HTML mínimo transparente en `show`, `ErrorData{code:
 | `WIDGET_LIMIT_REACHED` | — | Bag de validación |
 | `RIOT_RATE_LIMITED` | 503 | Nuestro cupo con Riot agotado |
 | `RIOT_UNAVAILABLE` | 503 | Riot 5xx/timeout |
+| `CUSTOM_CODE_DISABLED` | 503 | Interruptor global del modo código apagado (CR-004) |
+| `TEMPLATE_INVALID` | — | Uso interno: compilación con errores (los detalles van en `CodeDiagnosticData`) |
 
 ## Rate limits
 
@@ -232,6 +256,7 @@ Definidos con `RateLimiter::for()` en `AppServiceProvider`. Respuesta 429: Inert
 | `try-preview` | `try.preview` | 5/min y 30/día por IP |
 | `widgets-sync` | `widgets.sync` | 1/min por jugador |
 | `players-lookup` | `players.lookup` | 30/min por usuario |
+| `widgets-preview` | `widgets.preview` | 60/min por usuario |
 | `web` | resto autenticado | 120/min por usuario |
 | `oauth` | `auth.google.*` | 20/min por IP |
 
