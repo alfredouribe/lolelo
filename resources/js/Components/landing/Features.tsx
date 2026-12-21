@@ -4,14 +4,14 @@ import { useT } from '@/i18n';
 import type { SharedPropsData } from '@/types/generated';
 
 const FEATURES = [
-    { key: 1, soon: false },
-    { key: 2, soon: false },
-    { key: 3, soon: false },
-    { key: 4, soon: true },
-    { key: 5, soon: true },
+    { key: 1, tag: null },
+    { key: 2, tag: null },
+    { key: 3, tag: null },
+    { key: 4, tag: 'landing.beta' },
+    { key: 5, tag: 'landing.soon' },
 ] as const;
 
-/** Differentiators (AC-006-01): minimal templates, auto refresh, no linking; code mode and session stats "soon". */
+/** Differentiators (AC-006-01): minimal templates, auto refresh, no linking; code mode in beta (007) and session stats "soon". */
 export default function Features() {
     const t = useT();
     const { appName } = usePage<SharedPropsData>().props;
@@ -22,13 +22,13 @@ export default function Features() {
                 {t('landing.featuresTitle', { app: appName })}
             </h2>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {FEATURES.map(({ key, soon }) => (
+                {FEATURES.map(({ key, tag }) => (
                     <li key={key} className="rounded-xl border border-neutral-800 bg-neutral-900/50 p-4">
                         <h3 className="flex items-center gap-2 font-semibold">
                             {t(`landing.feature${key}Title`)}
-                            {soon && (
+                            {tag && (
                                 <span className="rounded-full bg-neutral-800 px-2 py-0.5 text-[0.65rem] font-medium tracking-wide text-neutral-300 uppercase">
-                                    {t('landing.soon')}
+                                    {t(tag)}
                                 </span>
                             )}
                         </h3>

@@ -51,7 +51,9 @@ describe('Landing', () => {
         // 34 live cards on desktop; only the first 8 are in the tab order.
         expect(screen.getByTestId('card-cloud').querySelectorAll('[data-card] [data-template]')).toHaveLength(34);
         expect(screen.getAllByRole('button', { name: /^Ver .+ · / })).toHaveLength(8);
-        expect(screen.getAllByText('Próximamente')).toHaveLength(2);
+        expect(screen.getAllByText('Próximamente')).toHaveLength(1);
+        expect(screen.getByText('Beta')).toBeTruthy();
+        expect(screen.getByText('14 diseños para OBS que se actualizan solos')).toBeTruthy();
         expect(screen.getByText('¿Es oficial de Riot?')).toBeTruthy();
     });
 
