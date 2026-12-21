@@ -23,7 +23,7 @@ final class ShowWidgetController extends Controller
             return response(self::NOT_FOUND_HTML, 404);
         }
 
-        $data = $renderer->render($snapshot);
+        $data = $renderer->render($snapshot, withCss: true);
         $views->touch($snapshot->widgetId);
 
         return response()->view('render.show', [

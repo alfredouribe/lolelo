@@ -1,0 +1,59 @@
+<svg><script>alert(1)</script></svg>
+%%%%
+<svg><a xlink:href="javascript:alert(1)"><text x="20" y="20">XSS</text></a></svg>
+%%%%
+<svg><use href="data:image/svg+xml;base64,PHN2ZyBpZD0neCcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48aW1hZ2UgaHJlZj0nMScgb25lcnJvcj0nYWxlcnQoMSknLz48L3N2Zz4=#x"/></svg>
+%%%%
+<svg><animate onbegin=alert(1) attributeName=x dur=1s>
+%%%%
+<svg><set attributeName="onmouseover" to="alert(1)"/></svg>
+%%%%
+<svg><animate xlink:href="#x" attributeName="href" values="javascript:alert(1)"/></svg>
+%%%%
+<svg><image href="https://evil.com/x.png"/></svg>
+%%%%
+<svg><rect fill="url(https://evil.com/x.svg#a)" width="10" height="10"/></svg>
+%%%%
+<svg><rect style="fill:url(https://evil.com/x.svg#a)" width="10" height="10"/></svg>
+%%%%
+<svg><filter id="f"><feImage href="https://evil.com/x.png"/></filter></svg>
+%%%%
+<svg><text><textPath href="#p">x</textPath></text></svg>
+%%%%
+<svg onload=alert(1)><circle r="5"/></svg>
+%%%%
+<svg><g onclick="alert(1)"><circle r="5"/></g></svg>
+%%%%
+<svg><linearGradient id="g" href="https://evil.com/g.svg#x"/></svg>
+%%%%
+<svg><pattern id="p"><image href="https://evil.com/x.png"/></pattern></svg>
+%%%%
+<svg><mask id="m"><rect/></mask><rect mask="url(https://evil.com/m.svg#m)"/></svg>
+%%%%
+<svg><a href="javascript:alert(1)"><circle r="5"/></a></svg>
+%%%%
+<svg xmlns:xlink="http://www.w3.org/1999/xlink"><a xlink:href="javascript&#58;alert(1)">x</a></svg>
+%%%%
+<math href="javascript:alert(1)">CLICKME</math>
+%%%%
+<math><maction actiontype="statusline#http://evil.com" xlink:href="javascript:alert(1)">x</maction></math>
+%%%%
+<svg><rect fill="u\rl(https://evil.com/x.svg#a)"/></svg>
+%%%%
+<svg><rect fill="url(#a) url(https://evil.com/x)"/></svg>
+%%%%
+<svg><rect fill="url('#a')" transform="rotate(45)"/></svg>
+%%%%
+<svg><stop stop-color="javascript:alert(1)"/></svg>
+%%%%
+<svg><symbol id="s"><image href="https://evil.com/x.png"/></symbol><use href="#s"/></svg>
+%%%%
+<svg><style>@import url(https://evil.com/a.css);</style></svg>
+%%%%
+<svg><discard onbegin=alert(1)></svg>
+%%%%
+<svg><clipPath id="c"><rect/></clipPath><rect clip-path="url(https://evil.com/c#c)"/></svg>
+%%%%
+<svg><marker id="m"><image href="https://evil.com/x.png"/></marker></svg>
+%%%%
+<svg><feImage xlink:href="https://evil.com/x.png"/></svg>

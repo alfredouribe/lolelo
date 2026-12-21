@@ -27,5 +27,11 @@ final class WidgetRenderData extends Data
         /** 30..60 normally, 5 while pending, 300 when disabled. */
         public int $pollIntervalSeconds,
         public string $serverTime,
+        /** Custom-code widgets only (CR-004): rendered body, sanitized again (009). Null if pending/disabled. */
+        public ?string $customHtml = null,
+        /** Custom-code widgets only, and only in render.show (always null in render.data). */
+        public ?string $customCss = null,
+        /** sha1 of customHtml: the client swaps the frame only when it changes. */
+        public ?string $customHash = null,
     ) {}
 }

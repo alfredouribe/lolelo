@@ -226,6 +226,9 @@ status: WidgetStatus,
 variables: WidgetVariablesData | null,
 pollIntervalSeconds: number,
 serverTime: string,
+customHtml: string | null,
+customCss: string | null,
+customHash: string | null,
 };
 export type WidgetSize = 'sm' | 'md' | 'lg' | 'xl';
 export type WidgetStatus = 'ok' | 'stale' | 'pending' | 'unavailable' | 'disabled';

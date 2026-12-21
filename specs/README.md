@@ -45,7 +45,7 @@ Columnas: **S** spec · **P** plan · **T** tasks escritos — **Apr** aprobada 
 | 006 | [landing-preview](features/006-landing-preview/spec.md) | 1 | 🚧 Implementada, en `main` (hero rehecho por CR-003; textos provisionales; Lighthouse 82, re-medir) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 16/18 |
 | 007 | [custom-code-editor](features/007-custom-code-editor/spec.md) | 2 | ✅ Aprobada (CR-004) · implementar después de 008 y 009 | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | — |
 | 008 | [template-engine](features/008-template-engine/spec.md) | 2 | 🚧 Implementada, rama `feat/008-template-engine` | ☑ | ☑ | ☑ | ☑ | ☑ | — | ☑ | ☐ | 10/10 |
-| 009 | [sanitization-sandbox](features/009-sanitization-sandbox/spec.md) | 2 | ✅ Aprobada (CR-004) · spike S-1 en OBS antes del render | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | — |
+| 009 | [sanitization-sandbox](features/009-sanitization-sandbox/spec.md) | 2 | 🚧 Backend implementado, rama `feat/009-sanitization` · falta spike S-1 en OBS → render, CSP y E2E | ☑ | ☑ | ☑ | ☑ | ◐ | ☐ | ◐ | ☐ | 9/14 |
 | 010 | [stream-session](features/010-stream-session/spec.md) | 2 | 📝 Borrador | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | — |
 | — | [phase-3-backlog](features/phase-3-backlog.md) | 3 | 📝 Borrador | — | — | — | — | — | — | — | — | — |
 

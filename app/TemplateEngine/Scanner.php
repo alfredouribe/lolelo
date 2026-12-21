@@ -19,6 +19,11 @@ namespace App\TemplateEngine;
  *  - ['type' => 'else'|'close', 'kind' (close only), 'line', 'col', 'ctx', 'reason']
  *
  * ctx: text | attr | style | src | forbidden (with reason: tag, attribute, unquoted, src, comment, raw).
+ *
+ * It also lists the tags it saw (elements): the sanitizer (009) uses them to tell where each
+ * element or attribute it removes was written. Offsets are bytes into the scanned source.
+ *  - ['end' => false, 'tag', 'at', 'selfClosing', 'attrs' => list<['name', 'at', 'value' => string|null]>]
+ *  - ['end' => true, 'tag', 'at']
  */
 final class Scanner
 {
@@ -66,7 +71,13 @@ final class Scanner
     /** @var list<int> token indexes of markers inside the current attribute value */
     private array $valueMarkers = [];
 
-    /** @return array{tokens: list<array<string, mixed>>, diagnostics: list<Diagnostic>} */
+    /** @var list<array<string, mixed>> */
+    private array $elements = [];
+
+    /** Index in $elements of the tag being read. */
+    private int $element = -1;
+
+    /** @return array{tokens: list<array<string, mixed>>, diagnostics: list<Diagnostic>, elements: list<array<string, mixed>>} */
     public function scan(string $source): array
     {
         $this->src = $source;
@@ -87,7 +98,7 @@ final class Scanner
         }
         $this->flush();
 
-        return ['tokens' => $this->tokens, 'diagnostics' => $this->diagnostics];
+        return ['tokens' => $this->tokens, 'diagnostics' => $this->diagnostics, 'elements' => $this->elements];
     }
 
     private function next(int $offset = 1): string
@@ -147,9 +158,11 @@ final class Scanner
                 // state and is rejected.
                 if ($n1 === '/' && (ctype_alpha($n2) || $n2 === '{')) {
                     $this->state = 'endtag';
+                    $this->openElement(true);
                 } elseif (ctype_alpha($n1) || ($n1 === '{' && $n2 === '{')) {
                     $this->state = 'tagname';
                     $this->tag = '';
+                    $this->openElement(false);
                 } elseif ($n1 === '!' || $n1 === '?') {
                     $this->state = 'bogus';
                 }
@@ -179,6 +192,7 @@ final class Scanner
                 } else {
                     $this->state = 'attrname';
                     $this->attr = '';
+                    $this->elements[$this->element]['attrs'][] = ['name' => '', 'at' => $this->pos, 'value' => null];
                 }
 
                 return;
@@ -198,6 +212,7 @@ final class Scanner
                     $this->emit();
                 } else {
                     $this->attr .= strtolower($this->emitRun(self::SPACE.'=>/{'));
+                    $this->setLastAttribute('name', $this->attr);
                 }
 
                 return;
@@ -214,6 +229,7 @@ final class Scanner
                 } else {
                     $this->state = 'attrname';
                     $this->attr = '';
+                    $this->elements[$this->element]['attrs'][] = ['name' => '', 'at' => $this->pos, 'value' => null];
                 }
 
                 return;
@@ -264,7 +280,10 @@ final class Scanner
                     $this->emit();
                     $this->state = 'text';
                 } else {
-                    $this->emitRun('>{');
+                    $run = $this->emitRun('>{');
+                    if ($this->state === 'endtag' && $this->elements[$this->element]['tag'] === '' && preg_match('/^\/?([A-Za-z][^\s\/>]*)/', $run, $m)) {
+                        $this->elements[$this->element]['tag'] = strtolower($m[1]);
+                    }
                 }
 
                 return;
@@ -282,6 +301,7 @@ final class Scanner
             case 'raw':
                 if ($ch === '<' && $this->startsWith('</'.$this->tag)) {
                     $this->state = 'endtag';
+                    $this->openElement(true);
                     $this->emit();
                 } else {
                     $this->emitRun('<{');
@@ -302,6 +322,8 @@ final class Scanner
 
     private function endStartTag(): void
     {
+        $this->elements[$this->element]['tag'] = $this->tag;
+        $this->elements[$this->element]['selfClosing'] = ($this->src[$this->pos - 2] ?? '') === '/';
         $this->state = in_array($this->tag, self::RAW_ELEMENTS, true) ? 'raw' : 'text';
     }
 
@@ -309,6 +331,7 @@ final class Scanner
     private function finishAttribute(): void
     {
         $this->inValue = false;
+        $this->setLastAttribute('value', $this->valueLiteral);
         if ($this->valueMarkers === []) {
             return;
         }
@@ -328,6 +351,20 @@ final class Scanner
             $this->tokens[$index]['reason'] = $reason;
         }
         $this->valueMarkers = [];
+    }
+
+    private function openElement(bool $end): void
+    {
+        $this->elements[] = $end
+            ? ['end' => true, 'tag' => '', 'at' => $this->pos]
+            : ['end' => false, 'tag' => '', 'at' => $this->pos, 'selfClosing' => false, 'attrs' => []];
+        $this->element = count($this->elements) - 1;
+    }
+
+    private function setLastAttribute(string $key, string $value): void
+    {
+        $attrs = &$this->elements[$this->element]['attrs'];
+        $attrs[count($attrs) - 1][$key] = $value;
     }
 
     private function marker(): void

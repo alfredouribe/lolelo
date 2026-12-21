@@ -20,6 +20,9 @@ const base = {
     },
     pollIntervalSeconds: 5,
     serverTime: '2026-11-15T18:30:00Z',
+    customHtml: null,
+    customCss: null,
+    customHash: null,
 } satisfies Omit<WidgetRenderData, 'status' | 'variables'>;
 
 describe('Widget', () => {
