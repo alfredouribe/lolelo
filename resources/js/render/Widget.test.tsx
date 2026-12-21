@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import type { WidgetRenderData } from '@/types/generated';
 
+import { SAMPLE_VARIABLES } from './templates/samples';
 import { Widget } from './Widget';
 
 const base = {
@@ -21,9 +22,14 @@ const base = {
     serverTime: '2026-11-15T18:30:00Z',
 } satisfies Omit<WidgetRenderData, 'status' | 'variables'>;
 
-describe('Widget (phase 0 placeholder)', () => {
-    it('shows the status while there is no data', () => {
-        render(<Widget data={{ ...base, status: 'pending', variables: null }} />);
-        expect(screen.getByText('[pending]')).toBeTruthy();
+describe('Widget', () => {
+    it('renders the template from the registry', () => {
+        const { container } = render(<Widget data={{ ...base, status: 'ok', variables: SAMPLE_VARIABLES.ranked }} />);
+        expect(container.querySelector('[data-template="card"]')).toBeTruthy();
+    });
+
+    it('renders an empty marker while there is no data', () => {
+        const { container } = render(<Widget data={{ ...base, status: 'pending', variables: null }} />);
+        expect(container.querySelector('[data-status="pending"]')).toBeTruthy();
     });
 });
