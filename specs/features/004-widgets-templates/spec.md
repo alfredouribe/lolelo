@@ -1,6 +1,6 @@
 # 004 — Widgets y templates
 
-> Estado: **✅ Aprobada v0.2.0** (v0.1.0 del 2026-11-16 + CR-002 del 2026-12-20: absorbe la búsqueda de jugador de 002) · Fase 1 · Dueños: BE + FE · Depende de 001 y 003
+> Estado: **🚧 Implementada** (2026-12-20, rama `feat/004-widgets-templates`; diseño de templates pendiente de visto bueno) · Aprobada v0.2.0 (v0.1.0 del 2026-11-16 + CR-002 del 2026-12-20: absorbe la búsqueda de jugador de 002) · Fase 1 · Dueños: BE + FE · Depende de 001 y 003
 
 ## Contexto y objetivo
 El corazón del producto: el streamer elige un template minimalista, lo configura sin código (cola, campos, colores, fuente, tamaño, alineación, fondo) con preview en vivo con sus datos reales, y obtiene una URL para OBS.

@@ -3,7 +3,7 @@
  * Usage (top of a test file):
  *   vi.mock('@inertiajs/react', () => import('@/test/inertia'));
  */
-import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import { type AnchorHTMLAttributes, type ReactNode, useState } from 'react';
 import { vi } from 'vitest';
 
 import type { SharedPropsData } from '@/types/generated';
@@ -53,15 +53,60 @@ const knownRoutes: Record<string, string> = {
     logout: '/logout',
     'auth.google.redirect': '/auth/google/redirect',
     'players.lookup': '/players/lookup',
+    dashboard: '/dashboard',
+    'widgets.create': '/widgets/create',
+    'widgets.store': '/widgets',
+    'widgets.edit': '/widgets/{id}/edit',
+    'widgets.update': '/widgets/{id}',
+    'widgets.destroy': '/widgets/{id}',
+    'widgets.sync': '/widgets/{id}/sync',
 };
 
-const routeMock = Object.assign((name?: string) => {
+const routeMock = Object.assign((name?: string, param?: string | number) => {
     if (name === undefined) {
         return { has: (n: string) => n in knownRoutes };
     }
-    return knownRoutes[name] ?? `/${name}`;
+    const path = knownRoutes[name] ?? `/${name}`;
+    return param === undefined ? path : path.replace('{id}', String(param));
 }, {});
 
 vi.stubGlobal('route', routeMock);
 
-export const router = { post: vi.fn(), visit: vi.fn(), reload: vi.fn() };
+export const router = { post: vi.fn(), visit: vi.fn(), reload: vi.fn(), delete: vi.fn(), on: vi.fn(() => () => {}) };
+
+/** Last form created by the useForm mock, to inspect submissions. */
+export const formCalls = { post: vi.fn(), put: vi.fn(), patch: vi.fn(), delete: vi.fn() };
+
+let formErrors: Record<string, string> = {};
+
+export function setFormErrors(errors: Record<string, string>): void {
+    formErrors = errors;
+}
+
+/** Minimal stateful useForm: data / setData (key, value | updater) / errors / isDirty / submit spies. */
+export function useForm<T extends object>(initial: T) {
+    const [defaults, setDefaultsState] = useState(initial);
+    const [data, setDataState] = useState(initial);
+
+    const setData = (keyOrUpdater: keyof T | ((d: T) => T), value?: unknown) => {
+        if (typeof keyOrUpdater === 'function') setDataState(keyOrUpdater);
+        else setDataState((d) => ({ ...d, [keyOrUpdater]: value }));
+    };
+
+    return {
+        data,
+        setData,
+        errors: formErrors,
+        processing: false,
+        isDirty: JSON.stringify(data) !== JSON.stringify(defaults),
+        setDefaults: () => setDefaultsState(data),
+        reset: () => setDataState(defaults),
+        clearErrors: () => {},
+        post: (url: string, opts?: unknown) => formCalls.post(url, data, opts),
+        put: (url: string, opts?: unknown) => formCalls.put(url, data, opts),
+        patch: (url: string, opts?: unknown) => formCalls.patch(url, data, opts),
+        delete: (url: string, opts?: unknown) => formCalls.delete(url, opts),
+    };
+}
+
+export const Head = ({ title }: { title?: string }) => <title>{title}</title>;

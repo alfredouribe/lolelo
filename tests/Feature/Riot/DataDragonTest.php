@@ -26,5 +26,5 @@ it('falls back to the last known version, then to config', function (): void {
 });
 
 it('builds CommunityDragon emblem URLs', function (): void {
-    expect(app(DataDragon::class)->emblemUrl(Tier::Grandmaster))->toEndWith('/emblem-grandmaster.png');
+    expect(app(DataDragon::class)->emblemUrl(Tier::Grandmaster))->toEndWith('/ranked-mini-crests/grandmaster.svg');
 });

@@ -6,7 +6,7 @@ import type { WidgetVariablesData } from '@/types/generated';
  */
 const ICON = (id: number) => `https://ddragon.leagueoflegends.com/cdn/16.22.1/img/profileicon/${id}.png`;
 const EMBLEM = (tier: string) =>
-    `https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-emblem/emblem-${tier}.png`;
+    `https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-mini-crests/${tier}.svg`;
 
 const ranked: WidgetVariablesData = {
     summoner_name: 'Kaiser',

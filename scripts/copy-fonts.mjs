@@ -16,6 +16,5 @@ for (const [name, weights] of Object.entries(FONTS)) {
     for (const weight of weights) {
         const file = `${name}-latin-${weight}-normal.woff2`;
         copyFileSync(`node_modules/@fontsource/${name}/files/${file}`, `public/fonts/${file}`);
-        console.log(`public/fonts/${file}`);
     }
 }

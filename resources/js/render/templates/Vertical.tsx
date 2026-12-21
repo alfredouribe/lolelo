@@ -63,7 +63,7 @@ export function Vertical({ config, variables: v }: TemplateProps) {
                     gap: '0.35em',
                     padding: '0.8em 0.6em',
                     borderRadius: '0.75em',
-                    borderTop: '0.2em solid var(--w-accent)',
+                    borderTop: config.transparentBackground ? undefined : '0.2em solid var(--w-accent)',
                 }}
             >
                 {orderedFields(config, FIELDS).map((field) => (

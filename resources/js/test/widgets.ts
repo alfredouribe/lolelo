@@ -1,0 +1,132 @@
+import type {
+    PlayerData,
+    TemplateSummaryData,
+    WidgetConfigData,
+    WidgetFormPageData,
+    WidgetSummaryData,
+} from '@/types/generated';
+
+/** Frontend mirrors of WidgetFixtures / TemplateFixtures, for component tests. */
+const colors = { text: '#F5F5F5', accent: '#C8AA6E', background: '#0A0A0FCC', win: '#3FB950', loss: '#F85149' };
+
+export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
+    'compact-line': {
+        visibleFields: ['emblem', 'rank', 'lp', 'wins_losses', 'winrate'],
+        colors,
+        fontFamily: 'inter',
+        size: 'md',
+        align: 'left',
+        transparentBackground: true,
+        locale: 'es',
+    },
+    card: {
+        visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'winrate', 'streak'],
+        colors,
+        fontFamily: 'montserrat',
+        size: 'md',
+        align: 'left',
+        transparentBackground: false,
+        locale: 'es',
+    },
+    'badge-only': {
+        visibleFields: ['emblem', 'lp'],
+        colors,
+        fontFamily: 'bebas_neue',
+        size: 'lg',
+        align: 'center',
+        transparentBackground: true,
+        locale: 'es',
+    },
+    vertical: {
+        visibleFields: ['emblem', 'rank', 'lp', 'wins_losses', 'winrate', 'streak', 'queue_label'],
+        colors,
+        fontFamily: 'poppins',
+        size: 'md',
+        align: 'center',
+        transparentBackground: true,
+        locale: 'es',
+    },
+};
+
+export const templates: TemplateSummaryData[] = [
+    {
+        slug: 'compact-line',
+        name: 'Línea compacta',
+        description: null,
+        version: 1,
+        defaultConfig: configs['compact-line'],
+    },
+    { slug: 'card', name: 'Tarjeta', description: null, version: 1, defaultConfig: configs.card },
+    { slug: 'badge-only', name: 'Solo emblema', description: null, version: 1, defaultConfig: configs['badge-only'] },
+    { slug: 'vertical', name: 'Vertical', description: null, version: 1, defaultConfig: configs.vertical },
+];
+
+export const player: PlayerData = {
+    riotId: 'Kaiser#LAN',
+    gameName: 'Kaiser',
+    tagLine: 'LAN',
+    platform: 'LA1',
+    region: 'americas',
+    level: 342,
+    iconUrl: null,
+    lastSyncedAt: '2026-11-15T18:29:00Z',
+    lastSyncError: null,
+};
+
+export const summary: WidgetSummaryData = {
+    id: '9f1c2d3e-0000-4000-8000-000000000001',
+    name: 'Overlay principal',
+    templateSlug: 'compact-line',
+    templateName: 'Línea compacta',
+    player,
+    queue: 'RANKED_SOLO_5x5',
+    isActive: true,
+    publicUrl: 'https://render.lolelo.test/w/abc',
+    lastViewedAt: null,
+    updatedAt: '2026-11-14T22:05:00Z',
+};
+
+export function formPage(widget: boolean): WidgetFormPageData {
+    return {
+        widget: widget
+            ? {
+                  id: summary.id,
+                  name: summary.name,
+                  templateSlug: 'compact-line',
+                  player,
+                  queue: 'RANKED_SOLO_5x5',
+                  config: configs['compact-line'],
+                  isActive: true,
+                  publicUrl: summary.publicUrl,
+                  createdAt: '2026-11-10T02:30:00Z',
+                  updatedAt: '2026-11-14T22:05:00Z',
+              }
+            : null,
+        templates,
+        platforms: [
+            { value: 'LA1', label: 'Latinoamérica Norte (LA1)', region: 'americas' },
+            { value: 'KR', label: 'Corea (KR)', region: 'asia' },
+        ],
+        defaultPlatform: 'LA1',
+        options: {
+            queues: ['RANKED_SOLO_5x5', 'RANKED_FLEX_SR'],
+            fields: [
+                'icon',
+                'riot_id',
+                'level',
+                'emblem',
+                'rank',
+                'lp',
+                'wins_losses',
+                'winrate',
+                'streak',
+                'queue_label',
+            ],
+            fonts: ['inter', 'montserrat', 'poppins', 'roboto_mono', 'bebas_neue'],
+            sizes: ['sm', 'md', 'lg', 'xl'],
+            aligns: ['left', 'center', 'right'],
+            locales: ['es', 'en'],
+        },
+        limits: { maxWidgets: 20, widgetsCount: 1 },
+    };
+}

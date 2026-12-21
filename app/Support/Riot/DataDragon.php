@@ -60,9 +60,13 @@ final class DataDragon
         return "https://ddragon.leagueoflegends.com/cdn/{$this->version()}/img/profileicon/{$iconId}.png";
     }
 
+    /**
+     * Flat vector crest (~2 KB SVG). The big ranked-emblem PNGs are 2560×1440 with the emblem in a
+     * fifth of the canvas: too heavy for OBS and tiny once fitted.
+     */
     public function emblemUrl(Tier $tier): string
     {
-        return 'https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-emblem/emblem-'
-            .strtolower($tier->value).'.png';
+        return 'https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-mini-crests/'
+            .strtolower($tier->value).'.svg';
     }
 }
