@@ -1,0 +1,20 @@
+<div class="w">
+  <span class="d thorns back"></span><span class="d thorns front"></span><span class="d fill"></span>
+  <span class="d spike s1"></span><span class="d spike s2"></span><span class="d spike s3"></span>
+  <span class="d vortex"></span>
+  <span class="icon"><img src="{{ icon_url }}" alt=""></span>
+
+  <div class="info">
+    <div class="name">{{ summoner_name }}</div>
+    <div class="rank">{{ rank_label }}</div>
+    {{#if is_ranked}}<div class="lp">{{ lp }} LP</div>{{/if}}
+  </div>
+
+  {{#if is_ranked}}<img class="emblem" src="{{ emblem_url }}" alt="{{ rank_label }}">{{/if}}
+
+  <div class="box">
+    <div class="record"><span class="win">W: {{ wins }}</span> <span class="loss">L: {{ losses }}</span></div>
+    {{#if streak_win}}<div class="streak win">▲ {{ streak }}</div>{{/if}}
+    {{#if streak_loss}}<div class="streak loss">▼ {{ streak | abs }}</div>{{/if}}
+  </div>
+</div>

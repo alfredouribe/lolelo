@@ -1,0 +1,52 @@
+/* Forja: bloques de piedra, runas y brasas. --accent cambia runas, lava y chispas. */
+.w {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  color: var(--text);
+  font: 600 20px/1.2 Montserrat, sans-serif;
+}
+.icon { position: relative; flex: none; width: 4em; height: 4em; box-sizing: border-box; }
+.icon img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.info { position: relative; display: flex; flex-direction: column; gap: 0.1em; }
+.name { font-size: 1.25em; font-weight: 700; }
+.rank { font-size: 1.1em; font-weight: 700; color: var(--accent); }
+.lp { font-size: 1.55em; font-weight: 800; line-height: 1.1; }
+.emblem { position: relative; width: 3.4em; height: 3.4em; }
+.box { position: relative; display: flex; flex-direction: column; gap: 0.3em; padding: 0.5em 0.9em; }
+.win { color: var(--win); }
+.loss { color: var(--loss); }
+.streak { font-weight: 800; font-size: 1.1em; }
+.streak.win { color: var(--win); }
+.streak.loss { color: var(--loss); }
+.d { position: absolute; display: block; }
+.w {
+  --text: #fde8d7; --accent: #f97316; --win: #86efac; --loss: #f87171;
+  --stone: linear-gradient(180deg, #857a70, #4a423c 60%, #2e2824);
+  padding: 1em 1.5em 1em 1.4em;
+  margin: 1em 0.6em 0.9em 0.6em;
+}
+.glow { left: 8%; right: 4%; bottom: -0.9em; height: 1.8em; background: radial-gradient(ellipse at 50% 60%, rgba(249, 115, 22, 0.75), transparent 70%); }
+.stone {
+  inset: 0; clip-path: polygon(0.6em 0, calc(100% - 0.6em) 0, 100% 0.6em, 100% calc(100% - 0.6em), calc(100% - 0.6em) 100%, 0.6em 100%, 0 calc(100% - 0.6em), 0 0.6em);
+  background: repeating-linear-gradient(90deg, transparent 0 2.4em, rgba(0, 0, 0, 0.65) 2.4em 2.5em), linear-gradient(180deg, #7a7068 0%, #4a423c 45%, #2e2824 100%);
+}
+.fill { inset: 0.55em; clip-path: polygon(0.4em 0, calc(100% - 0.4em) 0, 100% 0.4em, 100% calc(100% - 0.4em), calc(100% - 0.4em) 100%, 0.4em 100%, 0 calc(100% - 0.4em), 0 0.4em); background: #1a1412; }
+.lava { left: 12%; right: 10%; bottom: 0.12em; height: 0.18em; background: repeating-linear-gradient(90deg, var(--accent) 0 1.2em, transparent 1.2em 1.7em, #fdba74 1.7em 2.3em, transparent 2.3em 3.4em); box-shadow: 0 0 0.3em var(--accent); }
+.block { background: var(--stone); clip-path: polygon(0.18em 0, calc(100% - 0.18em) 0, 100% 0.18em, 100% calc(100% - 0.18em), calc(100% - 0.18em) 100%, 0.18em 100%, 0 calc(100% - 0.18em), 0 0.18em); }
+.k1 { left: 4%; top: -0.55em; width: 2.6em; height: 0.95em; }
+.k2 { left: 36%; top: -0.4em; width: 1.8em; height: 0.7em; }
+.k3 { right: 12%; top: -0.65em; width: 2.9em; height: 1em; }
+.k4 { left: -0.45em; top: 28%; width: 0.9em; height: 1.4em; }
+.k5 { left: 22%; bottom: -0.45em; width: 2.2em; height: 0.8em; }
+.rune {
+  width: 0.75em; height: 0.95em;
+  background: linear-gradient(var(--accent), var(--accent)) 50% 50% / 0.12em 100% no-repeat, linear-gradient(45deg, transparent 44%, var(--accent) 44% 56%, transparent 56%);
+}
+.n1 { left: 0.05em; top: 0.5em; } .n2 { left: 0.05em; bottom: 0.45em; } .n3 { right: calc(12% + 1em); top: -0.5em; }
+.spark { border-radius: 50%; background: #ffe7b0; box-shadow: 0 0 0.3em 0.08em var(--accent); }
+.p1 { right: 6%; top: -1em; width: 0.16em; height: 0.16em; } .p2 { right: 9%; top: -0.6em; width: 0.1em; height: 0.1em; } .p3 { right: 3%; top: -0.3em; width: 0.12em; height: 0.12em; }
+.icon { padding: 0.32em; border-radius: 50%; background: var(--stone); box-shadow: 0 0 0.5em rgba(249, 115, 22, 0.45); }
+.box { border: 0.1em solid #5a514a; background: rgba(0, 0, 0, 0.4); box-shadow: inset 0 -0.15em 0.4em rgba(249, 115, 22, 0.25); clip-path: polygon(0.25em 0, calc(100% - 0.25em) 0, 100% 0.25em, 100% calc(100% - 0.25em), calc(100% - 0.25em) 100%, 0.25em 100%, 0 calc(100% - 0.25em), 0 0.25em); }
+.name { text-shadow: 0 0.08em 0.15em rgba(0, 0, 0, 0.9); }

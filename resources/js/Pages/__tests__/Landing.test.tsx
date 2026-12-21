@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readTryDraft } from '@/lib/tryDraft';
 import { SAMPLE_VARIABLES } from '@/render/templates/samples';
 import { router, setPageProps, sharedProps } from '@/test/inertia';
-import { configs, templates } from '@/test/widgets';
+import { allTemplates, configs } from '@/test/widgets';
 import type { LandingPageData, TryPreviewResponseData } from '@/types/generated';
 
 import Landing from '../Landing';
@@ -17,7 +17,7 @@ const page: LandingPageData = {
         { value: 'EUW1', label: 'Europa Oeste (EUW1)', region: 'europe' },
     ],
     defaultPlatform: 'LA1',
-    templates,
+    templates: allTemplates,
     sampleVariables: SAMPLE_VARIABLES.ranked,
 };
 
@@ -71,9 +71,9 @@ describe('Landing', () => {
         render(<Landing {...page} />);
         const dialog = () => screen.getByTestId('cloud-preview').closest('dialog')!;
 
-        // Card order cycles card → compact-line → vertical → badge-only.
+        // Card order cycles the selection of 8: card → clockwork → neon → … (CR-006).
         fireEvent.click(screen.getAllByRole('button', { name: /^Ver .+ · / })[2]!);
-        expect(screen.getByTestId('cloud-preview').querySelector('[data-template="vertical"]')).toBeTruthy();
+        expect(screen.getByTestId('cloud-preview').querySelector('[data-template="neon"]')).toBeTruthy();
         expect(dialog().hasAttribute('open')).toBe(true);
 
         fireEvent(dialog(), new Event('cancel', { cancelable: true }));
@@ -83,7 +83,7 @@ describe('Landing', () => {
         fireEvent.click(screen.getByRole('button', { name: /Probar con mi Riot ID/ }));
 
         expect(screen.queryByTestId('cloud-preview')).toBeNull();
-        expect((screen.getByRole('radio', { name: /Vertical/ }) as HTMLInputElement).checked).toBe(true);
+        expect((screen.getByRole('radio', { name: /^Neón/ }) as HTMLInputElement).checked).toBe(true);
         expect(document.activeElement).toBe(riotIdBox());
     });
 

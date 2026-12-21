@@ -21,7 +21,7 @@ it('renders the landing with platforms, templates and demo data (AC-006-01)', fu
         ->assertInertiaPropsMatch(LandingPageData::class, 'Landing')
         ->assertInertia(fn (Assert $page) => $page
             ->where('defaultPlatform', 'LA1')
-            ->has('templates', 8)
+            ->has('templates', 14)
             ->where('templates.0.slug', 'compact-line')
             ->where('sampleVariables.riot_id', 'Kaiser#LAN')
             ->where('sampleVariables.rank_label', 'Platino II'));

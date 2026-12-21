@@ -83,6 +83,61 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         transparentBackground: false,
         locale: 'es',
     },
+    // CR-006
+    clockwork: {
+        visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
+        colors: { text: '#F0E6D2', accent: '#38BDF8', background: '#14161CF0', win: '#4ADE80', loss: '#F87171' },
+        fontFamily: 'montserrat',
+        size: 'md',
+        align: 'left',
+        transparentBackground: false,
+        locale: 'es',
+    },
+    abyss: {
+        visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
+        colors: { text: '#F3E8FF', accent: '#A855F7', background: '#0E0A1AF0', win: '#4ADE80', loss: '#F43F5E' },
+        fontFamily: 'inter',
+        size: 'md',
+        align: 'left',
+        transparentBackground: false,
+        locale: 'es',
+    },
+    stripes: {
+        visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
+        colors: { text: '#E9E5FF', accent: '#F59E0B', background: '#0F1220F0', win: '#4ADE80', loss: '#F87171' },
+        fontFamily: 'bebas_neue',
+        size: 'md',
+        align: 'left',
+        transparentBackground: false,
+        locale: 'es',
+    },
+    forge: {
+        visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
+        colors: { text: '#FDE8D7', accent: '#F97316', background: '#1A1412F0', win: '#86EFAC', loss: '#F87171' },
+        fontFamily: 'montserrat',
+        size: 'md',
+        align: 'left',
+        transparentBackground: false,
+        locale: 'es',
+    },
+    circuit: {
+        visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
+        colors: { text: '#F5F5F5', accent: '#EF4444', background: '#0D0A0FF0', win: '#4ADE80', loss: '#F87171' },
+        fontFamily: 'inter',
+        size: 'md',
+        align: 'left',
+        transparentBackground: false,
+        locale: 'es',
+    },
+    spectral: {
+        visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
+        colors: { text: '#E6FFFA', accent: '#2DD4BF', background: '#08141AF0', win: '#5EEAD4', loss: '#FB7185' },
+        fontFamily: 'poppins',
+        size: 'md',
+        align: 'left',
+        transparentBackground: false,
+        locale: 'es',
+    },
 };
 
 export const templates: TemplateSummaryData[] = [
@@ -192,3 +247,31 @@ export function formPage(widget: boolean): WidgetFormPageData {
         templateFilters: [{ name: 'upper', signature: 'upper', description: 'Mayúsculas', example: 'ORO I' }],
     };
 }
+
+const NAMES: Record<TemplateSummaryData['slug'], string> = {
+    'compact-line': 'Línea compacta',
+    card: 'Tarjeta',
+    'badge-only': 'Solo emblema',
+    vertical: 'Vertical',
+    neon: 'Neón',
+    esports: 'Esports',
+    glass: 'Cristal',
+    split: 'Modular',
+    clockwork: 'Engranajes',
+    abyss: 'Abismo',
+    stripes: 'Franjas',
+    forge: 'Forja',
+    circuit: 'Circuito',
+    spectral: 'Espectral',
+};
+
+/** All the system templates (CR-006), for screens that pick from the full list (landing cloud). */
+export const allTemplates: TemplateSummaryData[] = (Object.keys(NAMES) as TemplateSummaryData['slug'][]).map(
+    (slug) => ({
+        slug,
+        name: NAMES[slug],
+        description: null,
+        version: 1,
+        defaultConfig: configs[slug],
+    }),
+);

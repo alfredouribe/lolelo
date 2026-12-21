@@ -45,12 +45,13 @@ El corazón del producto: el streamer elige un template minimalista, lo configur
 - **AC-004-16** Widgets de otro usuario → 404 en edit/update/destroy.
 
 ### Templates de sistema (render)
-- **AC-004-17** Existen 8 templates (4 de Fase 1 + 4 de [CR-005](../../change-requests/CR-005-more-system-templates.md), AC-004-25) en la tabla `templates` (seeder) con `default_config` idéntico a `TemplateFixtures::defaultConfig()`:
+- **AC-004-17** Existen 14 templates (4 de Fase 1 + 4 de [CR-005](../../change-requests/CR-005-more-system-templates.md), AC-004-25 + 6 de [CR-006](../../change-requests/CR-006-themed-templates.md), AC-004-26) en la tabla `templates` (seeder) con `default_config` idéntico a `TemplateFixtures::defaultConfig()`:
   - `compact-line`: una línea horizontal (emblema · rango · LP · W/L · winrate).
   - `card`: tarjeta con ícono + Riot ID arriba, emblema + rango + LP, fila W/L/winrate/racha.
   - `badge-only`: emblema grande, LP (y rango si se activa) debajo.
   - `vertical`: columna angosta, elementos apilados.
   - `neon`, `esports`, `glass`, `split`: ver AC-004-25.
+  - `clockwork`, `abyss`, `stripes`, `forge`, `circuit`, `spectral`: ver AC-004-26.
 - **AC-004-18** Cada template respeta `visibleFields` (oculta lo no listado), colores, fuente, tamaño (escala: sm 0.75, md 1, lg 1.5, xl 2), alineación y fondo transparente; maneja sin clasificar (oculta LP, muestra "Sin clasificar"), Master+ (sin división), racha 0 (oculta racha) y nombres largos (ellipsis).
 - **AC-004-19** Racha: "🔥 3V" / "3 victorias seguidas" según espacio, color `win`; derrotas con color `loss`. Etiquetas traducidas por `config.locale`. *(Íconos SVG propios, no emojis, para consistencia en OBS.)*
 - **AC-004-25** *(CR-005, v0.4.0)* Cuatro templates decorativos, todos con las reglas de AC-004-18/19 (orden de bloques fijo por diseño, como `card`); `transparentBackground` quita el relleno pero conserva el marco; solo CSS (sin imágenes nuevas); segundos tonos derivados de los 5 colores; el lugar del "LP de la sesión" muestra la racha hasta la 010:
@@ -58,6 +59,13 @@ El corazón del producto: el streamer elige un template minimalista, lo configur
   - `esports` (Esports): barra metálica con borde y brillo de `accent`, escudo para el ícono, nombre en mayúsculas, chip de rango + LP y chip W/L; racha a la derecha tras un separador.
   - `glass` (Cristal): tarjeta de vidrio con degradado `background` → `accent`, ícono redondeado, nombre, y una línea rango · LP · W/L; racha en una pastilla arriba a la derecha.
   - `split` (Modular): tres piezas separadas: ícono redondo, bloque nombre / emblema + rango / LP, y bloque W/L arriba y racha abajo.
+- **AC-004-26** *(CR-006, v0.5.0)* Seis templates temáticos con la misma distribución (ícono en anillo · Riot ID / rango / LP grande · emblema grande · caja con W/L y racha) y las reglas de AC-004-25, salvo los colores: cada tema tiene un **material fijo** (latón, piedra o metal oscuro) y el `accent` controla lo que brilla. Sin marcas de Riot, sin animación, sin fuentes nuevas; los adornos que salen del panel caben en el tamaño OBS sugerido:
+  - `clockwork` (Engranajes): marco de latón biselado con remaches, engranajes a la izquierda y alrededor del ícono, gemas y un cristal en `accent`.
+  - `abyss` (Abismo): dos capas de púas (oscura y `accent`), púas largas en los extremos y un remolino en la esquina.
+  - `stripes` (Franjas): panel inclinado con barras sesgadas en `accent` y un segundo tono (`text` con alfa); ícono y caja inclinados.
+  - `forge` (Forja): anillo de bloques de piedra con bloques salientes, runas en `accent` (formas CSS), lava y chispas.
+  - `circuit` (Circuito): doble marco con esquinas cortadas en `accent`, segmentos gruesos, rejilla y una pestaña inferior que muestra la cola si `queue_label` está visible.
+  - `spectral` (Espectral): niebla y llamas en `accent` alrededor del panel, una cadena a la izquierda y torres a contraluz a la derecha.
 
 ## Reglas de negocio
 - **BR-004-1** Máximo 20 widgets por usuario (`LimitsData.maxWidgets`).

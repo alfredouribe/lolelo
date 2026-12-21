@@ -178,7 +178,7 @@ signature: string,
 description: string,
 example: string,
 };
-export type TemplateSlug = 'compact-line' | 'card' | 'badge-only' | 'vertical' | 'neon' | 'esports' | 'glass' | 'split';
+export type TemplateSlug = 'compact-line' | 'card' | 'badge-only' | 'vertical' | 'neon' | 'esports' | 'glass' | 'split' | 'clockwork' | 'abyss' | 'stripes' | 'forge' | 'circuit' | 'spectral';
 export type TemplateSummaryData = {
 slug: TemplateSlug,
 name: string,

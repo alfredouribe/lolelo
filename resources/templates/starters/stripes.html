@@ -1,0 +1,21 @@
+<div class="w">
+  <span class="d panel"></span>
+  <span class="d bar a t1"></span><span class="d bar b t2"></span><span class="d bar a thin t3"></span><span class="d bar b t4"></span>
+  <span class="d bar b u1"></span><span class="d bar a u2"></span><span class="d bar b thin u3"></span>
+  <span class="d slash a l1"></span><span class="d slash b l2"></span><span class="d slash b r1"></span><span class="d slash a r2"></span>
+  <span class="icon cut"><img src="{{ icon_url }}" alt=""></span>
+
+  <div class="info">
+    <div class="name">{{ summoner_name }}</div>
+    <div class="rank">{{ rank_label }}</div>
+    {{#if is_ranked}}<div class="lp">{{ lp }} LP</div>{{/if}}
+  </div>
+
+  {{#if is_ranked}}<img class="emblem" src="{{ emblem_url }}" alt="{{ rank_label }}">{{/if}}
+
+  <div class="box">
+    <div class="record"><span class="win">W: {{ wins }}</span> <span class="loss">L: {{ losses }}</span></div>
+    {{#if streak_win}}<div class="streak win">▲ {{ streak }}</div>{{/if}}
+    {{#if streak_loss}}<div class="streak loss">▼ {{ streak | abs }}</div>{{/if}}
+  </div>
+</div>

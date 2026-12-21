@@ -15,4 +15,11 @@ enum TemplateSlug: string
     case Esports = 'esports';
     case Glass = 'glass';
     case Split = 'split';
+    // CR-006 (v0.5.0)
+    case Clockwork = 'clockwork';
+    case Abyss = 'abyss';
+    case Stripes = 'stripes';
+    case Forge = 'forge';
+    case Circuit = 'circuit';
+    case Spectral = 'spectral';
 }

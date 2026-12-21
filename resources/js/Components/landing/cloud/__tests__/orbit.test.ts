@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { SAMPLE_VARIABLES } from '@/render/templates/samples';
-import { templates } from '@/test/widgets';
+import { allTemplates as templates } from '@/test/widgets';
 
 import { buildDeck } from '../deck';
 import { ORBIT, type Motion, addScroll, introAt, makeNodes, pose, radiiFor, step } from '../orbit';
@@ -87,15 +87,20 @@ describe('orbit (CR-003)', () => {
 });
 
 describe('deck (CR-003)', () => {
-    it('cycles the 4 templates with varied made-up players, in the visitor language', () => {
+    it('cycles the 8 selected templates with varied made-up players, in the visitor language', () => {
         const deck = buildDeck(templates, SAMPLE_VARIABLES.ranked, 'en', 34);
 
         expect(deck).toHaveLength(34);
-        expect(deck.slice(0, 4).map((c) => c.template.slug)).toEqual([
+        expect(deck.slice(0, 9).map((c) => c.template.slug)).toEqual([
             'card',
-            'compact-line',
-            'vertical',
-            'badge-only',
+            'clockwork',
+            'neon',
+            'abyss',
+            'esports',
+            'spectral',
+            'glass',
+            'circuit',
+            'card',
         ]);
         expect(new Set(deck.map((c) => c.variables.tier)).size).toBeGreaterThanOrEqual(8);
         expect(new Set(deck.map((c) => c.id)).size).toBe(34);
