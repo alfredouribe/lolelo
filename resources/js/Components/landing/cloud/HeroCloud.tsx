@@ -101,7 +101,7 @@ export default function HeroCloud({ header, templates, sample, onTry }: Props) {
                             style={{ animationDelay: '0.2s' }}
                         >
                             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                            {t('landing.heroBadge')}
+                            {t('landing.heroBadge', { count: templates.length })}
                         </p>
 
                         <h1

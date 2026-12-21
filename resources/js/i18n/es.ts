@@ -185,7 +185,7 @@ const es = {
     'code.preview.rateLimited': 'Demasiadas actualizaciones, espera un momento.',
     'code.preview.failed': 'No se pudo actualizar la vista previa.',
     'landing.metaTitle': 'Tu rango de LoL en OBS, en un minuto',
-    'landing.heroBadge': '4 diseños para OBS que se actualizan solos',
+    'landing.heroBadge': ':count diseños para OBS que se actualizan solos',
     'landing.heroLine1': 'Tu próximo overlay de LoL',
     'landing.heroLine2': 'está por',
     'landing.heroAccent': 'aquí.',
@@ -227,6 +227,7 @@ const es = {
     'landing.feature5Title': 'Stats de sesión',
     'landing.feature5Body': 'Victorias, derrotas y LP ganados en el stream de hoy.',
     'landing.soon': 'Próximamente',
+    'landing.beta': 'Beta',
     'landing.faqTitle': 'Preguntas frecuentes',
     'landing.faq1Q': '¿Cómo lo pongo en OBS?',
     'landing.faq1A':

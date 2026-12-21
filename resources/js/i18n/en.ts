@@ -185,7 +185,7 @@ const en: Messages = {
     'code.preview.rateLimited': 'Too many updates, wait a moment.',
     'code.preview.failed': 'The preview could not be updated.',
     'landing.metaTitle': 'Your LoL rank in OBS, in a minute',
-    'landing.heroBadge': '4 OBS designs that update themselves',
+    'landing.heroBadge': ':count OBS designs that update themselves',
     'landing.heroLine1': 'Your next LoL overlay',
     'landing.heroLine2': 'is somewhere in',
     'landing.heroAccent': 'here.',
@@ -227,6 +227,7 @@ const en: Messages = {
     'landing.feature5Title': 'Session stats',
     'landing.feature5Body': 'Wins, losses and LP gained in today’s stream.',
     'landing.soon': 'Coming soon',
+    'landing.beta': 'Beta',
     'landing.faqTitle': 'FAQ',
     'landing.faq1Q': 'How do I add it to OBS?',
     'landing.faq1A':
