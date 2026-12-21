@@ -150,7 +150,7 @@ const PALETTES: Pick<WidgetColorsData, 'accent' | 'background'>[] = [
 /** list[i] cycling; lists here are never empty. */
 const at = <T>(list: readonly T[], i: number): T => list[i % list.length] as T;
 
-const ORDER: TemplateSlug[] = ['card', 'compact-line', 'vertical', 'badge-only'];
+const ORDER: TemplateSlug[] = ['card', 'neon', 'compact-line', 'esports', 'vertical', 'glass', 'badge-only', 'split'];
 
 export function buildDeck(
     templates: TemplateSummaryData[],

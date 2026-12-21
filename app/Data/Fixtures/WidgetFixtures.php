@@ -177,6 +177,17 @@ final class WidgetFixtures
         return CodeStarters::all(self::starterNames())[0];
     }
 
+    private static function starterFor(TemplateSlug $slug): CodeStarterData
+    {
+        foreach (CodeStarters::all(self::starterNames()) as $starter) {
+            if ($starter->slug === $slug) {
+                return $starter;
+            }
+        }
+
+        return self::starter();
+    }
+
     /** @return array<string, string> */
     private static function starterNames(): array
     {
@@ -222,14 +233,14 @@ final class WidgetFixtures
         );
     }
 
-    public static function render(WidgetStatus $status = WidgetStatus::Ok): WidgetRenderData
+    public static function render(WidgetStatus $status = WidgetStatus::Ok, TemplateSlug $slug = TemplateSlug::CompactLine): WidgetRenderData
     {
         $hasData = ! in_array($status, [WidgetStatus::Pending, WidgetStatus::Disabled], true);
 
         return new WidgetRenderData(
-            templateSlug: TemplateSlug::CompactLine,
+            templateSlug: $slug,
             templateVersion: 1,
-            config: TemplateFixtures::defaultConfig(TemplateSlug::CompactLine),
+            config: TemplateFixtures::defaultConfig($slug),
             status: $status,
             variables: $hasData ? VariablesFixtures::ranked() : null,
             pollIntervalSeconds: match ($status) {
@@ -246,17 +257,17 @@ final class WidgetFixtures
      * starter plus hostile payloads, compiled and rendered like the real thing (the sanitizer
      * removes the payloads; the sandbox would stop them anyway).
      */
-    public static function customRender(WidgetStatus $status = WidgetStatus::Ok, bool $withCss = true): WidgetRenderData
+    public static function customRender(WidgetStatus $status = WidgetStatus::Ok, bool $withCss = true, ?TemplateSlug $starter = null): WidgetRenderData
     {
-        $starter = self::starter();
+        $code = $starter !== null ? self::starterFor($starter) : self::starter();
         $hostile = '<img src="x" onerror="alert(1)"><script>alert(2)</script><a href="javascript:alert(3)">x</a>'
             .'<img src="https://evil.example/pixel.png"><svg onload="alert(4)"></svg>'
             .'<div style="background:url(https://evil.example/bg.png)">bg</div>'
             // Allowed: a small raster data: image (UrlPolicy), painted under the custom CSP.
             .'<img class="dot" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=">';
-        $css = $starter->css."\n@import url(https://evil.example/a.css);\n.line{background-image:url(https://evil.example/c.png)}";
+        $css = $code->css."\n@import url(https://evil.example/a.css);\n.line{background-image:url(https://evil.example/c.png)}";
 
-        $compiled = (new CompileCustomCode)->handle($starter->html.$hostile, $css);
+        $compiled = (new CompileCustomCode)->handle($code->html.($starter !== null ? '' : $hostile), $starter !== null ? $code->css : $css);
         $hasData = ! in_array($status, [WidgetStatus::Pending, WidgetStatus::Disabled], true);
         $html = $hasData && $compiled->template !== null
             ? (new HtmlPolicy)->sanitize((new TemplateEngine)->render($compiled->template, VariablesFixtures::ranked(), Locale::Es, CarbonImmutable::parse(SharedFixtures::NOW)))

@@ -11,11 +11,11 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('seeds the 4 system templates with the fixture default config (AC-004-17)', function (): void {
+it('seeds the 8 system templates with the fixture default config (AC-004-17)', function (): void {
     $this->seed(TemplateSeeder::class);
     $this->seed(TemplateSeeder::class); // idempotent
 
-    expect(Template::count())->toBe(4);
+    expect(Template::count())->toBe(8);
 
     foreach (TemplateSlug::cases() as $slug) {
         $template = Template::where('slug', $slug->value)->sole();

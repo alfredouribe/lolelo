@@ -11,7 +11,7 @@ test('create a widget from the editor', async ({ page, context }) => {
     await expect(page).toHaveURL(/\/widgets\/create$/);
     await expect(page.getByText('Mostrando datos de ejemplo')).toBeVisible();
 
-    await page.getByRole('radio', { name: /Tarjeta/ }).check({ force: true });
+    await page.getByRole('radio', { name: /^Tarjeta/ }).check({ force: true });
     await page.getByRole('textbox', { name: 'Riot ID' }).fill('Kaiser#LAN');
     await page.getByRole('button', { name: 'Buscar' }).click();
     await expect(page.getByTestId('player-result')).toContainText('Kaiser');

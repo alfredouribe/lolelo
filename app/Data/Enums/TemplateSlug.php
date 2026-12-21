@@ -10,4 +10,9 @@ enum TemplateSlug: string
     case Card = 'card';
     case BadgeOnly = 'badge-only';
     case Vertical = 'vertical';
+    // CR-005 (v0.4.0)
+    case Neon = 'neon';
+    case Esports = 'esports';
+    case Glass = 'glass';
+    case Split = 'split';
 }

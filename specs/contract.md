@@ -1,4 +1,4 @@
-# Contrato — Fases 1–2 (v0.3.0)
+# Contrato — Fases 1–2 (v0.4.0)
 
 > **Fuente de verdad ejecutable:** DTOs en [`app/Data/`](../app/Data/) y enums en [`app/Data/Enums/`](../app/Data/Enums/). Tipos TS generados en [`resources/js/types/generated.ts`](../resources/js/types/generated.ts).
 > Este documento describe rutas, qué DTO usa cada una, reglas de validación, errores y rate limits. Si hay discrepancia entre este documento y un DTO, **gana el DTO** y se abre un CR para alinear el documento.
@@ -222,7 +222,7 @@ Widget custom: `templateSlug = null` y `templateVersion = code_revision` (cambia
 | `Tier` | `IRON`, `BRONZE`, `SILVER`, `GOLD`, `PLATINUM`, `EMERALD`, `DIAMOND`, `MASTER`, `GRANDMASTER`, `CHALLENGER` |
 | `Division` | `I`, `II`, `III`, `IV` |
 | `StreakType` | `win`, `loss` |
-| `TemplateSlug` | `compact-line`, `card`, `badge-only`, `vertical` |
+| `TemplateSlug` | `compact-line`, `card`, `badge-only`, `vertical`, `neon`, `esports`, `glass`, `split` (CR-005) |
 | `WidgetField` | `icon`, `riot_id`, `level`, `emblem`, `rank`, `lp`, `wins_losses`, `winrate`, `streak`, `queue_label` |
 | `FontFamily` | `inter`, `montserrat`, `poppins`, `roboto_mono`, `bebas_neue` |
 | `WidgetSize` | `sm`, `md`, `lg`, `xl` |

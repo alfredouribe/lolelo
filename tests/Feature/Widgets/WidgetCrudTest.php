@@ -59,14 +59,14 @@ it('requires login', function (): void {
 
 // ---------------------------------------------------------------- create / edit pages
 
-it('renders the create page with the 4 templates and platforms (AC-004-04)', function (): void {
+it('renders the create page with the 8 templates and platforms (AC-004-04, CR-005)', function (): void {
     $props = $this->actingAs($this->user)->get('/widgets/create')
         ->assertOk()
         ->assertInertiaPropsMatch(WidgetFormPageData::class, 'Widgets/Create')
         ->viewData('page')['props'];
 
     expect($props['widget'])->toBeNull()
-        ->and(array_column($props['templates'], 'slug'))->toBe(['compact-line', 'card', 'badge-only', 'vertical'])
+        ->and(array_column($props['templates'], 'slug'))->toBe(['compact-line', 'card', 'badge-only', 'vertical', 'neon', 'esports', 'glass', 'split'])
         ->and($props['defaultPlatform'])->toBe('LA1')
         ->and($props['platforms'][0])->toBe(['value' => 'LA1', 'label' => 'Latinoamérica Norte (LA1)', 'region' => 'americas']);
 });
@@ -207,5 +207,5 @@ it('deletes widgets with their user, keeping the shared player', function (): vo
 
     $this->user->delete();
 
-    expect(Widget::count())->toBe(0)->and(Player::count())->toBe(1)->and(Template::count())->toBe(4);
+    expect(Widget::count())->toBe(0)->and(Player::count())->toBe(1)->and(Template::count())->toBe(8);
 });

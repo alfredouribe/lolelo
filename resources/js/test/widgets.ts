@@ -46,6 +46,43 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         transparentBackground: true,
         locale: 'es',
     },
+    // CR-005
+    neon: {
+        visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
+        colors: { text: '#E0F2FE', accent: '#22D3EE', background: '#0B1020E6', win: '#4ADE80', loss: '#F472B6' },
+        fontFamily: 'inter',
+        size: 'md',
+        align: 'left',
+        transparentBackground: false,
+        locale: 'es',
+    },
+    esports: {
+        visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
+        colors: { ...colors, background: '#16181DF0' },
+        fontFamily: 'montserrat',
+        size: 'md',
+        align: 'left',
+        transparentBackground: false,
+        locale: 'es',
+    },
+    glass: {
+        visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
+        colors: { text: '#F5F3FF', accent: '#A78BFA', background: '#1E1B4BCC', win: '#4ADE80', loss: '#FB7185' },
+        fontFamily: 'poppins',
+        size: 'md',
+        align: 'left',
+        transparentBackground: false,
+        locale: 'es',
+    },
+    split: {
+        visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
+        colors: { ...colors, background: '#0F1520E6' },
+        fontFamily: 'inter',
+        size: 'md',
+        align: 'left',
+        transparentBackground: false,
+        locale: 'es',
+    },
 };
 
 export const templates: TemplateSummaryData[] = [

@@ -35,6 +35,10 @@
 - [x] Pausar y borrar con `ConfirmDialog`. — AC-004-14/15
 - [x] Playwright (stub): flujo crear → buscar jugador → configurar → guardar → copiar URL.
 
+## CR-005 (2026-12-21)
+- [x] 4 templates nuevos (Neón, Esports, Cristal, Modular) — AC-004-17/25. Mismos `data-part` y pruebas compartidas que los 4 originales; sin `color-mix()` ni campos de color nuevos (el segundo tono sale de `win`/`loss`).
+- El e2e de crear widget elige la plantilla con `/^Tarjeta/`: la descripción de Cristal también dice "Tarjeta".
+
 ## Notas de implementación (2026-12-20)
 - **AC-004-14 (pausar desde la tarjeta del dashboard): solo desde el editor.** `WidgetSummaryData` no trae `config`, así que la tarjeta no puede armar el `WidgetUpsertData` completo que exige `widgets.update`. Para hacerlo desde la tarjeta hace falta un CR (p. ej. `PATCH /widgets/{widget}/active`).
 - **`widgets-sync`** (1/min por jugador) se aplica dentro de `WidgetSyncController`, después de la policy: el middleware `throttle` corre antes del route model binding y no conoce el jugador. Mismo comportamiento que la tabla de limiters del contrato.
