@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Data\Fixtures;
 
 use App\CustomCode\CodeStarters;
+use App\CustomCode\CompileCustomCode;
+use App\CustomCode\HtmlPolicy;
 use App\Data\CustomCode\CodeRevisionData;
 use App\Data\CustomCode\CodeRevisionSummaryData;
 use App\Data\CustomCode\CodeStarterData;
@@ -25,6 +27,8 @@ use App\Data\Widgets\WidgetFormPageData;
 use App\Data\Widgets\WidgetOptionsData;
 use App\Data\Widgets\WidgetSummaryData;
 use App\TemplateEngine\Docs;
+use App\TemplateEngine\TemplateEngine;
+use Carbon\CarbonImmutable;
 
 final class WidgetFixtures
 {
@@ -235,5 +239,36 @@ final class WidgetFixtures
             },
             serverTime: SharedFixtures::NOW,
         );
+    }
+
+    /**
+     * A custom-code widget on the render domain (stub ?custom=1, AC-009-12/16): the compact-line
+     * starter plus hostile payloads, compiled and rendered like the real thing (the sanitizer
+     * removes the payloads; the sandbox would stop them anyway).
+     */
+    public static function customRender(WidgetStatus $status = WidgetStatus::Ok, bool $withCss = true): WidgetRenderData
+    {
+        $starter = self::starter();
+        $hostile = '<img src="x" onerror="alert(1)"><script>alert(2)</script><a href="javascript:alert(3)">x</a>'
+            .'<img src="https://evil.example/pixel.png"><svg onload="alert(4)"></svg>'
+            .'<div style="background:url(https://evil.example/bg.png)">bg</div>'
+            // Allowed: a small raster data: image (UrlPolicy), painted under the custom CSP.
+            .'<img class="dot" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=">';
+        $css = $starter->css."\n@import url(https://evil.example/a.css);\n.line{background-image:url(https://evil.example/c.png)}";
+
+        $compiled = (new CompileCustomCode)->handle($starter->html.$hostile, $css);
+        $hasData = ! in_array($status, [WidgetStatus::Pending, WidgetStatus::Disabled], true);
+        $html = $hasData && $compiled->template !== null
+            ? (new HtmlPolicy)->sanitize((new TemplateEngine)->render($compiled->template, VariablesFixtures::ranked(), Locale::Es, CarbonImmutable::parse(SharedFixtures::NOW)))
+            : null;
+
+        $data = self::render($status);
+        $data->templateSlug = null;
+        $data->templateVersion = 3;
+        $data->customHtml = $html;
+        $data->customCss = $withCss ? $compiled->css : null;
+        $data->customHash = $html !== null ? sha1($html) : null;
+
+        return $data;
     }
 }

@@ -7,7 +7,7 @@
 
 const IMAGE_HOSTS = ['https://ddragon.leagueoflegends.com', 'https://raw.communitydragon.org'];
 
-/** [family, weight, file] of the self-hosted widget fonts (public/fonts, D-12). */
+/** [family, weight, file] of the self-hosted widget fonts (public/fonts, D-12), served with CORS by frame.fonts. */
 const FONTS: [string, number, string][] = [
     ['Inter', 400, 'inter-latin-400-normal'],
     ['Inter', 700, 'inter-latin-700-normal'],
@@ -23,7 +23,7 @@ const FONTS: [string, number, string][] = [
 export function fontFaces(origin: string): string {
     return FONTS.map(
         ([family, weight, file]) =>
-            `@font-face{font-family:'${family}';font-style:normal;font-weight:${weight};font-display:block;src:url('${origin}/fonts/${file}.woff2') format('woff2')}`,
+            `@font-face{font-family:'${family}';font-style:normal;font-weight:${weight};font-display:block;src:url('${origin}/frame-fonts/${file}.woff2') format('woff2')}`,
     ).join('');
 }
 

@@ -149,3 +149,33 @@ it('serves warm custom render.data fast (AC-009-11, p95 < 50 ms)', function (): 
 
     expect($times[(int) floor(0.95 * (count($times) - 1))])->toBeLessThan(50.0);
 })->group('perf');
+
+it('relaxes the page policy only for custom widgets: inline styles and data: images (AC-009-14)', function (): void {
+    $custom = Widget::factory()->custom()->create();
+    $template = Widget::factory()->create();
+
+    $customPolicy = (string) $this->get(customRenderUrl($custom->public_token))->headers->get('Content-Security-Policy');
+    $templatePolicy = (string) $this->get(customRenderUrl($template->public_token))->headers->get('Content-Security-Policy');
+
+    expect($customPolicy)->toContain("style-src 'self' 'unsafe-inline'")
+        ->toContain('img-src \'self\' https://ddragon.leagueoflegends.com https://raw.communitydragon.org data:')
+        ->toContain("script-src 'self';")
+        ->toContain("default-src 'none'")
+        ->and($templatePolicy)->toContain("style-src 'self';")
+        ->not->toContain('data:')
+        ->not->toContain('unsafe-inline');
+});
+
+it('serves the iframe fonts with CORS on any host and nothing else (AC-009-14)', function (): void {
+    $font = $this->get('http://render.lolelo.test/frame-fonts/inter-latin-400-normal.woff2');
+
+    $font->assertOk()
+        ->assertHeader('Access-Control-Allow-Origin', '*')
+        ->assertHeader('Content-Type', 'font/woff2')
+        ->assertCookieMissing(config('session.cookie'));
+    expect((string) $font->headers->get('Cache-Control'))->toContain('immutable');
+
+    $this->get('http://localhost/frame-fonts/inter-latin-400-normal.woff2')->assertOk();
+    $this->get('http://render.lolelo.test/frame-fonts/missing.woff2')->assertNotFound();
+    $this->get('http://render.lolelo.test/frame-fonts/app.css')->assertNotFound();
+});

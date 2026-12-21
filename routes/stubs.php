@@ -41,6 +41,7 @@ use App\Data\Profile\ProfileUpdateData;
 use App\Data\Shared\ErrorData;
 use App\Data\Widgets\WidgetUpsertData;
 use App\Http\Controllers\WidgetPreviewController;
+use App\Http\Middleware\RenderSecurityHeaders;
 use App\Http\Middleware\StubAuthenticate;
 use App\Support\Stubs;
 use Illuminate\Http\Request;
@@ -195,6 +196,11 @@ Route::domain(config('app.render_domain'))->middleware('render')->group(function
 
         $status = WidgetStatus::tryFrom((string) $request->query('status', 'ok')) ?? WidgetStatus::Ok;
 
+        // 009: ?custom=1 → a custom-code widget (the CSS only on render.show, like the real one).
+        if ($request->boolean('custom')) {
+            return WidgetFixtures::customRender($status, withCss: ! str_ends_with($request->path(), '/data'));
+        }
+
         return WidgetFixtures::render($status);
     };
 
@@ -204,6 +210,7 @@ Route::domain(config('app.render_domain'))->middleware('render')->group(function
         if ($data === null) {
             return response('<!DOCTYPE html><html><head><meta charset="utf-8"><title>404</title></head><body style="margin:0"></body></html>', 404);
         }
+        $request->attributes->set(RenderSecurityHeaders::CUSTOM, $data->templateSlug === null);
 
         return response()->view('render.show', [
             'data' => $data,

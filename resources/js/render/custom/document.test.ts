@@ -20,7 +20,7 @@ describe('buildSrcdoc (AC-009-12)', () => {
 
     it('declares the 9 font faces from the render origin', () => {
         expect(doc.match(/@font-face/g)).toHaveLength(9);
-        expect(doc).toContain("url('https://render.test/fonts/inter-latin-400-normal.woff2')");
+        expect(doc).toContain("url('https://render.test/frame-fonts/inter-latin-400-normal.woff2')");
     });
 
     it('cannot be closed from the css', () => {

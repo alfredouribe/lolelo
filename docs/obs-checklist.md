@@ -37,3 +37,31 @@ Registrar aquí fecha, versión de OBS/Streamlabs y resultado de la última pasa
 | Fecha | OBS | Streamlabs | Resultado |
 |---|---|---|---|
 | — | — | — | pendiente |
+
+## Widgets de código — spike S-1 (009, AC-009-12/13/14)
+Chromium de escritorio (Playwright) ya pasó estos puntos el 2026-12-21: la CSP de la página se
+hereda en el `srcdoc` (por eso los widgets de código llevan `style-src 'unsafe-inline'` y
+`img-src … data:`), las fuentes cargan por `/frame-fonts` con CORS, el fondo es transparente y el
+cambio de datos se hace con doble iframe. Falta confirmarlo en el CEF de OBS, que va atrasado.
+
+Preparación:
+- [ ] Detener `npm run dev` (con el dev server la CSP se relaja) y correr `npm run build`.
+- [ ] `php artisan serve` y `php artisan queue:work` corriendo; un widget en modo **Código** guardado,
+      con datos (estado `ok`). Sirve uno hecho con el starter "Línea compacta".
+
+En OBS Studio:
+- [ ] Fuente **Navegador** con la URL del widget, **1920 × 1080** (el iframe ocupa toda la fuente;
+      el widget se posiciona con tu CSS).
+- [ ] (a) El widget se ve **con su estilo** (colores, píldora, tamaños), no como texto plano.
+- [ ] (b) La tipografía es la del CSS (p. ej. Inter), no Times / Arial de reemplazo.
+- [ ] (d) Fuera del widget se ve la escena: **fondo transparente**, sin rectángulo blanco ni negro.
+- [ ] (c) **Sin parpadeo:** dejar la fuente 3–4 minutos mientras cambian los datos (o forzar un
+      cambio: botón "Actualizar" del panel) y mirar que nunca quede vacía ni destelle al refrescar.
+- [ ] Editar el código en el editor y guardar → OBS recarga solo y muestra el código nuevo (≤ 60 s).
+- [ ] Clic derecho → **Interactuar** → consola: ningún error de CSP ni de CORS. (El aviso "Blocked
+      script execution in 'about:srcdoc'" solo aparece si alguien intenta correr scripts: es el
+      sandbox funcionando.)
+
+Si (a), (b) o (d) fallan en OBS pero pasan en Chrome con la misma URL, anotar la versión de OBS
+(Ayuda → Acerca de) y el error de la consola: la alternativa prevista (Q-009-2) es servir el
+documento del iframe desde una ruta propia (`render.frame`) con su propia CSP.
