@@ -67,6 +67,28 @@ describe('Landing', () => {
         const links = screen.getAllByRole('link', { name: /Ir a mi panel/ });
         expect(links.length).toBeGreaterThan(0);
         links.forEach((link) => expect(link.getAttribute('href')).toBe('/dashboard'));
+        // The language selector is for guests only (CR-007).
+        expect(screen.queryByRole('group', { name: 'Idioma' })).toBeNull();
+    });
+
+    it('lets a guest switch the landing language (CR-007)', () => {
+        render(<Landing {...page} />);
+        const group = screen.getByRole('group', { name: 'Idioma' });
+        const spanish = screen.getByRole('button', { name: 'Español' });
+        const english = screen.getByRole('button', { name: 'English' });
+        expect(group.contains(english)).toBe(true);
+        expect(spanish.getAttribute('aria-pressed')).toBe('true');
+        expect(english.getAttribute('lang')).toBe('en');
+
+        fireEvent.click(spanish);
+        expect(router.post).not.toHaveBeenCalled();
+
+        fireEvent.click(english);
+        expect(router.post).toHaveBeenCalledWith(
+            '/locale',
+            { locale: 'en' },
+            expect.objectContaining({ preserveScroll: true }),
+        );
     });
 
     it('opens a cloud card and preselects its template in the form (AC-006-15/16)', () => {

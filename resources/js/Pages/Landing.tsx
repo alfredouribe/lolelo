@@ -4,6 +4,7 @@ import { useState } from 'react';
 import HeroCloud from '@/Components/landing/cloud/HeroCloud';
 import Faq from '@/Components/landing/Faq';
 import Features from '@/Components/landing/Features';
+import LanguageSwitch from '@/Components/landing/LanguageSwitch';
 import TryItForm, { type TryRequest } from '@/Components/landing/TryItForm';
 import TryItResult from '@/Components/landing/TryItResult';
 import { useT } from '@/i18n';
@@ -48,6 +49,7 @@ export default function Landing({ platforms, defaultPlatform, templates, sampleV
     return (
         <GuestLayout
             nav={nav}
+            footer={<LanguageSwitch />}
             hero={(header) => (
                 <HeroCloud header={header} templates={templates} sample={sampleVariables} onTry={tryTemplate} />
             )}

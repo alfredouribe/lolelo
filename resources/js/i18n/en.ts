@@ -229,6 +229,7 @@ const en: Messages = {
     'landing.feature5Body': 'Wins, losses and LP gained in today’s stream.',
     'landing.soon': 'Coming soon',
     'landing.beta': 'Beta',
+    'landing.language': 'Language',
     'landing.faqTitle': 'FAQ',
     'landing.faq1Q': 'How do I add it to OBS?',
     'landing.faq1A':

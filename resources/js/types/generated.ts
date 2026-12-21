@@ -208,6 +208,9 @@ templateSlug: TemplateSlug,
 config: WidgetConfigData,
 variables: WidgetVariablesData,
 };
+export type UpdateLocaleData = {
+locale: Locale,
+};
 export type WidgetColorsData = {
 text: string,
 accent: string,

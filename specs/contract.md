@@ -1,4 +1,4 @@
-# Contrato — Fases 1–2 (v0.5.0)
+# Contrato — Fases 1–2 (v0.6.0)
 
 > **Fuente de verdad ejecutable:** DTOs en [`app/Data/`](../app/Data/) y enums en [`app/Data/Enums/`](../app/Data/Enums/). Tipos TS generados en [`resources/js/types/generated.ts`](../resources/js/types/generated.ts).
 > Este documento describe rutas, qué DTO usa cada una, reglas de validación, errores y rate limits. Si hay discrepancia entre este documento y un DTO, **gana el DTO** y se abre un CR para alinear el documento.
@@ -33,6 +33,7 @@ Además Ziggy (`ziggy`) y `errors` (bag estándar de Inertia), que no son DTOs.
 |---|---|---|---|---|---|---|
 | GET | `/` | `home` | — | Inertia `Landing` ← `LandingPageData` | — | 006 |
 | POST | `/try/preview` | `try.preview` | — | JSON `TryPreviewResponseData` | `TryPreviewRequestData` | 006 |
+| POST | `/locale` | `locale.update` | guest | 302 → `home` + cookie `locale` (1 año); 422 si el locale no es válido | `UpdateLocaleData` `{ locale: Locale }` | 006 (CR-007) |
 | GET | `/legal/terms` | `legal.terms` | — | Inertia `Legal/Terms` (sin props propias) | — | 006 |
 | GET | `/legal/privacy` | `legal.privacy` | — | Inertia `Legal/Privacy` (sin props propias) | — | 006 |
 | GET | `/auth/google/redirect` | `auth.google.redirect` | guest | 302 → Google | — | 001 |

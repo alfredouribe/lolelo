@@ -16,6 +16,8 @@ export default defineConfig({
     use: {
         baseURL: `http://127.0.0.1:${port}`,
         trace: 'on-first-retry',
+        // Spanish browser by default; the landing follows it (CR-007). English cases set their own.
+        locale: 'es-MX',
     },
     projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
     webServer: {

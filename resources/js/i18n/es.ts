@@ -229,6 +229,7 @@ const es = {
     'landing.feature5Body': 'Victorias, derrotas y LP ganados en el stream de hoy.',
     'landing.soon': 'Próximamente',
     'landing.beta': 'Beta',
+    'landing.language': 'Idioma',
     'landing.faqTitle': 'Preguntas frecuentes',
     'landing.faq1Q': '¿Cómo lo pongo en OBS?',
     'landing.faq1A':

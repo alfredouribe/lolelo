@@ -65,6 +65,7 @@ const knownRoutes: Record<string, string> = {
     'widgets.revisions.show': '/widgets/{id}/revisions/{revision}',
     home: '/',
     'try.preview': '/try/preview',
+    'locale.update': '/locale',
     'legal.terms': '/legal/terms',
     'legal.privacy': '/legal/privacy',
 };

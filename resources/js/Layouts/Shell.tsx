@@ -17,10 +17,12 @@ type Props = {
      * over its scene; with a hero the header is 4rem tall and has no border.
      */
     hero?: (header: ReactNode) => ReactNode;
+    /** Extra footer content (the landing language selector, CR-007). */
+    footer?: ReactNode;
     children: ReactNode;
 };
 
-export default function Shell({ nav, hero, children }: Props) {
+export default function Shell({ nav, hero, footer, children }: Props) {
     const t = useT();
     const { appName, auth, flash, stubs } = usePage<SharedPropsData>().props;
     const brandHref = (auth.user ? routeIf('dashboard') : null) ?? routeIf('home') ?? '/';
@@ -55,7 +57,7 @@ export default function Shell({ nav, hero, children }: Props) {
                 <div className="mx-auto max-w-5xl">{children}</div>
             </main>
 
-            <SiteFooter appName={appName} />
+            <SiteFooter appName={appName} extra={footer} />
         </div>
     );
 }

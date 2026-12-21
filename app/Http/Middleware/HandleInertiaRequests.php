@@ -53,8 +53,13 @@ class HandleInertiaRequests extends Middleware
         );
 
         if (Stubs::enabled()) {
-            $props = SharedFixtures::shared(guest: ! Stubs::loggedIn($request));
+            $guest = ! Stubs::loggedIn($request);
+            $props = SharedFixtures::shared(guest: $guest);
             $props->flash = $flash;
+            if ($guest) {
+                // Guests get what SetLocale decided (the landing follows the browser, CR-007).
+                $props->locale = Locale::tryFrom(app()->getLocale()) ?? Locale::Es;
+            }
 
             return $props;
         }
