@@ -11,7 +11,7 @@ const FEATURES = [
     { key: 5, tag: 'landing.soon' },
 ] as const;
 
-/** Differentiators (AC-006-01): minimal templates, auto refresh, no linking; code mode in beta (007) and session stats "soon". */
+/** Differentiators (AC-006-01): minimal to themed templates, auto refresh, no linking; code mode in beta (007) and session stats "soon". */
 export default function Features() {
     const t = useT();
     const { appName } = usePage<SharedPropsData>().props;

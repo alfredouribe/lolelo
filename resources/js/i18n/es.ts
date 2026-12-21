@@ -216,8 +216,9 @@ const es = {
     'landing.resultChangeTemplate': 'Prueba otro diseño',
     'landing.resultCta': 'Crear mi widget con este jugador',
     'landing.featuresTitle': '¿Por qué :app?',
-    'landing.feature1Title': 'Minimalistas de verdad',
-    'landing.feature1Body': 'Pensados para no tapar el juego: se leen de un vistazo y cargan al instante en OBS.',
+    'landing.feature1Title': 'Desde minimalistas hasta temáticos',
+    'landing.feature1Body':
+        'Una línea discreta que no tapa el juego o un marco con engranajes, púas o niebla. Todos se leen de un vistazo y cargan al instante en OBS.',
     'landing.feature2Title': 'Se actualizan solos',
     'landing.feature2Body': 'Tu LP, victorias y racha cambian mientras juegas, sin tocar OBS.',
     'landing.feature3Title': 'Sin vincular tu cuenta',

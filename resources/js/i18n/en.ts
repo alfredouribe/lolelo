@@ -216,8 +216,9 @@ const en: Messages = {
     'landing.resultChangeTemplate': 'Try another design',
     'landing.resultCta': 'Create my widget with this player',
     'landing.featuresTitle': 'Why :app?',
-    'landing.feature1Title': 'Truly minimal',
-    'landing.feature1Body': 'Made not to cover the game: readable at a glance and instant to load in OBS.',
+    'landing.feature1Title': 'From minimal to themed',
+    'landing.feature1Body':
+        'A discreet line that stays out of the game or a frame with gears, thorns or mist. All readable at a glance and instant to load in OBS.',
     'landing.feature2Title': 'They update themselves',
     'landing.feature2Body': 'Your LP, wins and streak change while you play, without touching OBS.',
     'landing.feature3Title': 'No account linking',
