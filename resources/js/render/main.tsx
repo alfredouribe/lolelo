@@ -10,8 +10,9 @@ import { render } from 'preact';
 
 import type { WidgetRenderData, WidgetVariablesData } from '@/types/generated';
 
+import { CustomFrames } from './custom/frames';
 import { startPoller } from './poller';
-import { CHECKER_BACKGROUND, dataUrl, visibleVariables } from './view';
+import { CHECKER_BACKGROUND, type CustomPaint, dataUrl, visibleCustom, visibleVariables } from './view';
 import { Widget } from './Widget';
 
 const root = document.getElementById('widget');
@@ -21,7 +22,27 @@ if (root && payload?.textContent) {
     let data = JSON.parse(payload.textContent) as WidgetRenderData;
     let lastKnown: WidgetVariablesData | null = data.variables;
 
-    const paint = () => render(<Widget data={data} variables={visibleVariables(data, lastKnown)} />, root);
+    // Custom code (007/009): sandboxed iframes instead of a template. The CSS only comes in this
+    // first payload (render.data does not repeat it); a new code revision reloads the page.
+    const isCustom = data.templateSlug === null;
+    const css = data.customCss ?? '';
+    const frames = isCustom ? new CustomFrames(root, window.location.origin) : null;
+    let lastCustom: CustomPaint | null = null;
+
+    const paint = () => {
+        if (frames) {
+            const custom = visibleCustom(data, lastCustom);
+            root.dataset.status = data.status;
+            if (custom) {
+                lastCustom = custom;
+                frames.show(custom.hash, custom.html, css);
+            } else {
+                frames.clear();
+            }
+            return;
+        }
+        render(<Widget data={data} variables={visibleVariables(data, lastKnown)} />, root);
+    };
 
     if (new URLSearchParams(window.location.search).get('bg') === 'checker') {
         document.body.style.background = CHECKER_BACKGROUND;
@@ -35,11 +56,17 @@ if (root && payload?.textContent) {
         templateVersion: data.templateVersion,
         firstDelaySeconds: data.pollIntervalSeconds,
         onData(next) {
+            // Switched between template and code: the page must start over (CSS, bundle path).
+            if ((next.templateSlug === null) !== isCustom) {
+                window.location.reload();
+                return;
+            }
             data = next;
             lastKnown = next.variables ?? lastKnown;
             paint();
         },
         onGone() {
+            frames?.clear();
             render(null, root);
         },
         reload() {

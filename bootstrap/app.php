@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Render\FrameFontController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RejectRenderDomain;
 use App\Http\Middleware\RenderSecurityHeaders;
@@ -23,6 +24,12 @@ return Application::configure(basePath: dirname(__DIR__))
             Route::domain((string) config('app.render_domain'))
                 ->middleware('render')
                 ->group(base_path('routes/render.php'));
+
+            // Fonts of the custom-code iframe (009): on any host (render domain and the editor
+            // preview), no session, CORS for the iframe's opaque origin.
+            Route::get('/frame-fonts/{file}', FrameFontController::class)
+                ->where('file', '[a-z0-9-]+\.woff2')
+                ->name('frame.fonts');
 
             // Registered last so stub routes take precedence over any real route with the same URI.
             if (Stubs::enabled()) {

@@ -16,7 +16,24 @@ column: number,
 code: string,
 message: string,
 };
+export type CodeRevisionData = {
+id: number,
+createdAt: string,
+html: string,
+css: string,
+};
+export type CodeRevisionSummaryData = {
+id: number,
+createdAt: string,
+sizeBytes: number,
+};
 export type CodeSource = 'html' | 'css';
+export type CodeStarterData = {
+slug: TemplateSlug,
+name: string,
+html: string,
+css: string,
+};
 export type CursorPaginatedDataCollection<TKey, TValue> = CursorPaginator<TKey, TValue>;
 export type CursorPaginator<TKey, TValue> = {
 data: TKey extends string ? Record<TKey, TValue> : TValue[],
@@ -35,6 +52,25 @@ prev_page_url: string | null,
 },
 };
 export type CursorPaginatorInterface<TKey, TValue> = CursorPaginator<TKey, TValue>;
+export type CustomPreviewData = {
+html: string | null,
+css: string | null,
+diagnostics: CodeDiagnosticData[],
+variables: WidgetVariablesData,
+};
+export type CustomPreviewRequestData = {
+html: string,
+css: string,
+locale: Locale,
+source: CustomPreviewSource,
+sample: CustomPreviewSample | null,
+gameName: string | null,
+tagLine: string | null,
+platform: Platform | null,
+queue: Queue | null,
+};
+export type CustomPreviewSample = 'ranked' | 'apex' | 'unranked' | 'losing';
+export type CustomPreviewSource = 'sample' | 'player';
 export type DashboardPageData = {
 widgets: WidgetSummaryData[],
 limits: LimitsData,
@@ -191,10 +227,14 @@ locale: Locale,
 export type WidgetDetailData = {
 id: string,
 name: string,
+mode: WidgetMode,
 templateSlug: TemplateSlug | null,
 player: PlayerData,
 queue: Queue,
 config: WidgetConfigData,
+customHtml: string | null,
+customCss: string | null,
+codeRevision: number,
 isActive: boolean,
 publicUrl: string,
 createdAt: string,
@@ -208,6 +248,11 @@ platforms: PlatformOptionData[],
 defaultPlatform: Platform,
 options: WidgetOptionsData,
 limits: LimitsData,
+customCodeEnabled: boolean,
+starters: CodeStarterData[],
+revisions: CodeRevisionSummaryData[],
+templateVariables: TemplateVariableDocData[],
+templateFilters: TemplateFilterDocData[],
 };
 export type WidgetMode = 'template' | 'custom';
 export type WidgetOptionsData = {
@@ -235,6 +280,7 @@ export type WidgetStatus = 'ok' | 'stale' | 'pending' | 'unavailable' | 'disable
 export type WidgetSummaryData = {
 id: string,
 name: string,
+mode: WidgetMode,
 templateSlug: TemplateSlug | null,
 templateName: string | null,
 player: PlayerData,
@@ -249,10 +295,13 @@ name: string,
 gameName: string,
 tagLine: string,
 platform: Platform,
-templateSlug: TemplateSlug,
+templateSlug: TemplateSlug | null,
 queue: Queue,
 config: WidgetConfigData,
 isActive: boolean,
+mode: WidgetMode,
+customHtml: string | null,
+customCss: string | null,
 };
 export type WidgetVariablesData = {
 summoner_name: string,

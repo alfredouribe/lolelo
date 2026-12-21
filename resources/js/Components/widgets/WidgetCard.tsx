@@ -18,7 +18,8 @@ export default function WidgetCard({ widget, locale }: { widget: WidgetSummaryDa
                 <div className="min-w-0">
                     <h2 className="truncate font-semibold">{widget.name}</h2>
                     <p className="text-xs text-neutral-500">
-                        {widget.templateName} · {t(`widget.queue.${widget.queue}`)}
+                        {widget.mode === 'custom' ? t('widget.code') : widget.templateName} ·{' '}
+                        {t(`widget.queue.${widget.queue}`)}
                     </p>
                 </div>
                 <span

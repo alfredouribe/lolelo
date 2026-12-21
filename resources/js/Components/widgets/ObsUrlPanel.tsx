@@ -9,7 +9,8 @@ import CopyButton from './CopyButton';
 
 type Props = {
     url: string;
-    slug: TemplateSlug;
+    /** Null for a custom-code widget: its iframe fills the whole Browser Source (AC-009-12). */
+    slug: TemplateSlug | null;
     size: WidgetSize;
     /** AC-005-10: POST widgets.token.regenerate (after the confirmation here). */
     onRegenerate?: () => void;
@@ -20,8 +21,8 @@ type Props = {
 export default function ObsUrlPanel({ url, slug, size, onRegenerate, regenerating = false }: Props) {
     const t = useT();
     const [confirming, setConfirming] = useState(false);
-    const width = Math.round(OBS_SIZE[slug].width * SCALE[size]);
-    const height = Math.round(OBS_SIZE[slug].height * SCALE[size]);
+    const width = slug ? Math.round(OBS_SIZE[slug].width * SCALE[size]) : 1920;
+    const height = slug ? Math.round(OBS_SIZE[slug].height * SCALE[size]) : 1080;
 
     return (
         <section
@@ -41,7 +42,7 @@ export default function ObsUrlPanel({ url, slug, size, onRegenerate, regeneratin
             </div>
             <ol className="list-decimal space-y-1 pl-5 text-xs text-neutral-300">
                 <li>{t('obs.step1')}</li>
-                <li>{t('obs.step2', { width, height })}</li>
+                <li>{t(slug ? 'obs.step2' : 'obs.step2Custom', { width, height })}</li>
                 <li>{t('obs.step3')}</li>
             </ol>
             <div className="flex flex-wrap items-center justify-between gap-2">

@@ -1,0 +1,24 @@
+<div class="card">
+  <div class="header">
+    <img class="icon" src="{{ icon_url }}" alt="">
+    <div>
+      <div class="name">{{ riot_id }}</div>
+      <div class="level">{{ level }}</div>
+    </div>
+  </div>
+  <div class="rank">
+    {{#if is_ranked}}<img class="emblem" src="{{ emblem_url }}" alt="{{ rank_label }}">{{/if}}
+    <div>
+      <div class="queue">{{ queue_label }}</div>
+      <div class="tier">{{ rank_label }}</div>
+      {{#if is_ranked}}<div class="lp">{{ lp }} LP</div>{{/if}}
+    </div>
+  </div>
+  <div class="bar"><div class="fill" style="width: {{ winrate }}%"></div></div>
+  <div class="record">
+    <span><b class="win">{{ wins }}</b> – <b class="loss">{{ losses }}</b></span>
+    <span>{{ winrate | percent }}</span>
+    {{#if streak_win}}<span class="win">▲ {{ streak }}</span>{{/if}}
+    {{#if streak_loss}}<span class="loss">▼ {{ streak | abs }}</span>{{/if}}
+  </div>
+</div>

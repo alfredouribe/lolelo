@@ -15,7 +15,7 @@ declare(strict_types=1);
 | Login: GET /auth/google/redirect signs in the fixture user directly.
 |
 | Scenario switches (stub-only, not part of the contract):
-|   /dashboard?empty=1 · /widgets/create?full=1
+|   /dashboard?empty=1 · /widgets/create?full=1 · /widgets/{id}/edit?mode=custom (007)
 |   /players/lookup?…&case=ranked|master|unranked|losingStreak&status=ok|stale|pending
 |   /players/lookup?gameName=notfound&… → 404 RIOT_ACCOUNT_NOT_FOUND
 |   POST /try/preview?fail=404|429|503 (or gameName "notfound") → error answers
@@ -25,7 +25,9 @@ declare(strict_types=1);
 | Registered from bootstrap/app.php only when App\Support\Stubs::enabled().
 */
 
+use App\Actions\Widgets\SaveCustomCode;
 use App\Data\Enums\ErrorCode;
+use App\Data\Enums\WidgetMode;
 use App\Data\Enums\WidgetStatus;
 use App\Data\Fixtures\LandingFixtures;
 use App\Data\Fixtures\PlayerFixtures;
@@ -38,6 +40,8 @@ use App\Data\Profile\ProfileDeleteData;
 use App\Data\Profile\ProfileUpdateData;
 use App\Data\Shared\ErrorData;
 use App\Data\Widgets\WidgetUpsertData;
+use App\Http\Controllers\WidgetPreviewController;
+use App\Http\Middleware\RenderSecurityHeaders;
 use App\Http\Middleware\StubAuthenticate;
 use App\Support\Stubs;
 use Illuminate\Http\Request;
@@ -46,9 +50,20 @@ use Inertia\Inertia;
 
 $ok = fn (string $message) => back()->with('success', "[stub] {$message}");
 
+// 007: custom code is compiled for real (no database needed), so errors and warnings are the real ones.
+$saved = function (Request $request, string $message): string {
+    $data = WidgetUpsertData::validateAndCreate($request->all());
+    if ($data->mode !== WidgetMode::Custom) {
+        return "[stub] {$message}";
+    }
+    $warnings = count(app(SaveCustomCode::class)->compile($data)->warnings());
+
+    return '[stub] '.($warnings > 0 ? trans_choice('widgets.flash.saved_with_warnings', $warnings, ['count' => $warnings]) : $message);
+};
+
 // ---------------------------------------------------------------- main domain
 
-Route::middleware('web')->group(function () use ($ok): void {
+Route::middleware('web')->group(function () use ($ok, $saved): void {
     // 006 — landing
     Route::get('/', fn () => Inertia::render('Landing', LandingFixtures::page()->toArray()))->name('home');
 
@@ -91,7 +106,7 @@ Route::middleware('web')->group(function () use ($ok): void {
         return redirect()->route('home');
     })->name('logout');
 
-    Route::middleware(StubAuthenticate::class)->group(function () use ($ok): void {
+    Route::middleware(StubAuthenticate::class)->group(function () use ($ok, $saved): void {
         // 001/004 — dashboard
         Route::get('/dashboard', fn (Request $request) => Inertia::render(
             'Dashboard/Index',
@@ -140,19 +155,16 @@ Route::middleware('web')->group(function () use ($ok): void {
             return Inertia::render('Widgets/Create', $page->toArray());
         })->name('widgets.create');
 
-        Route::post('/widgets', function (Request $request) {
-            WidgetUpsertData::validate($request->all());
+        Route::post('/widgets', function (Request $request) use ($saved) {
+            $message = $saved($request, 'Widget creado');
+            $custom = $request->input('mode') === 'custom' ? ['mode' => 'custom'] : [];
 
-            return redirect()->route('widgets.edit', WidgetFixtures::ID)->with('success', '[stub] Widget creado');
+            return redirect()->route('widgets.edit', [WidgetFixtures::ID, ...$custom])->with('success', $message);
         })->name('widgets.store');
 
-        Route::get('/widgets/{widget}/edit', fn () => Inertia::render('Widgets/Edit', WidgetFixtures::editPage()->toArray()))->name('widgets.edit');
+        Route::get('/widgets/{widget}/edit', fn (Request $request) => Inertia::render('Widgets/Edit', ($request->query('mode') === 'custom' ? WidgetFixtures::customEditPage() : WidgetFixtures::editPage())->toArray()))->name('widgets.edit');
 
-        Route::put('/widgets/{widget}', function (Request $request) use ($ok) {
-            WidgetUpsertData::validate($request->all());
-
-            return $ok('Widget guardado');
-        })->name('widgets.update');
+        Route::put('/widgets/{widget}', fn (Request $request) => back()->with('success', $saved($request, 'Widget guardado')))->name('widgets.update');
 
         Route::delete('/widgets/{widget}', fn () => redirect()->route('dashboard')->with('success', '[stub] Widget eliminado'))->name('widgets.destroy');
 
@@ -161,6 +173,16 @@ Route::middleware('web')->group(function () use ($ok): void {
 
         // 005 — token
         Route::post('/widgets/{widget}/token', fn () => $ok('URL regenerada'))->name('widgets.token.regenerate');
+
+        // 007 — custom code. The preview is the real one, always with an example player (no Riot, no database).
+        Route::post('/widgets/preview', function (Request $request) {
+            $request->merge(['source' => 'sample', 'sample' => $request->input('sample') ?? 'ranked']);
+
+            return app()->call(WidgetPreviewController::class, ['request' => $request]);
+        })->name('widgets.preview');
+
+        Route::get('/widgets/{widget}/revisions/{revision}', fn (string $widget, string $revision) => response()->json(WidgetFixtures::revision((int) $revision)))
+            ->whereNumber('revision')->name('widgets.revisions.show');
     });
 });
 
@@ -174,6 +196,11 @@ Route::domain(config('app.render_domain'))->middleware('render')->group(function
 
         $status = WidgetStatus::tryFrom((string) $request->query('status', 'ok')) ?? WidgetStatus::Ok;
 
+        // 009: ?custom=1 → a custom-code widget (the CSS only on render.show, like the real one).
+        if ($request->boolean('custom')) {
+            return WidgetFixtures::customRender($status, withCss: ! str_ends_with($request->path(), '/data'));
+        }
+
         return WidgetFixtures::render($status);
     };
 
@@ -183,6 +210,7 @@ Route::domain(config('app.render_domain'))->middleware('render')->group(function
         if ($data === null) {
             return response('<!DOCTYPE html><html><head><meta charset="utf-8"><title>404</title></head><body style="margin:0"></body></html>', 404);
         }
+        $request->attributes->set(RenderSecurityHeaders::CUSTOM, $data->templateSlug === null);
 
         return response()->view('render.show', [
             'data' => $data,

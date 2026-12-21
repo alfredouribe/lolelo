@@ -6,6 +6,7 @@ namespace App\Data\Widgets;
 
 use App\Data\Enums\Queue;
 use App\Data\Enums\TemplateSlug;
+use App\Data\Enums\WidgetMode;
 use App\Data\Players\PlayerData;
 use Spatie\LaravelData\Data;
 
@@ -15,6 +16,7 @@ final class WidgetSummaryData extends Data
         /** UUID. */
         public string $id,
         public string $name,
+        public WidgetMode $mode,
         public ?TemplateSlug $templateSlug,
         public ?string $templateName,
         public PlayerData $player,

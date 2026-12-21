@@ -1,0 +1,24 @@
+/* Columna angosta para un costado de la escena. */
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+  width: 9.5em;
+  padding: 0.8em 0.6em;
+  border-radius: 0.75em;
+  border-top: 0.2em solid #c89b3c;
+  background: rgba(10, 12, 20, 0.88);
+  color: #ffffff;
+  font: 600 20px/1.2 Inter, sans-serif;
+  text-align: center;
+}
+.queue { font-size: 0.75em; opacity: 0.7; text-transform: uppercase; }
+.icon { width: 2.8em; height: 2.8em; border-radius: 50%; }
+.name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emblem { width: 4.2em; height: 4.2em; }
+.tier { font-size: 1.1em; color: #c89b3c; }
+.lp { font-size: 1.2em; }
+.win { color: #3fbf7f; }
+.loss { color: #e5484d; }
+.winrate { font-size: 0.85em; opacity: 0.8; }

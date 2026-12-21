@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Render;
 
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\RenderSecurityHeaders;
 use App\Render\ViewTracker;
 use App\Render\WidgetRenderer;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 /** render.show: minimal HTML with the first payload embedded, no extra fetch (AC-005-01/06). */
@@ -15,7 +17,7 @@ final class ShowWidgetController extends Controller
     /** Transparent 404 page without the bundle (AC-005-06). */
     public const NOT_FOUND_HTML = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>404</title></head><body></body></html>';
 
-    public function __invoke(string $token, WidgetRenderer $renderer, ViewTracker $views): Response
+    public function __invoke(Request $request, string $token, WidgetRenderer $renderer, ViewTracker $views): Response
     {
         $snapshot = $renderer->snapshot($token);
 
@@ -24,6 +26,7 @@ final class ShowWidgetController extends Controller
         }
 
         $data = $renderer->render($snapshot, withCss: true);
+        $request->attributes->set(RenderSecurityHeaders::CUSTOM, $snapshot->isCustom());
         $views->touch($snapshot->widgetId);
 
         return response()->view('render.show', [

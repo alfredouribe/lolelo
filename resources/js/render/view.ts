@@ -19,6 +19,26 @@ export function visibleVariables(
     }
 }
 
+export type CustomPaint = { hash: string; html: string };
+
+/**
+ * The custom-code counterpart of visibleVariables (AC-009-12, AC-005-04): ok/stale → its html;
+ * unavailable → its html or the last one painted; pending/disabled → nothing.
+ */
+export function visibleCustom(data: WidgetRenderData, lastKnown: CustomPaint | null): CustomPaint | null {
+    const own =
+        data.customHtml !== null && data.customHash !== null ? { hash: data.customHash, html: data.customHtml } : null;
+    switch (data.status) {
+        case 'ok':
+        case 'stale':
+            return own;
+        case 'unavailable':
+            return own ?? lastKnown;
+        default:
+            return null;
+    }
+}
+
 /** render.show URL → render.data URL, keeping the query string (stubs read ?status=). */
 export function dataUrl(location: Pick<Location, 'pathname' | 'search'>): string {
     return `${location.pathname.replace(/\/+$/, '')}/data${location.search}`;

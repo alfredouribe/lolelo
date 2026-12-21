@@ -61,18 +61,22 @@ const knownRoutes: Record<string, string> = {
     'widgets.destroy': '/widgets/{id}',
     'widgets.sync': '/widgets/{id}/sync',
     'widgets.token.regenerate': '/widgets/{id}/token',
+    'widgets.preview': '/widgets/preview',
+    'widgets.revisions.show': '/widgets/{id}/revisions/{revision}',
     home: '/',
     'try.preview': '/try/preview',
     'legal.terms': '/legal/terms',
     'legal.privacy': '/legal/privacy',
 };
 
-const routeMock = Object.assign((name?: string, param?: string | number) => {
+const routeMock = Object.assign((name?: string, param?: string | number | (string | number)[]) => {
     if (name === undefined) {
         return { has: (n: string) => n in knownRoutes };
     }
     const path = knownRoutes[name] ?? `/${name}`;
-    return param === undefined ? path : path.replace('{id}', String(param));
+    if (param === undefined) return path;
+    const [id, revision] = Array.isArray(param) ? param : [param];
+    return path.replace('{id}', String(id)).replace('{revision}', String(revision));
 }, {});
 
 vi.stubGlobal('route', routeMock);

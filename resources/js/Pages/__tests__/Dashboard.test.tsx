@@ -24,6 +24,19 @@ describe('Dashboard/Index', () => {
         expect(screen.getByText('Aún no se ha abierto en OBS')).toBeTruthy();
     });
 
+    it('labels custom-code widgets "Código" instead of a template (AC-007-16)', () => {
+        setPageProps(sharedProps({ auth: { user } }));
+        render(
+            <Index
+                widgets={[{ ...summary, mode: 'custom', templateSlug: null, templateName: null }]}
+                limits={{ maxWidgets: 20, widgetsCount: 1 }}
+            />,
+        );
+
+        expect(screen.getByText(/^Código · /)).toBeTruthy();
+        expect(screen.queryByText(/Línea compacta/)).toBeNull();
+    });
+
     it('shows the empty state (AC-004-02)', () => {
         setPageProps(sharedProps({ auth: { user } }));
         render(<Index widgets={[]} limits={{ maxWidgets: 20, widgetsCount: 0 }} />);
