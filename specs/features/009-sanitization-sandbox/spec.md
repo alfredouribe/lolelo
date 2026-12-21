@@ -61,4 +61,4 @@ Galería pública, imágenes subidas por usuarios, sanitización en el cliente (
 
 ## Preguntas abiertas
 - **Q-009-1** ¿Sanitizar también en el cliente para la preview? **→ Resuelta 2026-12-21: no; el motor es solo backend, la preview pide el compilado.**
-- **Q-009-2** ¿El cambio de `srcdoc` parpadea en OBS? **→ Se decide con el spike S-1 (doble buffer); si parpadea aun así, la alternativa es servir el documento del iframe desde una ruta propia (`render.frame`) con su propia CSP.**
+- **Q-009-2** ¿El cambio de `srcdoc` parpadea en OBS? **→ Resuelta 2026-12-21: no parpadea con el doble buffer (S-1 en OBS del dueño).** Antes: se decide con el spike S-1 (doble buffer); si parpadea aun así, la alternativa es servir el documento del iframe desde una ruta propia (`render.frame`) con su propia CSP.**
