@@ -24,9 +24,7 @@ final class PlayerLookupController extends Controller
 {
     public function __invoke(Request $request, ResolvePlayer $resolve, StatsReader $reader, PlayerPresenter $presenter): JsonResponse
     {
-        [$gameName, $tagLine] = ResolvePlayer::normalize((string) $request->query('gameName', ''), (string) $request->query('tagLine', ''));
-
-        $query = PlayerLookupQueryData::validateAndCreate([...$request->query(), 'gameName' => $gameName, 'tagLine' => $tagLine]);
+        $query = PlayerLookupQueryData::validateAndCreate($request->query());
 
         /** @var User $user */
         $user = $request->user();

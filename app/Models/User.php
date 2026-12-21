@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Data\Enums\Locale;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -51,6 +52,12 @@ class User extends Authenticatable
         return [
             'locale' => Locale::class,
         ];
+    }
+
+    /** @return HasMany<Widget, $this> */
+    public function widgets(): HasMany
+    {
+        return $this->hasMany(Widget::class);
     }
 
     /** Google accounts have no password; keeps Authenticatable happy. */

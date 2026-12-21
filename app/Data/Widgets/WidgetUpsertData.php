@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\Widgets;
 
+use App\Data\Concerns\NormalizesRiotId;
 use App\Data\Enums\Platform;
 use App\Data\Enums\Queue;
 use App\Data\Enums\TemplateSlug;
@@ -20,6 +21,8 @@ use Spatie\LaravelData\Data;
  */
 final class WidgetUpsertData extends Data
 {
+    use NormalizesRiotId;
+
     public function __construct(
         #[Min(1), Max(60)]
         public string $name,

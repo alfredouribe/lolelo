@@ -7,6 +7,8 @@ use App\Jobs\PruneRiotDataJob;
 use App\Models\MatchResult;
 use App\Models\Player;
 use App\Models\RankSnapshot;
+use App\Models\Widget;
+use Database\Seeders\TemplateSeeder;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -56,4 +58,20 @@ it('is scheduled daily', function (): void {
         ->filter(fn ($e) => str_contains((string) $e->description, PruneRiotDataJob::class));
 
     expect($events)->toHaveCount(1);
+});
+
+it('deletes players no widget follows after 30 days without lookups', function (): void {
+    $this->seed(TemplateSeeder::class);
+
+    $oldOrphan = Player::factory()->create(['last_looked_up_at' => now()->subDays(31)]);
+    $neverLooked = Player::factory()->create(['created_at' => now()->subDays(31)]);
+    $recentOrphan = Player::factory()->create(['last_looked_up_at' => now()->subDays(5)]);
+    $followed = Player::factory()->create(['last_looked_up_at' => now()->subDays(90)]);
+    Widget::factory()->for($followed)->create();
+    RankSnapshot::create(['player_id' => $oldOrphan->id, 'queue' => Queue::RankedSolo, 'tier' => 'GOLD', 'division' => 'I', 'lp' => 1, 'wins' => 1, 'losses' => 1, 'captured_at' => now()]);
+
+    (new PruneRiotDataJob)->handle();
+
+    expect(Player::pluck('id')->sort()->values()->all())->toBe([$recentOrphan->id, $followed->id])
+        ->and(RankSnapshot::count())->toBe(0);
 });
