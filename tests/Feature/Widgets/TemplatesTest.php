@@ -37,3 +37,9 @@ it('builds the public URL on the render domain with the APP_URL scheme', functio
 
     expect(PublicToken::url('abc'))->toBe('https://render.lolelo.test/w/abc');
 });
+
+it('keeps the APP_URL port for local servers', function (): void {
+    config(['app.url' => 'http://localhost:8000', 'app.render_domain' => '127.0.0.1']);
+
+    expect(PublicToken::url('abc'))->toBe('http://127.0.0.1:8000/w/abc');
+});

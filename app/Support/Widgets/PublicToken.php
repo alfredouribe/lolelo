@@ -33,11 +33,16 @@ final class PublicToken
         return $token;
     }
 
-    /** https://{render_domain}/w/{token}, with APP_URL's scheme (D-10). */
+    /**
+     * https://{render_domain}/w/{token}, with APP_URL's scheme (D-10) and,
+     * when it has one, APP_URL's port (local `php artisan serve` on :8000).
+     */
     public static function url(string $token): string
     {
-        $scheme = parse_url((string) config('app.url'), PHP_URL_SCHEME) ?: 'https';
+        $appUrl = (string) config('app.url');
+        $scheme = parse_url($appUrl, PHP_URL_SCHEME) ?: 'https';
+        $port = parse_url($appUrl, PHP_URL_PORT);
 
-        return $scheme.'://'.config('app.render_domain').'/w/'.$token;
+        return $scheme.'://'.config('app.render_domain').($port ? ':'.$port : '').'/w/'.$token;
     }
 }
