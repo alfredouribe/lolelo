@@ -7,12 +7,12 @@
 
 - **C-SEC-1** La Riot API key vive solo en `.env` del backend (`RIOT_API_KEY`). Nunca se envía al cliente, nunca aparece en logs, excepciones, Telescope, Sentry ni respuestas de error. El cliente HTTP de Riot redacta el header `X-Riot-Token` en cualquier log.
 - **C-SEC-2** El navegador nunca llama a la Riot API. Todo dato de Riot pasa por el backend.
-- **C-SEC-3** Las respuestas públicas (dominio `render`, landing preview) **no exponen** `user_id`, `puuid`, `email`, ids internos de `riot_accounts` ni ids autoincrementales. El widget se identifica solo por `public_token`.
+- **C-SEC-3** Las respuestas públicas (dominio `render`, landing preview) **no exponen** `user_id`, `puuid`, `email`, ids internos de `players` ni ids autoincrementales. El widget se identifica solo por `public_token`.
 - **C-SEC-4** `public_token`: aleatorio criptográficamente seguro, ≥ 22 caracteres (usamos 32, base62), único, regenerable. Regenerarlo invalida el anterior de inmediato (incluida la caché).
 - **C-SEC-5** HTML/CSS de usuario (Fase 2) se sanitiza en backend con lista blanca; el render solo usa `compiled_html` sanitizado, dentro de `<iframe sandbox>` sin `allow-scripts`, con CSP estricta. Nunca se ejecuta JS de usuario.
 - **C-SEC-6** Rate limiting obligatorio: por IP en endpoints públicos y preview; por usuario en endpoints autenticados. Límites definidos en [contract.md](contract.md#rate-limits).
 - **C-SEC-7** El dominio `render.[dominio]` no comparte cookies de sesión con el dominio principal (`SESSION_DOMAIN` sin punto inicial) y no tiene rutas autenticadas.
-- **C-SEC-8** Autorización explícita con Policies para todo recurso de usuario (`Widget`, `RiotAccount`). Un usuario nunca puede leer ni modificar recursos de otro (respuesta 404, no 403, para no confirmar existencia).
+- **C-SEC-8** Autorización explícita con Policies para todo recurso de usuario (`Widget`; desde CR-002 los jugadores no tienen dueño). Un usuario nunca puede leer ni modificar recursos de otro (respuesta 404, no 403, para no confirmar existencia).
 - **C-SEC-9** Cumplimiento de las políticas de desarrollador de Riot: producto registrado, production key antes del lanzamiento público y aviso legal de no afiliación visible en todas las páginas del dominio principal (footer).
 
 ## 2. Rendimiento del widget
@@ -59,4 +59,4 @@
 ## 7. Privacidad
 
 - **C-PRIV-1** Solo se guardan de Google: `name`, `email`, `avatar_url`, `google_id`.
-- **C-PRIV-2** El usuario puede eliminar su cuenta; se borran en cascada cuentas Riot, widgets, snapshots y sesiones.
+- **C-PRIV-2** El usuario puede eliminar su cuenta; se borran en cascada sus widgets y sesiones. Los `players` (caché compartida sin dueño, CR-002) no se borran con el usuario; los limpia un job diario.

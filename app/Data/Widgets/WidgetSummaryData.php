@@ -6,7 +6,7 @@ namespace App\Data\Widgets;
 
 use App\Data\Enums\Queue;
 use App\Data\Enums\TemplateSlug;
-use App\Data\Riot\RiotAccountSummaryData;
+use App\Data\Players\PlayerData;
 use Spatie\LaravelData\Data;
 
 final class WidgetSummaryData extends Data
@@ -17,7 +17,7 @@ final class WidgetSummaryData extends Data
         public string $name,
         public ?TemplateSlug $templateSlug,
         public ?string $templateName,
-        public RiotAccountSummaryData $riotAccount,
+        public PlayerData $player,
         public Queue $queue,
         public bool $isActive,
         /** https://render.[domain]/w/{public_token} */

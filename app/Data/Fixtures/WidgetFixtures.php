@@ -6,6 +6,7 @@ namespace App\Data\Fixtures;
 
 use App\Data\Enums\FontFamily;
 use App\Data\Enums\Locale;
+use App\Data\Enums\Platform;
 use App\Data\Enums\Queue;
 use App\Data\Enums\TemplateSlug;
 use App\Data\Enums\TextAlign;
@@ -36,7 +37,7 @@ final class WidgetFixtures
             id: self::ID,
             name: 'Overlay principal',
             templateSlug: TemplateSlug::CompactLine,
-            riotAccountId: 1,
+            player: PlayerFixtures::kaiser(),
             queue: Queue::RankedSolo,
             config: TemplateFixtures::defaultConfig(TemplateSlug::CompactLine),
             isActive: true,
@@ -49,15 +50,13 @@ final class WidgetFixtures
     /** @return list<WidgetSummaryData> */
     public static function summaries(): array
     {
-        $accounts = RiotAccountFixtures::summaries();
-
         return [
             new WidgetSummaryData(
                 id: self::ID,
                 name: 'Overlay principal',
                 templateSlug: TemplateSlug::CompactLine,
                 templateName: 'Línea compacta',
-                riotAccount: $accounts[0],
+                player: PlayerFixtures::kaiser(),
                 queue: Queue::RankedSolo,
                 isActive: true,
                 publicUrl: self::publicUrl(),
@@ -69,7 +68,7 @@ final class WidgetFixtures
                 name: 'Tarjeta Flex',
                 templateSlug: TemplateSlug::Card,
                 templateName: 'Tarjeta',
-                riotAccount: $accounts[0],
+                player: PlayerFixtures::kaiser(),
                 queue: Queue::RankedFlex,
                 isActive: true,
                 publicUrl: self::publicUrl('Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk'),
@@ -81,7 +80,7 @@ final class WidgetFixtures
                 name: 'Smurf (pausado)',
                 templateSlug: TemplateSlug::BadgeOnly,
                 templateName: 'Solo emblema',
-                riotAccount: $accounts[1],
+                player: PlayerFixtures::smurf(),
                 queue: Queue::RankedSolo,
                 isActive: false,
                 publicUrl: self::publicUrl('Zz9Yy8Xx7Ww6Vv5Uu4Tt3Ss2Rr1Qq0Pp'),
@@ -108,7 +107,8 @@ final class WidgetFixtures
         return new WidgetFormPageData(
             widget: null,
             templates: TemplateFixtures::all(),
-            riotAccounts: RiotAccountFixtures::summaries(),
+            platforms: SharedFixtures::platforms(),
+            defaultPlatform: Platform::LA1,
             options: self::options(),
             limits: SharedFixtures::limits(),
         );
@@ -126,18 +126,16 @@ final class WidgetFixtures
     {
         return new DashboardPageData(
             widgets: self::summaries(),
-            riotAccounts: RiotAccountFixtures::summaries(),
             limits: SharedFixtures::limits(),
         );
     }
 
-    /** Empty state: new user without accounts nor widgets. */
+    /** Empty state: new user without widgets. */
     public static function emptyDashboard(): DashboardPageData
     {
         return new DashboardPageData(
             widgets: [],
-            riotAccounts: [],
-            limits: SharedFixtures::limits(widgets: 0, accounts: 0),
+            limits: SharedFixtures::limits(widgets: 0),
         );
     }
 

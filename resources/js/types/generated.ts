@@ -28,11 +28,10 @@ prev_page_url: string | null,
 export type CursorPaginatorInterface<TKey, TValue> = CursorPaginator<TKey, TValue>;
 export type DashboardPageData = {
 widgets: WidgetSummaryData[],
-riotAccounts: RiotAccountSummaryData[],
 limits: LimitsData,
 };
 export type Division = 'I' | 'II' | 'III' | 'IV';
-export type ErrorCode = 'VALIDATION_FAILED' | 'UNAUTHENTICATED' | 'RATE_LIMITED' | 'WIDGET_NOT_FOUND' | 'RIOT_ACCOUNT_NOT_FOUND' | 'RIOT_ACCOUNT_ALREADY_LINKED' | 'RIOT_ACCOUNT_LIMIT_REACHED' | 'WIDGET_LIMIT_REACHED' | 'RIOT_RATE_LIMITED' | 'RIOT_UNAVAILABLE' | 'VERIFICATION_NOT_STARTED' | 'VERIFICATION_EXPIRED' | 'VERIFICATION_ICON_MISMATCH' | 'VERIFICATION_TAKEN';
+export type ErrorCode = 'VALIDATION_FAILED' | 'UNAUTHENTICATED' | 'RATE_LIMITED' | 'WIDGET_NOT_FOUND' | 'RIOT_ACCOUNT_NOT_FOUND' | 'WIDGET_LIMIT_REACHED' | 'RIOT_RATE_LIMITED' | 'RIOT_UNAVAILABLE';
 export type ErrorData = {
 code: ErrorCode,
 message: string,
@@ -73,14 +72,7 @@ to: number | null,
 export type LengthAwarePaginatorInterface<TKey, TValue> = LengthAwarePaginator<TKey, TValue>;
 export type LimitsData = {
 maxWidgets: number,
-maxRiotAccounts: number,
 widgetsCount: number,
-riotAccountsCount: number,
-};
-export type LinkRiotAccountData = {
-gameName: string,
-tagLine: string,
-platform: Platform,
 };
 export type Locale = 'es' | 'en';
 export type PaginatedDataCollection<TKey, TValue> = LengthAwarePaginator<TKey, TValue>;
@@ -89,6 +81,29 @@ export type PlatformOptionData = {
 value: Platform,
 label: string,
 region: RiotRegion,
+};
+export type PlayerData = {
+riotId: string,
+gameName: string,
+tagLine: string,
+platform: Platform,
+region: RiotRegion,
+level: number | null,
+iconUrl: string | null,
+lastSyncedAt: string | null,
+lastSyncError: ErrorCode | null,
+};
+export type PlayerLookupData = {
+player: PlayerData,
+status: WidgetStatus,
+variables: WidgetVariablesData | null,
+};
+export type PlayerLookupQueryData = {
+gameName: string,
+tagLine: string,
+platform: Platform,
+queue: Queue,
+locale: Locale | null,
 };
 export type ProfileDeleteData = {
 confirmation: string,
@@ -102,40 +117,6 @@ name: string,
 locale: Locale,
 };
 export type Queue = 'RANKED_SOLO_5x5' | 'RANKED_FLEX_SR';
-export type RiotAccountData = {
-id: number,
-gameName: string,
-tagLine: string,
-riotId: string,
-platform: Platform,
-region: RiotRegion,
-level: number | null,
-iconUrl: string | null,
-verifiedAt: string | null,
-verification: RiotAccountVerificationData | null,
-canVerify: boolean,
-lastSyncedAt: string | null,
-lastSyncError: ErrorCode | null,
-widgetsCount: number,
-};
-export type RiotAccountSummaryData = {
-id: number,
-riotId: string,
-platform: Platform,
-verified: boolean,
-iconUrl: string | null,
-};
-export type RiotAccountVerificationData = {
-iconId: number,
-iconUrl: string,
-requestedAt: string,
-expiresAt: string,
-};
-export type RiotAccountsPageData = {
-accounts: RiotAccountData[],
-platforms: PlatformOptionData[],
-limits: LimitsData,
-};
 export type RiotRegion = 'americas' | 'europe' | 'asia' | 'sea';
 export type SharedPropsData = {
 appName: string,
@@ -167,14 +148,6 @@ templateSlug: TemplateSlug,
 config: WidgetConfigData,
 variables: WidgetVariablesData,
 };
-export type VariablesPreviewData = {
-status: WidgetStatus,
-variables: WidgetVariablesData | null,
-};
-export type VariablesPreviewQueryData = {
-queue: Queue,
-locale: Locale | null,
-};
 export type WidgetColorsData = {
 text: string,
 accent: string,
@@ -195,7 +168,7 @@ export type WidgetDetailData = {
 id: string,
 name: string,
 templateSlug: TemplateSlug | null,
-riotAccountId: number,
+player: PlayerData,
 queue: Queue,
 config: WidgetConfigData,
 isActive: boolean,
@@ -207,7 +180,8 @@ export type WidgetField = 'icon' | 'riot_id' | 'level' | 'emblem' | 'rank' | 'lp
 export type WidgetFormPageData = {
 widget: WidgetDetailData | null,
 templates: TemplateSummaryData[],
-riotAccounts: RiotAccountSummaryData[],
+platforms: PlatformOptionData[],
+defaultPlatform: Platform,
 options: WidgetOptionsData,
 limits: LimitsData,
 };
@@ -235,7 +209,7 @@ id: string,
 name: string,
 templateSlug: TemplateSlug | null,
 templateName: string | null,
-riotAccount: RiotAccountSummaryData,
+player: PlayerData,
 queue: Queue,
 isActive: boolean,
 publicUrl: string,
@@ -244,7 +218,9 @@ updatedAt: string,
 };
 export type WidgetUpsertData = {
 name: string,
-riotAccountId: number,
+gameName: string,
+tagLine: string,
+platform: Platform,
 templateSlug: TemplateSlug,
 queue: Queue,
 config: WidgetConfigData,

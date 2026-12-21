@@ -1,6 +1,8 @@
 # 002 — Vinculación de cuentas Riot
 
-> Estado: **✅ Aprobada v0.1.0 (2026-11-16)** · Fase 1 · Dueños: BE + FE · Depende de 001 y del cliente Riot de 003
+> ⛔ **RETIRADA por [CR-002](../../change-requests/CR-002-players-inside-widgets.md) (2026-12-20).** No se implementa. La búsqueda de jugador por Riot ID + servidor pasa a 004 (AC-004-20..24); el cliente Riot y `players` a 003; la verificación por ícono (AC-002-10..14) al backlog de Fase 3. Este documento se conserva solo como referencia histórica.
+
+> Estado: **⛔ Retirada** (aprobada v0.1.0 el 2026-11-16; retirada por CR-002 el 2026-12-20)
 
 ## Contexto y objetivo
 Un widget muestra los datos de una cuenta de LoL. El usuario vincula una o varias cuentas (smurfs, regiones) escribiendo su Riot ID y plataforma. Opcionalmente prueba que es dueño de la cuenta cambiando su ícono de invocador (necesario para la galería en Fase 3).

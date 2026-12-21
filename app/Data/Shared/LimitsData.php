@@ -10,8 +10,6 @@ final class LimitsData extends Data
 {
     public function __construct(
         public int $maxWidgets,
-        public int $maxRiotAccounts,
         public int $widgetsCount,
-        public int $riotAccountsCount,
     ) {}
 }

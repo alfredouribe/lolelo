@@ -31,13 +31,15 @@ app/Riot/
 app/Support/Riot/DataDragon.php     # versión cacheada, URLs de ícono/emblema
 app/Stats/
   StatsCache.php                    # get(puuid, queue): CachedStats|null ; put(...)
-  StatsReader.php                   # read(RiotAccount|puuid, Queue, Locale): [WidgetStatus, ?WidgetVariablesData]; despacha sync
+  StatsReader.php                   # read(Player, Queue, Locale): [WidgetStatus, ?WidgetVariablesData]; despacha sync
   VariablesBuilder.php              # CachedStats + Locale → WidgetVariablesData (labels, urls)
   StreakCalculator.php
-app/Jobs/SyncRiotAccountJob.php      # ShouldBeUnique(uniqueId = puuid), tries 4, backoff [10,30,60]
+app/Jobs/SyncPlayerJob.php          # ShouldBeUnique(uniqueId = puuid), tries 4, backoff [10,30,60]
 app/Jobs/PruneRiotDataJob.php
-app/Http/Controllers/RiotAccountSyncController.php
-app/Http/Controllers/RiotAccountVariablesController.php
+app/Models/Player.php               # + factory; tabla players (CR-002)
+app/Actions/Players/ResolvePlayer.php   # Riot ID + platform → Player (account-v1 + summoner-v4, caché riot:account:*); lo usan players.lookup y WidgetUpsert (004)
+app/Http/Controllers/PlayerLookupController.php   # players.lookup
+app/Http/Controllers/WidgetSyncController.php     # widgets.sync (WidgetPolicy)
 ```
 
 ### Métodos del cliente
@@ -60,16 +62,16 @@ app/Http/Controllers/RiotAccountVariablesController.php
 ```
 
 ### Flujo del job
-1. `summonerByPuuid` + `accountByPuuid` → actualiza `riot_accounts`.
+1. `summonerByPuuid` + `accountByPuuid` → actualiza `players`.
 2. `leagueEntriesByPuuid` → por cola, compara con último snapshot e inserta si cambió.
 3. Por cola: `matchIdsByPuuid(startTime = último played_at)` → filtra los ya guardados → `match()` por cada nuevo (máx 10 por sync; el resto en el siguiente) → `match_results`.
 4. `StreakCalculator` por cola → `StatsCache::put` ambas colas con TTL según actividad.
 5. Errores → ver AC-003-06/07/08.
 
 ## Frontend (mínimo)
-- Botón "Actualizar" en `RiotAccountCard` (002) → POST `riot-accounts.sync`; deshabilitado 60 s tras usarlo.
+- Botón "Actualizar" en la tarjeta del widget (dashboard, 004) → POST `widgets.sync`; deshabilitado 60 s tras usarlo.
 - Mostrar `lastSyncedAt` relativo y `lastSyncError` traducido.
 
 ## Tests
 - Unit: `StreakCalculator` (remakes, vacíos, alternados), `VariablesBuilder` (Master sin división, unranked, locales), `RiotRateLimiter` (parse de headers, espera), `DataDragon` (fallback).
-- Feature: job con `FakeRiotClient` (snapshot solo si cambia, matches nuevos solamente, 404/429/5xx), `StatsReader` ok/stale/pending/unavailable, unicidad del job (`Queue::fake` + `assertPushed` una vez), redacción de API key en logs, endpoints sync/variables con policy y rate limit.
+- Feature: job con `FakeRiotClient` (snapshot solo si cambia, matches nuevos solamente, 404/429/5xx), `StatsReader` ok/stale/pending/unavailable, unicidad del job (`Queue::fake` + `assertPushed` una vez), redacción de API key en logs, endpoints `widgets.sync` (policy + rate limit) y `players.lookup` (ok / 404 / 503 / rate limit).

@@ -12,7 +12,7 @@ use Spatie\LaravelData\Attributes\Validation\Min;
 use Spatie\LaravelData\Attributes\Validation\Regex;
 use Spatie\LaravelData\Data;
 
-/** JSON body for POST /try/preview (try.preview). Same Riot ID rules as LinkRiotAccountData. */
+/** JSON body for POST /try/preview (try.preview). Same Riot ID rules as PlayerLookupQueryData. */
 final class TryPreviewRequestData extends Data
 {
     public function __construct(

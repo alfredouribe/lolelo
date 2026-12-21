@@ -72,13 +72,11 @@ final class SharedFixtures
         );
     }
 
-    public static function limits(int $widgets = 3, int $accounts = 2): LimitsData
+    public static function limits(int $widgets = 3): LimitsData
     {
         return new LimitsData(
             maxWidgets: 20,
-            maxRiotAccounts: 10,
             widgetsCount: $widgets,
-            riotAccountsCount: $accounts,
         );
     }
 

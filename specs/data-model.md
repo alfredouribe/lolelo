@@ -6,11 +6,10 @@
 ## Diagrama
 
 ```
-users 1───* riot_accounts 1───* rank_snapshots
-  │              │ 1
-  │              ├───* match_results
-  │              │
-  └──1───* widgets *───1 templates (nullable)
+users 1───* widgets *───1 players 1───* rank_snapshots
+                 │            │ 1
+                 │            └───* match_results
+                 *───1 templates (nullable)
                  │ 1
                  └───* stream_sessions (Fase 2) ──> rank_snapshots (start_snapshot_id)
 ```
@@ -30,37 +29,36 @@ users 1───* riot_accounts 1───* rank_snapshots
 
 Se elimina `password` y `email_verified_at` del esqueleto de Laravel (no hay contraseñas en MVP). Índices: `unique(email)`, `unique(google_id)`.
 
-## riot_accounts
+## players (CR-002 — reemplaza a `riot_accounts`)
+
+Caché interna y **compartida, sin dueño**, de los jugadores que siguen los widgets. Buscar un Riot ID en el editor (`players.lookup`) o guardar un widget crea o actualiza la fila. Nadie "vincula" cuentas.
 
 | Columna | Tipo | Nulo | Notas |
 |---|---|---|---|
-| id | bigint PK | | Interno; nunca se expone en vistas públicas. |
-| user_id | FK users | | cascade |
+| id | bigint PK | | Interno; nunca se expone (ni al dueño del widget). |
 | puuid | varchar(78) | | Global en Riot. |
-| game_name | varchar(32) | | Riot ID (parte nombre), tal como lo devuelve account-v1 (casing canónico). |
+| game_name | varchar(32) | | Riot ID (parte nombre), casing canónico de account-v1. |
 | tag_line | varchar(8) | | Sin `#`. |
 | platform | varchar(5) | | Enum `Platform` (`LA1`, `LA2`, `NA1`, …). |
 | region | varchar(10) | | Enum `RiotRegion` derivado de `platform`. Persistido por conveniencia. |
-| profile_icon_id | int | sí | De summoner-v4 (*brief: `summoner_icon_id`*). |
+| profile_icon_id | int | sí | De summoner-v4. |
 | summoner_level | int | sí | De summoner-v4. |
-| verification_icon_id | int | sí | Ícono que pedimos poner; null si no hay verificación en curso. |
-| verification_requested_at | timestamp | sí | **Nuevo**. Para expirar la verificación (30 min). |
-| verified_at | timestamp | sí | |
 | last_synced_at | timestamp | sí | Último sync exitoso. |
 | last_sync_error | varchar(32) | sí | Código `ErrorCode` del último sync fallido (p. ej. `RIOT_ACCOUNT_NOT_FOUND`). |
+| last_looked_up_at | timestamp | sí | Última búsqueda en el editor; para la limpieza. |
 | created_at / updated_at | timestamp | | |
 
-Índices:
-- `unique(user_id, puuid)` — un usuario no vincula dos veces la misma cuenta (**cambio vs brief**, ver [D-07](decisions.md#d-07)).
-- `index(puuid)` — para compartir caché y para la unicidad de verificación.
-- `unique(verified_puuid)` — a lo sumo **una** fila verificada por `puuid`. `verified_puuid` es una columna generada stored: `CASE WHEN verified_at IS NULL THEN NULL ELSE puuid END` ([D-02](decisions.md#d-02)).
+Índices: `unique(puuid, platform)` (el rango y el nivel dependen de la plataforma), `index(game_name, tag_line, platform)`.
+Limpieza diaria: se borran los `players` sin widgets cuyo `last_looked_up_at` (o `created_at`) tenga más de 30 días.
+
+> **Retirado por CR-002:** `user_id`, `verification_icon_id`, `verification_requested_at`, `verified_at`, la columna generada `verified_puuid` y los índices `unique(user_id, puuid)` / `unique(verified_puuid)`. La verificación vuelve en Fase 3.
 
 ## rank_snapshots
 
 | Columna | Tipo | Nulo | Notas |
 |---|---|---|---|
 | id | bigint PK | | |
-| riot_account_id | FK riot_accounts | | cascade |
+| player_id | FK players | | cascade |
 | queue | varchar(20) | | Enum `Queue`: `RANKED_SOLO_5x5`, `RANKED_FLEX_SR`. |
 | tier | varchar(12) | sí | null = sin clasificar en esa cola. |
 | division | varchar(3) | sí | `I`–`IV`; null en Master+ o sin clasificar. |
@@ -69,15 +67,15 @@ Se elimina `password` y `email_verified_at` del esqueleto de Laravel (no hay con
 | losses | int | | |
 | captured_at | timestamp | | |
 
-Índice: `index(riot_account_id, queue, captured_at)`.
-Regla: solo se inserta un snapshot si `(tier, division, lp, wins, losses)` difiere del último de esa cuenta+cola (evita filas basura con polling cada 60 s). Retención: 90 días (job de limpieza programado), conservando siempre el último por cuenta+cola.
+Índice: `index(player_id, queue, captured_at)`.
+Regla: solo se inserta un snapshot si `(tier, division, lp, wins, losses)` difiere del último de ese jugador+cola (evita filas basura con polling cada 60 s). Retención: 90 días (job de limpieza programado), conservando siempre el último por jugador+cola.
 
 ## match_results (**nueva**, ver [D-06](decisions.md#d-06))
 
 | Columna | Tipo | Nulo | Notas |
 |---|---|---|---|
 | id | bigint PK | | |
-| riot_account_id | FK riot_accounts | | cascade |
+| player_id | FK players | | cascade |
 | match_id | varchar(32) | | p. ej. `LA1_1234567890`. |
 | queue | varchar(20) | | Enum `Queue` (mapeado desde `queueId` 420/440). |
 | win | boolean | | |
@@ -86,8 +84,8 @@ Regla: solo se inserta un snapshot si `(tier, division, lp, wins, losses)` difie
 | played_at | timestamp | | `gameEndTimestamp`. |
 | created_at | timestamp | | |
 
-Índices: `unique(riot_account_id, match_id)`, `index(riot_account_id, queue, played_at)`.
-Retención: últimas 100 por cuenta+cola.
+Índices: `unique(player_id, match_id)`, `index(player_id, queue, played_at)`.
+Retención: últimas 100 por jugador+cola.
 
 ## templates
 
@@ -112,7 +110,7 @@ Seed: `compact-line`, `card`, `badge-only`, `vertical`.
 |---|---|---|---|
 | id | uuid PK | | Se expone al dueño (dashboard), nunca en render. |
 | user_id | FK users | | cascade |
-| riot_account_id | FK riot_accounts | | cascade ([D-08](decisions.md#d-08)) |
+| player_id | FK players | | `restrictOnDelete` (CR-002; reemplaza D-08). Cambiar de jugador = actualizar esta columna; `public_token` no cambia. |
 | template_id | FK templates | sí | null si es custom (Fase 2). `restrictOnDelete`. |
 | name | varchar(60) | | |
 | public_token | char(32) | | **Único**. base62 aleatorio. |
@@ -122,10 +120,10 @@ Seed: `compact-line`, `card`, `badge-only`, `vertical`.
 | custom_css | text | sí | Fase 2. |
 | compiled_html | text | sí | Fase 2, ya sanitizado. |
 | is_active | boolean | | default true. Inactivo → render responde estado `disabled`. |
-| last_viewed_at | timestamp | sí | **Nuevo**. Actualizado (con throttling de 60 s) por el endpoint de datos; define si la cuenta está "activa" para el TTL de caché. |
+| last_viewed_at | timestamp | sí | **Nuevo**. Actualizado (con throttling de 60 s) por el endpoint de datos; define si el jugador está "activo" para el TTL de caché. |
 | created_at / updated_at | timestamp | | |
 
-Índices: `unique(public_token)`, `index(user_id)`, `index(riot_account_id)`.
+Índices: `unique(public_token)`, `index(user_id)`, `index(player_id)`.
 
 ## stream_sessions (Fase 2 — solo esquema tentativo)
 

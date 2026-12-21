@@ -2,7 +2,6 @@
 const es = {
     'app.stubsBanner': 'Datos de ejemplo (APP_STUBS=true)',
     'nav.dashboard': 'Panel',
-    'nav.riotAccounts': 'Cuentas de LoL',
     'nav.profile': 'Perfil',
     'nav.logout': 'Cerrar sesión',
     'nav.userMenu': 'Menú de usuario',
@@ -25,7 +24,7 @@ const es = {
     'locale.en': 'English',
     'danger.title': 'Zona peligrosa',
     'danger.description':
-        'Elimina tu cuenta, tus cuentas de LoL vinculadas y todos tus widgets. Las URLs que tengas en OBS dejarán de funcionar. No se puede deshacer.',
+        'Elimina tu cuenta y todos tus widgets. Las URLs que tengas en OBS dejarán de funcionar. No se puede deshacer.',
     'danger.open': 'Eliminar mi cuenta',
     'danger.dialogTitle': '¿Eliminar tu cuenta?',
     'danger.confirmLabel': 'Escribe :email para confirmar',

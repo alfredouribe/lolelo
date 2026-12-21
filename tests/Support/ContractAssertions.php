@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
  *
  *   $response->assertInertiaPropsMatch(DashboardPageData::class, 'Dashboard/Index');
  *   $response->assertInertiaPropsMatch(null, 'Legal/Terms');   // page without own props
- *   $response->assertJsonMatchesDto(VariablesPreviewData::class);
+ *   $response->assertJsonMatchesDto(PlayerLookupData::class);
  */
 final class ContractAssertions
 {

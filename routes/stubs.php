@@ -15,8 +15,9 @@ declare(strict_types=1);
 | Login: GET /auth/google/redirect signs in the fixture user directly.
 |
 | Scenario switches (stub-only, not part of the contract):
-|   /dashboard?empty=1 · /riot-accounts?empty=1 · /widgets/create?full=1
-|   /riot-accounts/{id}/variables?case=ranked|master|unranked|losingStreak
+|   /dashboard?empty=1 · /widgets/create?full=1
+|   /players/lookup?…&case=ranked|master|unranked|losingStreak&status=ok|stale|pending
+|   /players/lookup?gameName=notfound&… → 404 RIOT_ACCOUNT_NOT_FOUND
 |   /w/{token}?status=ok|stale|pending|unavailable|disabled (also /data)
 |   Any token other than WidgetFixtures::TOKEN → 404 WIDGET_NOT_FOUND.
 |
@@ -26,17 +27,14 @@ declare(strict_types=1);
 use App\Data\Enums\ErrorCode;
 use App\Data\Enums\WidgetStatus;
 use App\Data\Fixtures\LandingFixtures;
+use App\Data\Fixtures\PlayerFixtures;
 use App\Data\Fixtures\ProfileFixtures;
-use App\Data\Fixtures\RiotAccountFixtures;
 use App\Data\Fixtures\SharedFixtures;
-use App\Data\Fixtures\VariablesFixtures;
 use App\Data\Fixtures\WidgetFixtures;
 use App\Data\Landing\TryPreviewRequestData;
+use App\Data\Players\PlayerLookupQueryData;
 use App\Data\Profile\ProfileDeleteData;
 use App\Data\Profile\ProfileUpdateData;
-use App\Data\Riot\LinkRiotAccountData;
-use App\Data\Riot\VariablesPreviewData;
-use App\Data\Riot\VariablesPreviewQueryData;
 use App\Data\Shared\ErrorData;
 use App\Data\Widgets\WidgetUpsertData;
 use App\Http\Middleware\StubAuthenticate;
@@ -103,37 +101,21 @@ Route::middleware('web')->group(function () use ($ok): void {
             return redirect()->route('home')->with('success', '[stub] Cuenta eliminada');
         })->name('profile.destroy');
 
-        // 002 — riot accounts
-        Route::get('/riot-accounts', fn (Request $request) => Inertia::render(
-            'RiotAccounts/Index',
-            ($request->boolean('empty') ? RiotAccountFixtures::emptyPage() : RiotAccountFixtures::page())->toArray(),
-        ))->name('riot-accounts.index');
+        // 004 — player search for the widget editor (CR-002)
+        Route::get('/players/lookup', function (Request $request) {
+            $query = PlayerLookupQueryData::validateAndCreate($request->query());
 
-        Route::post('/riot-accounts', function (Request $request) use ($ok) {
-            LinkRiotAccountData::validate($request->all());
+            if (strtolower($query->gameName) === 'notfound') {
+                return response()->json(new ErrorData(ErrorCode::RiotAccountNotFound, "No encontramos la cuenta {$query->gameName}#{$query->tagLine}", null), 404);
+            }
 
-            return $ok('Cuenta vinculada');
-        })->name('riot-accounts.store');
+            $lookup = PlayerFixtures::lookup(
+                (string) $request->query('case', 'ranked'),
+                WidgetStatus::tryFrom((string) $request->query('status', 'ok')) ?? WidgetStatus::Ok,
+            );
 
-        Route::delete('/riot-accounts/{riotAccount}', fn () => $ok('Cuenta eliminada'))->name('riot-accounts.destroy');
-        Route::post('/riot-accounts/{riotAccount}/verification', fn () => $ok('Verificación iniciada'))->name('riot-accounts.verification.start');
-        Route::post('/riot-accounts/{riotAccount}/verification/check', fn () => $ok('Cuenta verificada'))->name('riot-accounts.verification.check');
-
-        // 003 — sync + variables preview
-        Route::post('/riot-accounts/{riotAccount}/sync', fn () => $ok('Sincronización encolada'))->name('riot-accounts.sync');
-
-        Route::get('/riot-accounts/{riotAccount}/variables', function (Request $request) {
-            VariablesPreviewQueryData::validate($request->only(['queue', 'locale']));
-
-            $variables = match ($request->query('case', 'ranked')) {
-                'master' => VariablesFixtures::master(),
-                'unranked' => VariablesFixtures::unranked(),
-                'losingStreak' => VariablesFixtures::losingStreak(),
-                default => VariablesFixtures::ranked(),
-            };
-
-            return new VariablesPreviewData(status: WidgetStatus::Ok, variables: $variables);
-        })->name('riot-accounts.variables');
+            return PlayerFixtures::withRiotId($lookup, $query->gameName, $query->tagLine, $query->platform);
+        })->name('players.lookup');
 
         // 004 — widgets
         Route::get('/widgets/create', function (Request $request) {
@@ -160,6 +142,9 @@ Route::middleware('web')->group(function () use ($ok): void {
         })->name('widgets.update');
 
         Route::delete('/widgets/{widget}', fn () => redirect()->route('dashboard')->with('success', '[stub] Widget eliminado'))->name('widgets.destroy');
+
+        // 003 — manual refresh of the widget's player
+        Route::post('/widgets/{widget}/sync', fn () => $ok('Sincronización encolada'))->name('widgets.sync');
 
         // 005 — token
         Route::post('/widgets/{widget}/token', fn () => $ok('URL regenerada'))->name('widgets.token.regenerate');

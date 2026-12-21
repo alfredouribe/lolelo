@@ -11,10 +11,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     const t = useT();
     const { url } = usePage();
 
-    const links = [
-        { name: 'dashboard', label: t('nav.dashboard'), href: routeIf('dashboard') },
-        { name: 'riot-accounts.index', label: t('nav.riotAccounts'), href: routeIf('riot-accounts.index') },
-    ].filter((link): link is { name: string; label: string; href: string } => link.href !== null);
+    const links = [{ name: 'dashboard', label: t('nav.dashboard'), href: routeIf('dashboard') }].filter(
+        (link): link is { name: string; label: string; href: string } => link.href !== null,
+    );
 
     const nav = (
         <nav className="flex gap-4 text-sm">

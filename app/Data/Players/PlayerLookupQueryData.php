@@ -2,19 +2,21 @@
 
 declare(strict_types=1);
 
-namespace App\Data\Riot;
+namespace App\Data\Players;
 
+use App\Data\Enums\Locale;
 use App\Data\Enums\Platform;
+use App\Data\Enums\Queue;
 use Spatie\LaravelData\Attributes\Validation\Max;
 use Spatie\LaravelData\Attributes\Validation\Min;
 use Spatie\LaravelData\Attributes\Validation\Regex;
 use Spatie\LaravelData\Data;
 
 /**
- * Request for POST /riot-accounts (riot-accounts.store).
+ * Query for GET /players/lookup (players.lookup): the widget editor's player search + preview.
  * The backend trims both parts and strips a leading "#" from tagLine before validating.
  */
-final class LinkRiotAccountData extends Data
+final class PlayerLookupQueryData extends Data
 {
     public function __construct(
         #[Min(3), Max(16)]
@@ -22,5 +24,8 @@ final class LinkRiotAccountData extends Data
         #[Regex('/^[\p{L}\p{N}]{2,5}$/u')]
         public string $tagLine,
         public Platform $platform,
+        public Queue $queue,
+        /** Labels language; defaults to the user's locale. */
+        public ?Locale $locale = null,
     ) {}
 }

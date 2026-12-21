@@ -2,6 +2,29 @@
 
 Formato: [SemVer](https://semver.org/lang/es/). Ver regla C-CON-5 en la constitución.
 
+## [0.2.0] — 2026-12-20 — ✅ APROBADO ([CR-002](change-requests/CR-002-players-inside-widgets.md))
+
+El jugador vive dentro del widget: nadie "vincula" cuentas. Cambio incompatible publicado como 0.2.0 (contrato en 0.x, sin consumidores en producción).
+
+### Eliminado
+- Feature **002 riot-account-link** (retirada) y sus rutas `riot-accounts.index|store|destroy|verification.start|verification.check|sync|variables`.
+- DTOs `RiotAccountData`, `RiotAccountVerificationData`, `RiotAccountSummaryData`, `RiotAccountsPageData`, `LinkRiotAccountData`, `VariablesPreviewQueryData`, `VariablesPreviewData`; fixture `RiotAccountFixtures`.
+- `ErrorCode`: `RIOT_ACCOUNT_ALREADY_LINKED`, `RIOT_ACCOUNT_LIMIT_REACHED`, `VERIFICATION_NOT_STARTED`, `VERIFICATION_EXPIRED`, `VERIFICATION_ICON_MISMATCH`, `VERIFICATION_TAKEN`.
+- `LimitsData.maxRiotAccounts`, `LimitsData.riotAccountsCount`; limiter `riot-link`.
+- Tabla `riot_accounts` (con verificación y `verified_puuid`). D-07 y D-08 quedan reemplazadas.
+
+### Añadido
+- Tabla `players` (caché compartida sin dueño, `unique(puuid, platform)`); `widgets.player_id` (`restrictOnDelete`); snapshots y partidas por `player_id`.
+- Rutas `players.lookup` (JSON) y `widgets.sync`. DTOs `PlayerData`, `PlayerLookupQueryData`, `PlayerLookupData`; fixture `PlayerFixtures`.
+- Limiters `players-lookup` (30/min por usuario) y `widgets-sync` (1/min por jugador).
+- 004: AC-004-20..24 (buscador de jugador). 003: BR-003-5 (antes BR-002-6).
+
+### Cambiado
+- `WidgetSummaryData.riotAccount` → `player: PlayerData`; `WidgetDetailData.riotAccountId` → `player: PlayerData`.
+- `WidgetFormPageData.riotAccounts` → `platforms` + `defaultPlatform`; `DashboardPageData` sin `riotAccounts`.
+- `WidgetUpsertData.riotAccountId` → `gameName`, `tagLine`, `platform` (resuelto al guardar).
+- `SyncRiotAccountJob` → `SyncPlayerJob`. Verificación por ícono → backlog de Fase 3.
+
 ## [0.1.0] — 2026-11-16 — ✅ APROBADO
 
 Aprobado por el dueño del producto el 2026-11-16 (redactado el 2026-11-15): constitución, glosario, modelo de datos, contrato, decisiones y specs 001–006. Se aceptan las desviaciones de abajo y las propuestas de las preguntas abiertas; las que dependen de producto (dominio, dirección de arte, copy, límites de la production key) quedan pendientes sin bloquear.

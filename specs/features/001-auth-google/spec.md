@@ -18,9 +18,9 @@ Los streamers necesitan una cuenta para crear y administrar widgets. En el MVP e
 - **AC-001-04** *Given* un `google_id` nuevo cuyo email ya existe en `users`, *When* vuelve al callback, *Then* se vincula `google_id` a ese usuario (Google verifica emails) y se inicia sesión.
 - **AC-001-05** *Given* el usuario cancela en Google o el `state` no coincide, *When* vuelve al callback, *Then* se redirige a `home` con flash `error` "No se pudo iniciar sesión con Google" y no se crea usuario.
 - **AC-001-06** *Given* un usuario autenticado, *When* hace POST `logout`, *Then* se invalida la sesión, se regenera el token CSRF y se redirige a `home`.
-- **AC-001-07** *Given* un visitante sin sesión, *When* entra a cualquier ruta con auth (`dashboard`, `widgets.*`, `riot-accounts.*`, `profile.*`), *Then* se redirige a `home` guardando `intended`, con flash "Inicia sesión para continuar".
+- **AC-001-07** *Given* un visitante sin sesión, *When* entra a cualquier ruta con auth (`dashboard`, `widgets.*`, `players.lookup`, `profile.*`), *Then* se redirige a `home` guardando `intended`, con flash "Inicia sesión para continuar".
 - **AC-001-08** *Given* un usuario en `profile.edit`, *When* cambia nombre (1..60) y/o locale y guarda, *Then* se persiste, se muestra flash de éxito y la UI cambia de idioma sin recargar manualmente.
-- **AC-001-09** *Given* un usuario en `profile.edit`, *When* escribe su email exacto en el campo de confirmación y confirma el borrado, *Then* se eliminan en cascada usuario, cuentas Riot, widgets y snapshots; se cierra sesión y se redirige a `home` con flash.
+- **AC-001-09** *Given* un usuario en `profile.edit`, *When* escribe su email exacto en el campo de confirmación y confirma el borrado, *Then* se eliminan en cascada el usuario y sus widgets (los `players` son caché compartida, CR-002); se cierra sesión y se redirige a `home` con flash.
 - **AC-001-10** *Given* la confirmación no coincide con el email, *When* intenta borrar, *Then* error de validación en `confirmation` y no se borra nada.
 - **AC-001-11** Todas las páginas Inertia reciben `SharedPropsData` con `auth.user` (o null) y `locale`.
 - **AC-001-12** El header muestra avatar + nombre con menú (Perfil, Cerrar sesión) cuando hay sesión; botón "Entrar con Google" cuando no.

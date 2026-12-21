@@ -1,4 +1,4 @@
-# Contrato — Fase 1 (v0.1.0)
+# Contrato — Fase 1 (v0.2.0)
 
 > **Fuente de verdad ejecutable:** DTOs en [`app/Data/`](../app/Data/) y enums en [`app/Data/Enums/`](../app/Data/Enums/). Tipos TS generados en [`resources/js/types/generated.ts`](../resources/js/types/generated.ts).
 > Este documento describe rutas, qué DTO usa cada una, reglas de validación, errores y rate limits. Si hay discrepancia entre este documento y un DTO, **gana el DTO** y se abre un CR para alinear el documento.
@@ -42,21 +42,16 @@ Además Ziggy (`ziggy`) y `errors` (bag estándar de Inertia), que no son DTOs.
 | GET | `/profile` | `profile.edit` | ✔ | Inertia `Profile/Edit` ← `ProfilePageData` | — | 001 |
 | PATCH | `/profile` | `profile.update` | ✔ | 302 back + flash | `ProfileUpdateData` | 001 |
 | DELETE | `/profile` | `profile.destroy` | ✔ | 302 → `home` | `ProfileDeleteData` | 001 |
-| GET | `/riot-accounts` | `riot-accounts.index` | ✔ | Inertia `RiotAccounts/Index` ← `RiotAccountsPageData` | — | 002 |
-| POST | `/riot-accounts` | `riot-accounts.store` | ✔ | 302 back + flash | `LinkRiotAccountData` | 002 |
-| DELETE | `/riot-accounts/{riotAccount}` | `riot-accounts.destroy` | ✔ | 302 back + flash | — | 002 |
-| POST | `/riot-accounts/{riotAccount}/verification` | `riot-accounts.verification.start` | ✔ | 302 back + flash | — | 002 |
-| POST | `/riot-accounts/{riotAccount}/verification/check` | `riot-accounts.verification.check` | ✔ | 302 back + flash | — | 002 |
-| POST | `/riot-accounts/{riotAccount}/sync` | `riot-accounts.sync` | ✔ | 302 back + flash | — | 003 |
-| GET | `/riot-accounts/{riotAccount}/variables` | `riot-accounts.variables` | ✔ | JSON `VariablesPreviewData` | query `VariablesPreviewQueryData` | 003/004 |
+| GET | `/players/lookup` | `players.lookup` | ✔ | JSON `PlayerLookupData` | query `PlayerLookupQueryData` | 004 |
 | GET | `/widgets/create` | `widgets.create` | ✔ | Inertia `Widgets/Create` ← `WidgetFormPageData` (`widget: null`) | — | 004 |
 | POST | `/widgets` | `widgets.store` | ✔ | 302 → `widgets.edit` + flash | `WidgetUpsertData` | 004 |
 | GET | `/widgets/{widget}/edit` | `widgets.edit` | ✔ | Inertia `Widgets/Edit` ← `WidgetFormPageData` | — | 004 |
 | PUT | `/widgets/{widget}` | `widgets.update` | ✔ | 302 back + flash | `WidgetUpsertData` | 004 |
 | DELETE | `/widgets/{widget}` | `widgets.destroy` | ✔ | 302 → `dashboard` + flash | — | 004 |
+| POST | `/widgets/{widget}/sync` | `widgets.sync` | ✔ | 302 back + flash | — | 003 |
 | POST | `/widgets/{widget}/token` | `widgets.token.regenerate` | ✔ | 302 back + flash | — | 005 |
 
-`{riotAccount}` = id numérico; `{widget}` = uuid. Ambos con Policy: recurso ajeno → **404**.
+`{widget}` = uuid, con `WidgetPolicy`: widget ajeno → **404**. Desde CR-002 no hay rutas de "cuentas Riot": el jugador se elige dentro del widget por Riot ID + plataforma.
 
 ## Rutas — dominio `render`
 
@@ -78,7 +73,7 @@ Token inexistente → 404 (HTML mínimo transparente en `show`, `ErrorData{code:
 - **`FlashData`** `{ success: string|null, error: string|null }`
 - **`SharedPropsData`** — ver arriba.
 - **`PlatformOptionData`** `{ value: Platform, label: string, region: RiotRegion }` — `label` traducido, p. ej. "Latinoamérica Norte (LA1)".
-- **`LimitsData`** `{ maxWidgets: number, maxRiotAccounts: number, widgetsCount: number, riotAccountsCount: number }`
+- **`LimitsData`** `{ maxWidgets: number, widgetsCount: number }`
 - **`ErrorData`** `{ code: ErrorCode, message: string, retryAfter: number|null }`
 
 ### 001 — Auth / perfil
@@ -87,40 +82,32 @@ Token inexistente → 404 (HTML mínimo transparente en `show`, `ErrorData{code:
 - **`ProfileUpdateData`** (request) `{ name: string (1..60), locale: Locale }`
 - **`ProfileDeleteData`** (request) `{ confirmation: string }` — debe ser exactamente el email del usuario.
 
-### 002 — Cuentas Riot
+### Jugadores (CR-002, antes "002 — Cuentas Riot")
 
-- **`RiotAccountData`**
+- **`PlayerData`** — el jugador que sigue un widget. Solo se envía al dueño del widget, nunca en el dominio render.
 
 | Campo | Tipo | Notas |
 |---|---|---|
-| id | number | |
+| riotId | string | `gameName#tagLine` |
 | gameName | string | Casing canónico de Riot |
 | tagLine | string | Sin `#` |
-| riotId | string | `gameName#tagLine` |
 | platform | `Platform` | |
 | region | `RiotRegion` | |
 | level | number\|null | |
 | iconUrl | string\|null | Data Dragon versionado |
-| verifiedAt | string\|null | |
-| verification | `RiotAccountVerificationData`\|null | Verificación en curso |
-| canVerify | boolean | false si otro usuario ya verificó ese puuid |
 | lastSyncedAt | string\|null | |
 | lastSyncError | `ErrorCode`\|null | |
-| widgetsCount | number | Para el aviso al borrar |
 
-- **`RiotAccountVerificationData`** `{ iconId: number, iconUrl: string, requestedAt: string, expiresAt: string }`
-- **`RiotAccountSummaryData`** `{ id: number, riotId: string, platform: Platform, verified: boolean, iconUrl: string|null }`
-- **`RiotAccountsPageData`** `{ accounts: RiotAccountData[], platforms: PlatformOptionData[], limits: LimitsData }`
-- **`LinkRiotAccountData`** (request)
+- **`PlayerLookupQueryData`** (query de `players.lookup`)
   - `gameName`: string, requerido, 3..16 caracteres, se recorta.
   - `tagLine`: string, requerido, 2..5 caracteres alfanuméricos Unicode (`/^[\p{L}\p{N}]{2,5}$/u`), se acepta con o sin `#` inicial.
   - `platform`: `Platform`, requerido.
-  - Errores (bag): `gameName` ← `RIOT_ACCOUNT_NOT_FOUND`, `RIOT_ACCOUNT_ALREADY_LINKED`; `platform` ← cuenta existe pero sin invocador en esa plataforma; general (`riot`) ← `RIOT_RATE_LIMITED`, `RIOT_UNAVAILABLE`, `RIOT_ACCOUNT_LIMIT_REACHED`.
+  - `queue`: `Queue`, requerido.
+  - `locale`: `Locale`\|null — idioma de las etiquetas; por defecto el del usuario.
+- **`PlayerLookupData`** `{ player: PlayerData, status: WidgetStatus, variables: WidgetVariablesData|null }` — misma semántica de caché que el render, sin actualizar `last_viewed_at`. Crea o actualiza la fila en `players` (caché).
+  - Errores JSON: 404 `RIOT_ACCOUNT_NOT_FOUND` (Riot ID inexistente o sin invocador en esa plataforma), 429 `RATE_LIMITED`, 503 `RIOT_UNAVAILABLE` / `RIOT_RATE_LIMITED`.
 
 ### 003 — Datos Riot
-
-- **`VariablesPreviewQueryData`** (query) `{ queue: Queue, locale: Locale|null }`
-- **`VariablesPreviewData`** `{ status: WidgetStatus, variables: WidgetVariablesData|null }` — misma semántica de caché que el render, pero sin actualizar `last_viewed_at`.
 
 #### `WidgetVariablesData`
 
@@ -166,14 +153,14 @@ Token inexistente → 404 (HTML mínimo transparente en `show`, `ErrorData{code:
 | locale | `Locale` | Idioma de etiquetas del widget |
 
 - **`TemplateSummaryData`** `{ slug: TemplateSlug, name: string, description: string|null, version: number, defaultConfig: WidgetConfigData }`
-- **`WidgetSummaryData`** `{ id: string, name: string, templateSlug: TemplateSlug|null, templateName: string|null, riotAccount: RiotAccountSummaryData, queue: Queue, isActive: boolean, publicUrl: string, lastViewedAt: string|null, updatedAt: string }`
-- **`WidgetDetailData`** `{ id: string, name: string, templateSlug: TemplateSlug|null, riotAccountId: number, queue: Queue, config: WidgetConfigData, isActive: boolean, publicUrl: string, createdAt: string, updatedAt: string }`
+- **`WidgetSummaryData`** `{ id: string, name: string, templateSlug: TemplateSlug|null, templateName: string|null, player: PlayerData, queue: Queue, isActive: boolean, publicUrl: string, lastViewedAt: string|null, updatedAt: string }`
+- **`WidgetDetailData`** `{ id: string, name: string, templateSlug: TemplateSlug|null, player: PlayerData, queue: Queue, config: WidgetConfigData, isActive: boolean, publicUrl: string, createdAt: string, updatedAt: string }`
 - **`WidgetOptionsData`** `{ queues: Queue[], fields: WidgetField[], fonts: FontFamily[], sizes: WidgetSize[], aligns: TextAlign[], locales: Locale[] }`
-- **`WidgetFormPageData`** `{ widget: WidgetDetailData|null, templates: TemplateSummaryData[], riotAccounts: RiotAccountSummaryData[], options: WidgetOptionsData, limits: LimitsData }`
-- **`DashboardPageData`** `{ widgets: WidgetSummaryData[], riotAccounts: RiotAccountSummaryData[], limits: LimitsData }`
+- **`WidgetFormPageData`** `{ widget: WidgetDetailData|null, templates: TemplateSummaryData[], platforms: PlatformOptionData[], defaultPlatform: Platform, options: WidgetOptionsData, limits: LimitsData }`
+- **`DashboardPageData`** `{ widgets: WidgetSummaryData[], limits: LimitsData }`
 - **`WidgetUpsertData`** (request)
   - `name`: string 1..60.
-  - `riotAccountId`: number, debe pertenecer al usuario (error en `riotAccountId`).
+  - `gameName`, `tagLine`, `platform`: el jugador, con las mismas reglas que `PlayerLookupQueryData`. Se resuelve al guardar (usa la caché si se acaba de buscar). Errores: `gameName` ← `RIOT_ACCOUNT_NOT_FOUND`; `platform` ← existe pero sin invocador en esa plataforma; general `riot` ← `RIOT_RATE_LIMITED`, `RIOT_UNAVAILABLE`.
   - `templateSlug`: `TemplateSlug`.
   - `queue`: `Queue`.
   - `config`: `WidgetConfigData` (validación anidada, errores con clave `config.colors.text`, etc.).
@@ -199,7 +186,7 @@ Token inexistente → 404 (HTML mínimo transparente en `show`, `ErrorData{code:
 ### 006 — Landing
 
 - **`LandingPageData`** `{ platforms: PlatformOptionData[], defaultPlatform: Platform, templates: TemplateSummaryData[], sampleVariables: WidgetVariablesData }`
-- **`TryPreviewRequestData`** (JSON body) `{ gameName, tagLine, platform, queue: Queue, templateSlug: TemplateSlug }` — mismas reglas que `LinkRiotAccountData`.
+- **`TryPreviewRequestData`** (JSON body) `{ gameName, tagLine, platform, queue: Queue, templateSlug: TemplateSlug }` — mismas reglas de Riot ID que `PlayerLookupQueryData`. No crea filas en `players`.
 - **`TryPreviewResponseData`** `{ templateSlug: TemplateSlug, config: WidgetConfigData, variables: WidgetVariablesData }`
   - Errores: 404 `RIOT_ACCOUNT_NOT_FOUND`, 429 `RATE_LIMITED` (con `retryAfter`), 503 `RIOT_UNAVAILABLE` / `RIOT_RATE_LIMITED`.
 
@@ -231,15 +218,9 @@ Token inexistente → 404 (HTML mínimo transparente en `show`, `ErrorData{code:
 | `RATE_LIMITED` | 429 | Rate limit propio |
 | `WIDGET_NOT_FOUND` | 404 | Token inválido/regenerado |
 | `RIOT_ACCOUNT_NOT_FOUND` | 404 | Riot ID inexistente o sin invocador en la plataforma |
-| `RIOT_ACCOUNT_ALREADY_LINKED` | — | Bag de validación |
-| `RIOT_ACCOUNT_LIMIT_REACHED` | — | Bag de validación |
 | `WIDGET_LIMIT_REACHED` | — | Bag de validación |
 | `RIOT_RATE_LIMITED` | 503 | Nuestro cupo con Riot agotado |
 | `RIOT_UNAVAILABLE` | 503 | Riot 5xx/timeout |
-| `VERIFICATION_NOT_STARTED` | — | Bag |
-| `VERIFICATION_EXPIRED` | — | Bag |
-| `VERIFICATION_ICON_MISMATCH` | — | Bag |
-| `VERIFICATION_TAKEN` | — | Bag: otro usuario ya verificó esa cuenta |
 
 ## Rate limits
 
@@ -249,9 +230,8 @@ Definidos con `RateLimiter::for()` en `AppServiceProvider`. Respuesta 429: Inert
 |---|---|---|
 | `render` | `render.show`, `render.data` | 30/min por IP+token |
 | `try-preview` | `try.preview` | 5/min y 30/día por IP |
-| `riot-link` | `riot-accounts.store`, `verification.*` | 10/min por usuario |
-| `riot-sync` | `riot-accounts.sync` | 1/min por cuenta Riot |
-| `variables` | `riot-accounts.variables` | 30/min por usuario |
+| `widgets-sync` | `widgets.sync` | 1/min por jugador |
+| `players-lookup` | `players.lookup` | 30/min por usuario |
 | `web` | resto autenticado | 120/min por usuario |
 | `oauth` | `auth.google.*` | 20/min por IP |
 
@@ -264,7 +244,7 @@ Fixtures disponibles:
 | Clase | Métodos |
 |---|---|
 | `SharedFixtures` | `authUser()`, `shared(?bool $guest)`, `platforms()`, `limits()` |
-| `RiotAccountFixtures` | `verified()`, `unverified()`, `pendingVerification()`, `all()`, `summaries()`, `summary()`, `page()`, `emptyPage()` |
+| `PlayerFixtures` | `kaiser()`, `smurf()`, `lookup(case, WidgetStatus)`, `withRiotId(lookup, gameName, tagLine, Platform)` — stub de `players.lookup`: `?case=ranked\|master\|unranked\|losingStreak`, `?status=…`, `gameName=notfound` → 404 |
 | `VariablesFixtures` | `ranked()`, `master()`, `unranked()`, `losingStreak()` |
 | `TemplateFixtures` | `all()`, `get(TemplateSlug)`, `defaultConfig(TemplateSlug)` — **referencia del seeder** |
 | `WidgetFixtures` | `detail()`, `summaries()`, `options()`, `createPage()`, `editPage()`, `dashboard()`, `emptyDashboard()`, `render(WidgetStatus)` |

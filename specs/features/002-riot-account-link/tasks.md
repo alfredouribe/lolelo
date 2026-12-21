@@ -1,5 +1,7 @@
 # 002 — Tareas
 
+> ⛔ **RETIRADA por [CR-002](../../change-requests/CR-002-players-inside-widgets.md) (2026-12-20).** No se implementa. La búsqueda de jugador por Riot ID + servidor pasa a 004 (AC-004-20..24); el cliente Riot y `players` a 003; la verificación por ícono (AC-002-10..14) al backlog de Fase 3. Este documento se conserva solo como referencia histórica.
+
 ## [SHARED]
 - [ ] Stubs `riot-accounts.*` con `RiotAccountFixtures::page()` / `emptyPage()` (query `?empty=1`). *(orquestador, Fase 0)*
 

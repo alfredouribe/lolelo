@@ -3,7 +3,6 @@ import type { Messages } from './es';
 const en: Messages = {
     'app.stubsBanner': 'Sample data (APP_STUBS=true)',
     'nav.dashboard': 'Dashboard',
-    'nav.riotAccounts': 'LoL accounts',
     'nav.profile': 'Profile',
     'nav.logout': 'Sign out',
     'nav.userMenu': 'User menu',
@@ -26,7 +25,7 @@ const en: Messages = {
     'locale.en': 'English',
     'danger.title': 'Danger zone',
     'danger.description':
-        'Deletes your account, your linked LoL accounts and all your widgets. URLs you added to OBS will stop working. This cannot be undone.',
+        'Deletes your account and all your widgets. URLs you added to OBS will stop working. This cannot be undone.',
     'danger.open': 'Delete my account',
     'danger.dialogTitle': 'Delete your account?',
     'danger.confirmLabel': 'Type :email to confirm',

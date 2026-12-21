@@ -1,24 +1,24 @@
 # 004 — Widgets y templates
 
-> Estado: **✅ Aprobada v0.1.0 (2026-11-16)** · Fase 1 · Dueños: BE + FE · Depende de 001, 002, 003
+> Estado: **✅ Aprobada v0.2.0** (v0.1.0 del 2026-11-16 + CR-002 del 2026-12-20: absorbe la búsqueda de jugador de 002) · Fase 1 · Dueños: BE + FE · Depende de 001 y 003
 
 ## Contexto y objetivo
 El corazón del producto: el streamer elige un template minimalista, lo configura sin código (cola, campos, colores, fuente, tamaño, alineación, fondo) con preview en vivo con sus datos reales, y obtiene una URL para OBS.
 
 ## Historias de usuario
 - **US-004-1** Como streamer, quiero ver todos mis widgets en el dashboard con su URL lista para copiar.
-- **US-004-2** Como streamer, quiero crear un widget eligiendo cuenta, cola y template.
+- **US-004-2** Como streamer, quiero crear un widget escribiendo el Riot ID (`Nombre#TAG`) y el servidor del jugador, y eligiendo cola y template, sin tener que "vincular" ninguna cuenta (CR-002).
 - **US-004-3** Como streamer, quiero ajustar campos, colores, fuente, tamaño y alineación viendo el resultado al instante.
 - **US-004-4** Como streamer, quiero pausar, editar o borrar un widget.
 
 ## Criterios de aceptación
 ### Dashboard
-- **AC-004-01** *Given* un usuario con widgets, *When* abre `dashboard`, *Then* ve tarjetas (`WidgetSummaryData`) con nombre, template, cuenta (con insignia verificada/no), cola, estado activo/pausado, "visto por última vez" y botón **Copiar URL** (copia `publicUrl`, confirma con toast "URL copiada").
-- **AC-004-02** *Given* un usuario sin cuentas Riot, *Then* estado vacío "Primero vincula tu cuenta de LoL" con CTA a `riot-accounts.index`. *Given* con cuentas pero sin widgets, *Then* estado vacío "Crea tu primer widget" con CTA a `widgets.create`.
+- **AC-004-01** *Given* un usuario con widgets, *When* abre `dashboard`, *Then* ve tarjetas (`WidgetSummaryData`) con nombre, template, jugador (ícono + Riot ID + servidor, y aviso si `lastSyncError`), cola, estado activo/pausado, "visto por última vez" y botón **Copiar URL** (copia `publicUrl`, confirma con toast "URL copiada").
+- **AC-004-02** *Given* un usuario sin widgets, *Then* estado vacío "Crea tu primer widget" con CTA a `widgets.create`.
 - **AC-004-03** *Given* `limits.widgetsCount >= limits.maxWidgets`, *Then* el botón "Nuevo widget" se deshabilita con explicación.
 
 ### Crear / editar
-- **AC-004-04** *Given* `widgets.create`, *Then* el editor muestra: selector de template (4 tarjetas con miniatura renderizada con `sampleVariables`/preview), cuenta Riot, cola, nombre (default "{template} — {riotId}"), y el panel de configuración inicializado con `template.defaultConfig`.
+- **AC-004-04** *Given* `widgets.create`, *Then* el editor muestra: selector de template (4 tarjetas con miniatura renderizada con `sampleVariables`/preview), buscador de jugador (AC-004-20), cola, nombre (default "{template} — {riotId}"), y el panel de configuración inicializado con `template.defaultConfig`.
 - **AC-004-05** *Given* el usuario cambia de template en un widget **nuevo**, *Then* la config se reemplaza por el `defaultConfig` del nuevo template. En uno **existente**, se pregunta "¿Restablecer estilos del template?" (Sí reemplaza; No conserva la config actual).
 - **AC-004-06** Panel de configuración (`WidgetConfigData`):
   - Campos visibles: checklist de `options.fields` con reordenamiento accesible (arrastrar + botones subir/bajar). Mínimo 1.
@@ -26,13 +26,20 @@ El corazón del producto: el streamer elige un template minimalista, lo configur
   - Fuente (`options.fonts`, cada opción renderizada en su fuente), tamaño (`sm|md|lg|xl`), alineación.
   - Fondo transparente (switch; si está activo, se oculta el color de fondo).
   - Idioma de etiquetas del widget (`es|en`).
-- **AC-004-07** Preview en vivo: el componente del template (el **mismo** del entry render, D-04) se pinta con la config local y las variables de `riot-accounts.variables` para la cuenta+cola+locale elegidas; se actualiza en < 100 ms al cambiar config (sin request) y vuelve a pedir variables solo al cambiar cuenta/cola/locale. Fondo de la preview: damero para visualizar transparencia, con toggle claro/oscuro.
+- **AC-004-07** Preview en vivo: el componente del template (el **mismo** del entry render, D-04) se pinta con la config local y las variables de `players.lookup` para el jugador+cola+locale elegidos; se actualiza en < 100 ms al cambiar config (sin request) y vuelve a pedir variables solo al cambiar jugador/cola/locale. Fondo de la preview: damero para visualizar transparencia, con toggle claro/oscuro.
 - **AC-004-08** Estados de la preview: `pending` → skeleton + "Obteniendo tus datos de Riot…" (refetch cada 5 s); `unavailable` → usa `VariablesFixtures`-equivalente de ejemplo con aviso "Mostrando datos de ejemplo"; `stale` → muestra datos con nota discreta.
 - **AC-004-09** *When* guarda un widget nuevo (POST `widgets.store` con `WidgetUpsertData`), *Then* se crea con `public_token` aleatorio de 32 chars, se redirige a `widgets.edit` con flash "Widget creado" y se muestra el bloque **URL para OBS** (copiar + instrucciones: Browser Source, ancho/alto sugeridos según template y tamaño, "Shutdown source when not visible" desactivado).
 - **AC-004-10** *When* guarda cambios (PUT `widgets.update`), *Then* se persiste, flash "Cambios guardados"; la URL pública no cambia y el widget en OBS refleja la nueva config en el siguiente polling (≤ 60 s).
-- **AC-004-11** Errores de validación se muestran junto al control (`config.colors.text`, `name`, `riotAccountId`…). Si `riotAccountId` no es del usuario → error en ese campo. Límite alcanzado → error general `widget`.
+- **AC-004-11** Errores de validación se muestran junto al control (`config.colors.text`, `name`, `gameName`, `platform`…). Riot ID inexistente → error en `gameName`; sin invocador en ese servidor → error en `platform`; Riot caído → error general `riot` (no se guarda). Límite alcanzado → error general `widget`.
 - **AC-004-12** Advertencia (no bloqueo) si el contraste texto/fondo < 3:1 con fondo no transparente (C-A11Y-4).
 - **AC-004-13** Salir del editor con cambios sin guardar → confirmación del navegador / diálogo Inertia.
+
+### Jugador (CR-002, antes 002)
+- **AC-004-20** Buscador de jugador en el editor: un campo Riot ID (acepta `Nombre#TAG` pegado completo o el tag con `#` inicial; `parseRiotId` lo separa y normaliza) + selector de servidor (`platforms`, `defaultPlatform` = LA1 al crear) + botón "Buscar". Llama a `players.lookup` y, si existe, muestra ícono, Riot ID canónico, nivel y la preview. Debajo: "Solo usamos datos públicos de Riot. No pedimos tu contraseña ni acceso a tu cuenta."
+- **AC-004-21** Errores de búsqueda: 404 → "No encontramos a {riotId} en {servidor}" junto al campo; 429 → "Demasiadas búsquedas, espera {n} s"; 503 → "Riot no responde, intenta en unos minutos". Mientras busca: botón con spinner y campo deshabilitado.
+- **AC-004-22** Guardar sin haber buscado (o tras cambiar el Riot ID) es válido: el backend resuelve el jugador en `store/update` con `ResolvePlayer` y devuelve los errores del bag (`gameName`, `platform`, `riot`).
+- **AC-004-23** En `widgets.edit` el buscador viene prellenado con `widget.player`; cambiar de jugador = buscar otro y guardar (BR-004-4).
+- **AC-004-24** Varios widgets, del mismo o de distintos usuarios, pueden seguir al mismo jugador; comparten caché y sync (BR-003-1).
 - **AC-004-14** Pausar/activar (`isActive`) desde el editor o la tarjeta del dashboard (PUT con el resto de datos sin cambios).
 - **AC-004-15** Borrar (DELETE `widgets.destroy`) con confirmación "La URL dejará de funcionar en OBS" → redirige a `dashboard` con flash.
 - **AC-004-16** Widgets de otro usuario → 404 en edit/update/destroy.
@@ -50,11 +57,11 @@ El corazón del producto: el streamer elige un template minimalista, lo configur
 - **BR-004-1** Máximo 20 widgets por usuario (`LimitsData.maxWidgets`).
 - **BR-004-2** `config` se valida siempre contra `WidgetConfigData`; se guarda normalizada (salida de `toArray()`).
 - **BR-004-3** En Fase 1 `template_id` es obligatorio (no hay custom).
-- **BR-004-4** Cambiar cuenta o cola de un widget existente no cambia el token.
+- **BR-004-4** Cambiar jugador o cola de un widget existente no cambia el token (la URL de OBS sigue igual).
 - **BR-004-5** El widget guarda `templates.version` implícita vía relación; si el template sube de versión, el render recibe la nueva `templateVersion`.
 
 ## Casos borde y errores
-- Cuenta Riot eliminada → sus widgets ya no existen (D-08).
+- Jugador que deja de existir en Riot (cuenta borrada) → `lastSyncError = RIOT_ACCOUNT_NOT_FOUND`; la tarjeta pide editar el widget y buscar otro Riot ID. El widget no se borra.
 - Config guardada con un campo que luego se retira del enum → al leer, se filtran valores desconocidos y se registra warning (requiere CR de todas formas).
 - Dos pestañas editando el mismo widget → last-write-wins (aceptado en MVP).
 - Navegador sin `navigator.clipboard` (http, permisos) → fallback seleccionando el texto en un input.
@@ -63,8 +70,8 @@ El corazón del producto: el streamer elige un template minimalista, lo configur
 Modo código (007), duplicar widget, carpetas/etiquetas, compartir en galería (Fase 3), animaciones de transición de LP (candidato Fase 2).
 
 ## Dependencias
-- 001, 002, 003 (`riot-accounts.variables`).
-- Contrato: `DashboardPageData`, `WidgetFormPageData`, `WidgetDetailData`, `WidgetSummaryData`, `WidgetOptionsData`, `WidgetConfigData`, `WidgetColorsData`, `TemplateSummaryData`, `WidgetUpsertData`, `VariablesPreviewData`.
+- 001, 003 (`players.lookup`, `ResolvePlayer`, `widgets.sync`).
+- Contrato: `DashboardPageData`, `WidgetFormPageData`, `WidgetDetailData`, `WidgetSummaryData`, `WidgetOptionsData`, `WidgetConfigData`, `WidgetColorsData`, `TemplateSummaryData`, `WidgetUpsertData`, `PlayerData`, `PlayerLookupQueryData`, `PlayerLookupData`, `PlatformOptionData`.
 - Rutas: `dashboard`, `widgets.create|store|edit|update|destroy`.
 
 ## Preguntas abiertas

@@ -26,5 +26,5 @@ Diferenciador: mostrar "Hoy: 5V 2D, +64 LP" desde que empezó el stream.
 
 ## Preguntas abiertas
 - ¿Auto-inicio de sesión al detectar la primera partida tras X horas de inactividad?
-- ¿Sesión por widget o por cuenta Riot (varios widgets mostrando la misma sesión)? *Propuesta: por cuenta+cola, compartida entre widgets.* — implicaría cambiar `stream_sessions.widget_id` → `riot_account_id`.
+- ¿Sesión por widget o por jugador (varios widgets mostrando la misma sesión)? *Propuesta: por jugador+cola, compartida entre widgets.* — implicaría cambiar `stream_sessions.widget_id` → `riot_account_id`.
 - ¿Integración con el evento "stream online" de Twitch (Fase 3, con login de Twitch)?
