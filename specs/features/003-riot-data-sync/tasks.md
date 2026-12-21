@@ -22,7 +22,7 @@
 - [x] `StatsReader` (ok/stale/pending/unavailable + dispatch). — AC-003-04
 - [x] `SyncPlayerJob` (unique por puuid, backoff, release en 429, errores, renombre BR-003-5). — AC-003-01/02/05/06/07/08
 - [x] `PlayerLookupController` (`PlayerLookupQueryData` → `PlayerLookupData`) + limiter `players-lookup`. — AC-003-11
-- [ ] `WidgetSyncController` + limiter `widgets-sync`. *(→ se hace en 004: necesita el modelo `Widget` y `WidgetPolicy`)* — AC-003-10
+- [x] `WidgetSyncController` + limiter `widgets-sync` (hecho en 004). — AC-003-10
 - [x] `PruneRiotDataJob` + schedule diario (snapshots y partidas; la limpieza de `players` huérfanos va en 004, que crea `widgets`). — AC-003-15
 - [x] Test de redacción de API key en logs. — AC-003-14
 

@@ -1,15 +1,17 @@
 import type { WidgetRenderData } from '@/types/generated';
 
+import { TEMPLATES } from './templates';
+
 /**
- * Phase 0 placeholder. Written with the React-compatible API (no Preact-only features)
- * so the dashboard can import the same components (D-04, D-05).
+ * Picks the template from the registry (D-04). Feature 005 adds the poller and the
+ * pending / unavailable / disabled presentation; for now non-ok states print nothing visible.
  */
 export function Widget({ data }: { data: WidgetRenderData }) {
-    const v = data.variables;
+    const Template = data.templateSlug ? TEMPLATES[data.templateSlug] : null;
 
-    return (
-        <div style={{ color: data.config.colors.text, fontFamily: 'sans-serif' }}>
-            {v ? `${v.riot_id} · ${v.rank_label}` : `[${data.status}]`}
-        </div>
-    );
+    if (!Template || !data.variables) {
+        return <div data-status={data.status} />;
+    }
+
+    return <Template config={data.config} variables={data.variables} />;
 }

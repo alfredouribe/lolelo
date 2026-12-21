@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Jobs;
 
 use App\Models\MatchResult;
+use App\Models\Player;
 use App\Models\RankSnapshot;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -15,7 +16,8 @@ use Illuminate\Support\Facades\DB;
 /**
  * Daily retention (AC-003-15): snapshots older than 90 days (always keeping the latest per
  * player+queue) and match_results beyond the newest 100 per player+queue.
- * Pruning players without widgets lands with 004, which creates the widgets table.
+ * Also deletes players no widget follows once their last lookup (or creation) is older than
+ * riot.players_retention_days (data-model "players"); their snapshots and matches cascade.
  */
 final class PruneRiotDataJob implements ShouldQueue
 {
@@ -25,6 +27,19 @@ final class PruneRiotDataJob implements ShouldQueue
     {
         $this->pruneSnapshots();
         $this->pruneMatches();
+        $this->pruneOrphanPlayers();
+    }
+
+    private function pruneOrphanPlayers(): void
+    {
+        $cutoff = now()->subDays((int) config('riot.players_retention_days'));
+
+        Player::query()
+            ->whereDoesntHave('widgets')
+            ->where(fn ($q) => $q
+                ->where('last_looked_up_at', '<', $cutoff)
+                ->orWhere(fn ($q) => $q->whereNull('last_looked_up_at')->where('created_at', '<', $cutoff)))
+            ->delete();
     }
 
     private function pruneSnapshots(): void

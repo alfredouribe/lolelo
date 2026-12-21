@@ -74,6 +74,12 @@ class Player extends Model
         return $this->hasMany(RankSnapshot::class);
     }
 
+    /** @return HasMany<Widget, $this> */
+    public function widgets(): HasMany
+    {
+        return $this->hasMany(Widget::class);
+    }
+
     /** @return HasMany<MatchResult, $this> */
     public function matchResults(): HasMany
     {

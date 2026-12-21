@@ -4,6 +4,8 @@
  * Phase 0 skeleton: reads the embedded WidgetRenderData and prints a minimal widget.
  * Feature 005 replaces <Widget/> with the template registry + poller.
  */
+import '../../css/widget-fonts.css';
+
 import { render } from 'preact';
 
 import type { WidgetRenderData } from '@/types/generated';

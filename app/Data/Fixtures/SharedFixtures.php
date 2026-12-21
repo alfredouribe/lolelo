@@ -87,6 +87,6 @@ final class SharedFixtures
 
     public static function emblemUrl(string $tier): string
     {
-        return 'https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-emblem/emblem-'.strtolower($tier).'.png';
+        return 'https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-mini-crests/'.strtolower($tier).'.svg';
     }
 }
