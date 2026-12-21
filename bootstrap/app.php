@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\RejectRenderDomain;
+use App\Http\Middleware\RenderSecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Support\Stubs;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
@@ -17,6 +19,11 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function (): void {
+            // Public widget (005): own domain and a minimal middleware group (BR-005-1).
+            Route::domain((string) config('app.render_domain'))
+                ->middleware('render')
+                ->group(base_path('routes/render.php'));
+
             // Registered last so stub routes take precedence over any real route with the same URI.
             if (Stubs::enabled()) {
                 Route::group([], base_path('routes/stubs.php'));
@@ -24,6 +31,14 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // The render domain serves only /w/… (005): first, so no session cookie is set there.
+        $middleware->web(prepend: [RejectRenderDomain::class]);
+
+        $middleware->group('render', [
+            RenderSecurityHeaders::class,
+            'throttle:render',
+        ]);
+
         $middleware->web(append: [
             SetLocale::class, // before HandleInertiaRequests: shared `locale` and flashes use it
             HandleInertiaRequests::class,

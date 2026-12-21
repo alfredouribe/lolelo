@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Data\Enums\ErrorCode;
 use App\Data\Enums\Platform;
 use App\Data\Enums\RiotRegion;
+use App\Render\WidgetRenderer;
 use Database\Factories\PlayerFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -50,6 +51,16 @@ class Player extends Model
 
     /** @var list<string> */
     protected $hidden = ['puuid'];
+
+    /** The render cache keeps last_sync_error (pending vs unavailable): drop it when it changes. */
+    protected static function booted(): void
+    {
+        static::saved(function (Player $player): void {
+            if ($player->wasChanged('last_sync_error')) {
+                $player->widgets()->pluck('public_token')->each(fn (string $token) => WidgetRenderer::forget($token));
+            }
+        });
+    }
 
     /** @return array<string, string> */
     protected function casts(): array

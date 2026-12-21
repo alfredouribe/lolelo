@@ -153,7 +153,7 @@ Route::middleware('web')->group(function () use ($ok): void {
 
 // -------------------------------------------------------------- render domain
 
-Route::domain(config('app.render_domain'))->group(function (): void {
+Route::domain(config('app.render_domain'))->middleware('render')->group(function (): void {
     $widget = function (Request $request, string $token) {
         if ($token !== WidgetFixtures::TOKEN) {
             return null;
