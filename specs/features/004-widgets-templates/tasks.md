@@ -39,6 +39,11 @@
 - [x] 4 templates nuevos (Neón, Esports, Cristal, Modular) — AC-004-17/25. Mismos `data-part` y pruebas compartidas que los 4 originales; sin `color-mix()` ni campos de color nuevos (el segundo tono sale de `win`/`loss`).
 - El e2e de crear widget elige la plantilla con `/^Tarjeta/`: la descripción de Cristal también dice "Tarjeta".
 
+## CR-006 (2026-12-21)
+- [x] 6 templates temáticos (Engranajes, Abismo, Franjas, Forja, Circuito, Espectral) — AC-004-17/26. Comparten `parts/Themed.tsx` (distribución + `chamfer`/`chamferRing` con `evenodd` + `Shape`, que pone el brillo en un contenedor porque `clip-path` recorta el `drop-shadow`).
+- La nube de la landing usa una selección fija de 8 (`deck.ts`); las pruebas de la nube usan `allTemplates` (14) del fixture de tests.
+- Bundle del render: 18,8 KB gz (límite 60 KB).
+
 ## Notas de implementación (2026-12-20)
 - **AC-004-14 (pausar desde la tarjeta del dashboard): solo desde el editor.** `WidgetSummaryData` no trae `config`, así que la tarjeta no puede armar el `WidgetUpsertData` completo que exige `widgets.update`. Para hacerlo desde la tarjeta hace falta un CR (p. ej. `PATCH /widgets/{widget}/active`).
 - **`widgets-sync`** (1/min por jugador) se aplica dentro de `WidgetSyncController`, después de la policy: el middleware `throttle` corre antes del route model binding y no conoce el jugador. Mismo comportamiento que la tabla de limiters del contrato.

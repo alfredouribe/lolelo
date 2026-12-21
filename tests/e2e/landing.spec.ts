@@ -56,17 +56,17 @@ test('cloud card → preview dialog → try it with that template (CR-003)', asy
     await expect(cloud.locator('[data-card]')).toHaveCount(34);
 
     // The cloud moves: open a card through the DOM instead of aiming at a moving target.
-    await page.evaluate(() => (document.querySelector('[data-card^="vertical"]') as HTMLButtonElement).click());
+    await page.evaluate(() => (document.querySelector('[data-card^="neon"]') as HTMLButtonElement).click());
     const dialog = page.getByRole('dialog');
-    await expect(dialog.getByTestId('cloud-preview').locator('[data-template="vertical"]')).toBeVisible();
+    await expect(dialog.getByTestId('cloud-preview').locator('[data-template="neon"]')).toBeVisible();
 
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
 
-    await page.evaluate(() => (document.querySelector('[data-card^="vertical"]') as HTMLButtonElement).click());
+    await page.evaluate(() => (document.querySelector('[data-card^="neon"]') as HTMLButtonElement).click());
     await page.getByRole('button', { name: /Probar con mi Riot ID/ }).click();
 
     const form = page.locator('#try');
     await expect(form.getByRole('textbox', { name: 'Riot ID' })).toBeFocused();
-    await expect(form.getByRole('radio', { name: /Vertical/ })).toBeChecked();
+    await expect(form.getByRole('radio', { name: /^Neón/ })).toBeChecked();
 });

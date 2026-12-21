@@ -1,0 +1,57 @@
+/* Engranajes: latón con engranajes. --accent cambia gemas, cristal y rango. */
+.w {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  color: var(--text);
+  font: 600 20px/1.2 Montserrat, sans-serif;
+}
+.icon { position: relative; flex: none; width: 4em; height: 4em; box-sizing: border-box; }
+.icon img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.info { position: relative; display: flex; flex-direction: column; gap: 0.1em; }
+.name { font-size: 1.25em; font-weight: 700; }
+.rank { font-size: 1.1em; font-weight: 700; color: var(--accent); }
+.lp { font-size: 1.55em; font-weight: 800; line-height: 1.1; }
+.emblem { position: relative; width: 3.4em; height: 3.4em; }
+.box { position: relative; display: flex; flex-direction: column; gap: 0.3em; padding: 0.5em 0.9em; }
+.win { color: var(--win); }
+.loss { color: var(--loss); }
+.streak { font-weight: 800; font-size: 1.1em; }
+.streak.win { color: var(--win); }
+.streak.loss { color: var(--loss); }
+.d { position: absolute; display: block; }
+.w {
+  --text: #f0e6d2; --accent: #38bdf8; --win: #4ade80; --loss: #f87171;
+  --brass: linear-gradient(180deg, #f6dc96 0%, #c9973f 38%, #7a5418 52%, #b8862f 70%, #e7c278 100%);
+  padding: 0.9em 1.4em 0.9em 1.3em;
+  margin: 1.2em 0.4em 0.5em 1.4em;
+}
+.frame { inset: 0; clip-path: polygon(0.9em 0, calc(100% - 0.9em) 0, 100% 0.9em, 100% calc(100% - 0.9em), calc(100% - 0.9em) 100%, 0.9em 100%, 0 calc(100% - 0.9em), 0 0.9em); background: var(--brass); }
+.fill { inset: 0.32em; clip-path: polygon(0.75em 0, calc(100% - 0.75em) 0, 100% 0.75em, 100% calc(100% - 0.75em), calc(100% - 0.75em) 100%, 0.75em 100%, 0 calc(100% - 0.75em), 0 0.75em); background: #14161c; }
+.line { inset: 0.42em; clip-path: polygon(0.7em 0, calc(100% - 0.7em) 0, 100% 0.7em, 100% calc(100% - 0.7em), calc(100% - 0.7em) 100%, 0.7em 100%, 0 calc(100% - 0.7em), 0 0.7em); border: 0.06em solid var(--accent); opacity: 0.7; }
+.gear {
+  border-radius: 50%;
+  background: radial-gradient(circle, #241805 0 18%, #e7c278 19% 26%, #9a6c22 27% 56%, transparent 57%), repeating-conic-gradient(#c9973f 0 11deg, transparent 11deg 22.5deg);
+  -webkit-mask: radial-gradient(circle, #000 0 69%, transparent 70%);
+  mask: radial-gradient(circle, #000 0 69%, transparent 70%);
+}
+.g1 { width: 2.9em; height: 2.9em; left: -1.5em; top: -0.9em; }
+.g2 { width: 2.2em; height: 2.2em; left: -1.1em; bottom: -0.6em; }
+.rivet { width: 0.32em; height: 0.32em; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff1c4, #9a6c22 70%); }
+.r1 { left: 22%; top: 0.02em; } .r2 { left: 48%; top: 0.02em; } .r3 { left: 74%; bottom: 0.02em; }
+.gem {
+  width: 0.62em; height: 0.62em; transform: rotate(45deg);
+  background: radial-gradient(circle at 35% 35%, #fff 0 12%, var(--accent) 40%, #0c4a6e 100%);
+  border: 0.08em solid #8a6420;
+  box-shadow: 0 0 0.45em var(--accent);
+}
+.m1 { left: 62%; top: -0.22em; } .m2 { left: 88%; bottom: -0.22em; }
+.crystal {
+  right: 1.6em; top: -1.25em; width: 0.95em; height: 1.7em;
+  clip-path: polygon(50% 0, 100% 32%, 78% 100%, 22% 100%, 0 32%);
+  background: linear-gradient(160deg, #fff 0%, var(--accent) 45%, #0369a1 100%);
+}
+.icon { padding: 0.26em; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0.4em rgba(56, 189, 248, 0.45); }
+.box { border: 0.08em solid rgba(201, 151, 63, 0.75); background: rgba(0, 0, 0, 0.35); clip-path: polygon(0.35em 0, calc(100% - 0.35em) 0, 100% 0.35em, 100% calc(100% - 0.35em), calc(100% - 0.35em) 100%, 0.35em 100%, 0 calc(100% - 0.35em), 0 0.35em); }
+.name { text-shadow: 0 0.06em 0.12em rgba(0, 0, 0, 0.8); }

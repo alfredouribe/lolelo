@@ -2,6 +2,14 @@
 
 Formato: [SemVer](https://semver.org/lang/es/). Ver regla C-CON-5 en la constitución.
 
+## [0.5.0] — 2026-12-21 — ✅ APROBADO ([CR-006](change-requests/CR-006-themed-templates.md))
+
+Seis templates temáticos de sistema, cada uno también como starter de código. Cambio *minor*: solo se agregan valores.
+
+### Añadido
+- `TemplateSlug`: `clockwork`, `abyss`, `stripes`, `forge`, `circuit`, `spectral` (al final). `TemplateFixtures`, el seeder, `templates` y `starters` pasan de 8 a 14.
+- 004: AC-004-17 (14 templates) y AC-004-26 (material fijo + `accent`). 007: AC-007-09 (14 starters). 006: la nube muestra una selección fija de 8.
+
 ## [0.4.0] — 2026-12-21 — ✅ APROBADO ([CR-005](change-requests/CR-005-more-system-templates.md))
 
 Cuatro templates de sistema nuevos, cada uno también como starter de código. Cambio *minor*: solo se agregan valores.
