@@ -1,6 +1,6 @@
 # 007 — Editor de código custom
 
-> Estado: **✅ Aprobada** (2026-12-21, v0.3.0) · 🚧 Implementada en rama `feat/007-code-editor` · Fase 2 · Dueños: FE (principal) + BE · Depende de 004, 008, 009 · Contrato: [CR-004](../../change-requests/CR-004-custom-code.md)
+> Estado: **✅ Aprobada** (2026-12-21, v0.3.0) · 🚧 Implementada, en `main` · Fase 2 · Dueños: FE (principal) + BE · Depende de 004, 008, 009 · Contrato: [CR-004](../../change-requests/CR-004-custom-code.md)
 
 ## Contexto y objetivo
 Diferenciador clave: el streamer escribe su propio HTML + CSS usando variables (`{{ tier }}`, `{{ lp }}`…) y la plataforma inyecta los datos en vivo. Sin JavaScript de usuario. Vive **dentro del editor de widgets de la 004** como un segundo modo de diseño ("Plantilla" / "Código"), así que nombre, jugador, cola, URL de OBS y pausa funcionan igual que hoy.
