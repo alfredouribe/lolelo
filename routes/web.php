@@ -4,15 +4,20 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\PlayerLookupController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TryPreviewController;
 use App\Http\Controllers\WidgetController;
 use App\Http\Controllers\WidgetSyncController;
 use App\Http\Controllers\WidgetTokenController;
 use Illuminate\Support\Facades\Route;
 
-// 006 replaces this with the Inertia `Landing` page.
-Route::get('/', fn () => view('welcome'))->name('home');
+// 006 — landing, try-it preview (no account) and legal pages
+Route::get('/', LandingController::class)->name('home');
+Route::post('/try/preview', TryPreviewController::class)->middleware('throttle:try-preview')->name('try.preview');
+Route::inertia('/legal/terms', 'Legal/Terms')->name('legal.terms');
+Route::inertia('/legal/privacy', 'Legal/Privacy')->name('legal.privacy');
 
 // 001 — auth (Google OAuth routes come last in 001; meanwhile APP_STUBS=true provides login)
 Route::middleware('auth')->group(function (): void {

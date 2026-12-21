@@ -41,6 +41,29 @@ final class RiotRateLimiter
     }
 
     /**
+     * BR-006-3: true while more than $reserve (0..1) of every application window of $host is
+     * still free and the host is not blocked. try.preview checks it so that visitors never eat
+     * the quota that users' widgets need.
+     */
+    public function hasHeadroom(string $host, float $reserve): bool
+    {
+        $scope = $this->appScope($host);
+
+        if ((int) $this->cache->get(self::PREFIX."block:{$scope}", 0) > $this->now()) {
+            return false;
+        }
+
+        foreach ($this->limits($scope, (string) config('riot.default_app_limits')) as [$count, $seconds]) {
+            $used = (int) $this->cache->get($this->countKey($scope, $seconds, intdiv($this->now(), $seconds)), 0);
+            if ($used >= $count * (1 - $reserve)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
      * Remember the limits Riot announces (X-App-Rate-Limit / X-Method-Rate-Limit) and align our
      * counters with the usage Riot reports (X-*-Rate-Limit-Count), so calls made before the limits
      * were known still count.

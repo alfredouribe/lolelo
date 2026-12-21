@@ -77,8 +77,16 @@ final class ResolvePlayer
         return $player;
     }
 
-    /** @return array{puuid: string, gameName: string, tagLine: string} */
-    private function account(string $gameName, string $tagLine, Platform $platform): array
+    /**
+     * account-v1 by Riot ID, cached `riot.account_cache_ttl` (also used by try.preview).
+     *
+     * @return array{puuid: string, gameName: string, tagLine: string}
+     *
+     * @throws RiotNotFound
+     * @throws RiotRateLimited
+     * @throws RiotUnavailable
+     */
+    public function account(string $gameName, string $tagLine, Platform $platform): array
     {
         $key = 'riot:account:'.$platform->value.':'.mb_strtolower("{$gameName}#{$tagLine}");
 
