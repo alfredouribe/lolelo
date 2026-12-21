@@ -52,7 +52,7 @@ app/Http/Controllers/WidgetSyncController.php     # widgets.sync (WidgetPolicy)
 | `matchIdsByPuuid(region, puuid, queueId, count, startTime?)` | `/lol/match/v5/matches/by-puuid/{puuid}/ids` | región |
 | `match(region, matchId)` | `/lol/match/v5/matches/{matchId}` | región |
 
-> Verificar en el Developer Portal antes de implementar: disponibilidad de `league-v4 entries/by-puuid` en todas las plataformas y el routing de account-v1 para `sea`.
+> ✅ Verificado 2026-12-20 con la dev key: `league-v4 entries/by-puuid` responde en KR, LA1 y SG2; account-v1 para jugadores de `sea` se consulta en `asia` y match-v5 en `sea`.
 
 ### Forma de la caché (`stats:{puuid}:{queue}`, JSON)
 ```json

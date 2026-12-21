@@ -3,7 +3,8 @@
 > Reescritas el 2026-12-20 por CR-002: todo es por **jugador** (`players`, caché compartida sin dueño). Las antiguas tareas `⇠002` ya no se adelantan; son la base de esta feature.
 
 ## [SHARED]
-- [ ] Registrar la app en el Riot Developer Portal; obtener dev key; iniciar solicitud de production key (lleva semanas). *(dueño del producto)* — riesgo R-1
+- [x] Registrar la app en el Riot Developer Portal y obtener dev key (2026-12-20; límites 20/1 s y 100/2 min por routing value). *(dueño del producto)*
+- [ ] Solicitar la **production key** (lleva semanas; obligatoria antes del lanzamiento). *(dueño del producto)* — riesgo R-1
 - [x] Stubs `players.lookup` (`PlayerFixtures`, `?case=` / `?status=` / `gameName=notfound`) y `widgets.sync`. *(orquestador, CR-002)*
 
 ## [BE]
@@ -31,7 +32,7 @@
 - [x] Botón "Actualizar" con cooldown 60 s (lo monta la tarjeta del widget en 004). — AC-003-10
 
 > **2026-12-20 — estado:** implementado y probado con `FakeRiotClient` (BR-003-4). Pendiente:
-> 1. **Key de Riot** (dueño del producto) para verificar contra la API real: routing de account-v1 para `sea`, `league-v4 entries/by-puuid` en todas las plataformas y headers reales de rate limit.
+> 1. ~~Key de Riot~~ ✅ **Verificado contra la API real el 2026-12-20** con la dev key (entorno aislado: SQLite en memoria, sin tocar MySQL): resolución de Riot ID, sync completo, snapshots, partidas, racha y variables en KR (`asia`), LA1 (`americas`) y SG2 (account-v1 vía `asia`, match-v5 vía `sea`); `league-v4 entries/by-puuid` responde en las tres; 404 de Riot ID inexistente → `RiotNotFound`; headers reales `X-App-Rate-Limit: 100:120,20:1` y `X-App-Rate-Limit-Count` coinciden con `default_app_limits`.
 > 2. `widgets.sync` y la limpieza de `players` huérfanos → 004.
 > 3. TTL "activo" (AC-003-03): `PlayerActivity::recentlyViewed()` devuelve `false` hasta que 005 registre `widgets.last_viewed_at`; mientras tanto todos los jugadores usan el TTL inactivo (10 min).
 >
