@@ -22,6 +22,11 @@ export default defineConfig({
         command: `php artisan serve --host=127.0.0.1 --port=${port}`,
         url: `http://127.0.0.1:${port}/up`,
         reuseExistingServer: !process.env.CI,
-        env: { APP_STUBS: process.env.APP_STUBS ?? 'true' },
+        // File sessions/cache: stub mode needs no database (Laragon MySQL may be stopped).
+        env: {
+            APP_STUBS: process.env.APP_STUBS ?? 'true',
+            SESSION_DRIVER: process.env.SESSION_DRIVER ?? 'file',
+            CACHE_STORE: process.env.CACHE_STORE ?? 'file',
+        },
     },
 });

@@ -1,6 +1,6 @@
 # 001 — Auth con Google
 
-> Estado: **✅ Aprobada v0.1.0 (2026-11-16)** · Fase 1 · Dueños: BE + FE
+> Estado: **🚧 En implementación** (aprobada v0.1.0 el 2026-11-16; Google al final de la Fase 1) · Fase 1 · Dueños: BE + FE
 
 ## Contexto y objetivo
 Los streamers necesitan una cuenta para crear y administrar widgets. En el MVP el único método de login es Google OAuth (sin contraseñas), con sesión estándar de Laravel. Google no aporta datos de LoL: la cuenta de juego se vincula en 002.

@@ -10,6 +10,8 @@ use App\Data\Shared\AuthData;
 use App\Data\Shared\AuthUserData;
 use App\Data\Shared\FlashData;
 use App\Data\Shared\SharedPropsData;
+use App\Http\Presenters\UserPresenter;
+use App\Models\User;
 use App\Support\Stubs;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -66,24 +68,10 @@ class HandleInertiaRequests extends Middleware
         );
     }
 
-    /**
-     * Minimal mapping until feature 001 adds `avatar_url` / `locale` to users
-     * (001 owns the final presenter).
-     */
     private function authUser(Request $request): ?AuthUserData
     {
         $user = $request->user();
 
-        if ($user === null) {
-            return null;
-        }
-
-        return new AuthUserData(
-            id: (int) $user->getKey(),
-            name: (string) $user->name,
-            email: (string) $user->email,
-            avatarUrl: $user->avatar_url ?? null,
-            locale: Locale::tryFrom((string) ($user->locale ?? '')) ?? Locale::Es,
-        );
+        return $user instanceof User ? UserPresenter::auth($user) : null;
     }
 }

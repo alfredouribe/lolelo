@@ -4,7 +4,7 @@ Fuente de verdad del proyecto (Spec-Driven Development). Si el código y una spe
 
 ## Tablero de estado
 
-> Última actualización: **2026-11-16** · Contrato **v0.1.0**. Lo actualiza el orquestador cada vez que una spec o feature cambia de estado (y también la línea `> Estado:` al inicio de cada `spec.md`).
+> Última actualización: **2026-12-20** · Contrato **v0.1.0**. Lo actualiza el orquestador cada vez que una spec o feature cambia de estado (y también la línea `> Estado:` al inicio de cada `spec.md`).
 
 ### Estados
 
@@ -28,7 +28,7 @@ Fuente de verdad del proyecto (Spec-Driven Development). Si el código y una spe
 | [contract.md](contract.md) | Rutas, props Inertia, endpoints JSON, errores (Fase 1) | ✅ Aprobado v0.1.0 |
 | [decisions.md](decisions.md) | Decisiones de arquitectura | ✅ Aprobado v0.1.0 |
 | [CHANGELOG.md](CHANGELOG.md) | Historial de versiones del contrato y las specs | — |
-| [change-requests/](change-requests/) | Solicitudes de cambio al contrato | Ninguna abierta |
+| [change-requests/](change-requests/) | Solicitudes de cambio al contrato | CR-001 propuesto, en pausa (magic link) |
 
 ### Features
 
@@ -37,7 +37,7 @@ Columnas: **S** spec · **P** plan · **T** tasks escritos — **Apr** aprobada 
 | # | Feature | Fase | Estado | S | P | T | Apr | BE | FE | Tests | DoD | Tareas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 000 | [foundations](features/000-foundations/tasks.md) | 0 | 🏁 Terminada | — | — | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | 15/15 |
-| 001 | [auth-google](features/001-auth-google/spec.md) | 1 | ✅ Aprobada | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 0/19 |
+| 001 | [auth-google](features/001-auth-google/spec.md) | 1 | 🚧 En implementación (falta Google, al final) | ☑ | ☑ | ☑ | ☑ | ◐ | ☑ | ◐ | ☐ | 15/19 |
 | 002 | [riot-account-link](features/002-riot-account-link/spec.md) | 1 | ✅ Aprobada | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 0/20 |
 | 003 | [riot-data-sync](features/003-riot-data-sync/spec.md) | 1 | ✅ Aprobada | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 0/22 |
 | 004 | [widgets-templates](features/004-widgets-templates/spec.md) | 1 | ✅ Aprobada | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 0/27 |
