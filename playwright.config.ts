@@ -27,6 +27,8 @@ export default defineConfig({
             APP_STUBS: process.env.APP_STUBS ?? 'true',
             SESSION_DRIVER: process.env.SESSION_DRIVER ?? 'file',
             CACHE_STORE: process.env.CACHE_STORE ?? 'file',
+            // The render domain must differ from baseURL's host (main routes 404 there): widgets at localhost.
+            RENDER_DOMAIN: process.env.E2E_RENDER_DOMAIN ?? 'localhost',
         },
     },
 });

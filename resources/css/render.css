@@ -1,0 +1,9 @@
+/* Public widget page (005). The page is always transparent: only the widget surface may carry
+   a background (AC-005-07). No scrollbars; the widget sizes itself (AC-005-14). */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+}

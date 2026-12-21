@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Data\Enums\Queue;
 use App\Data\Widgets\WidgetConfigData;
+use App\Render\WidgetRenderer;
 use Database\Factories\WidgetFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -48,6 +49,20 @@ class Widget extends Model
 
     /** @var list<string> */
     protected $hidden = ['public_token', 'custom_html', 'custom_css', 'compiled_html'];
+
+    /** Drop the render cache (AC-005-10: a regenerated token answers 404 at once). */
+    protected static function booted(): void
+    {
+        static::saved(function (Widget $widget): void {
+            $old = $widget->getOriginal('public_token');
+            if (is_string($old) && $old !== '') {
+                WidgetRenderer::forget($old);
+            }
+            WidgetRenderer::forget($widget->public_token);
+        });
+
+        static::deleted(fn (Widget $widget) => WidgetRenderer::forget($widget->public_token));
+    }
 
     /** @return array<string, string> */
     protected function casts(): array

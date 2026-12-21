@@ -9,6 +9,7 @@ return [
         'deleted' => 'Widget eliminado',
         'syncing' => 'Actualizando…',
         'sync_throttled' => 'Ya se está actualizando, intenta de nuevo en :seconds s',
+        'token_regenerated' => 'Nueva URL generada',
     ],
     'errors' => [
         'limit_reached' => 'Llegaste al máximo de :max widgets. Borra uno para crear otro.',

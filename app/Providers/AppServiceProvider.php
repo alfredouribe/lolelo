@@ -47,5 +47,14 @@ class AppServiceProvider extends ServiceProvider
                 429,
                 $headers,
             )));
+
+        // AC-005-15: per IP + token; the client treats 429 like a network error (backoff).
+        RateLimiter::for('render', fn (Request $request) => Limit::perMinute((int) config('render.rate_per_minute'))
+            ->by('render:'.$request->ip().':'.(string) $request->route('token'))
+            ->response(fn (Request $request, array $headers) => response()->json(
+                new ErrorData(ErrorCode::RateLimited, 'Too many requests.', (int) ($headers['Retry-After'] ?? 60)),
+                429,
+                $headers,
+            )));
     }
 }

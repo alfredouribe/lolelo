@@ -68,6 +68,7 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
     const [nameTouched, setNameTouched] = useState(!isNew);
     const [resetTo, setResetTo] = useState<TemplateSlug | null>(null);
     const [deleting, setDeleting] = useState(false);
+    const [regenerating, setRegenerating] = useState(false);
     const submitting = useRef(false);
     const lookup = usePlayerLookup();
     /** Riot ID + platform of the last search, to re-fetch when queue / widget language change. */
@@ -227,6 +228,25 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
                 setDeleting(false);
             },
         });
+    };
+
+    // AC-005-10. preserveState keeps unsaved edits; the guard is skipped like a submit.
+    const regenerateToken = () => {
+        if (!widget) return;
+        submitting.current = true;
+        setRegenerating(true);
+        router.post(
+            route('widgets.token.regenerate', widget.id),
+            {},
+            {
+                preserveScroll: true,
+                preserveState: true,
+                onFinish: () => {
+                    submitting.current = false;
+                    setRegenerating(false);
+                },
+            },
+        );
     };
 
     // ------------------------------------------------------------------ view
@@ -478,7 +498,15 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
                 {/* ---------------------------------------------------- preview */}
                 <div className="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start">
                     <WidgetPreview slug={data.templateSlug} config={data.config} variables={variables} mode={mode} />
-                    {widget && <ObsUrlPanel url={widget.publicUrl} slug={data.templateSlug} size={data.config.size} />}
+                    {widget && (
+                        <ObsUrlPanel
+                            url={widget.publicUrl}
+                            slug={data.templateSlug}
+                            size={data.config.size}
+                            onRegenerate={regenerateToken}
+                            regenerating={regenerating}
+                        />
+                    )}
                 </div>
             </div>
 
