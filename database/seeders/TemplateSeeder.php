@@ -8,7 +8,7 @@ use App\Data\Fixtures\TemplateFixtures;
 use App\Models\Template;
 use Illuminate\Database\Seeder;
 
-/** The 4 Phase 1 system templates, from TemplateFixtures (AC-004-17). Idempotent. */
+/** The 8 system templates (4 of Phase 1 + 4 of CR-005), from TemplateFixtures (AC-004-17). Idempotent. */
 class TemplateSeeder extends Seeder
 {
     public function run(): void

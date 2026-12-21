@@ -37,4 +37,5 @@ Desviaciones respecto del texto de la spec/plan, todas sin cambio de contrato:
 - **Todo el modo código es diferido** (`lazy(CodeWorkspace)`), no solo `CodeEditor`: chunk de 004 = 8,1 KB gz (límite 10 KB), chunk del editor de código = 201 KB gz (límite 250 KB), ambos en `size-limit`.
 - **Stubs:** `/widgets/{id}/edit?mode=custom` abre un widget custom de ejemplo; guardar en modo custom compila de verdad (errores y avisos reales); `widgets.preview` usa siempre un jugador de ejemplo.
 - **AC-007-15 (pintar en OBS):** el backend ya entrega `customHtml`/`customCss`/`customHash` en `render.data`, pero el bundle del render todavía no los pinta: eso es el `CustomFrame` de 009 (tras el spike S-1). Hasta entonces un widget custom se ve vacío en OBS. `buildSrcdoc` (`resources/js/render/custom/document.ts`) ya está y lo usa la preview del editor.
+- **CR-005 (2026-12-21):** 4 starters más (`neon`, `esports`, `glass`, `split`) — AC-007-09 ahora pide 8. Compilan con 0 diagnósticos; el sanitizador conserva `clip-path` y `mask`.
 - **E2E:** en paralelo, algunos specs viejos fallan al azar contra `php artisan serve` (un solo hilo); con `--workers=1` pasan los 15.

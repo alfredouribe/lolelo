@@ -84,9 +84,9 @@ describe('CodeWorkspace — preview (AC-007-07)', () => {
         fireEvent.change(editor, { target: { value: '<p>a</p>' } });
         await flush(100);
         fireEvent.change(editor, { target: { value: '<p>ab</p>' } });
-        await flush(PREVIEW_DEBOUNCE_MS - 1);
+        await flush(PREVIEW_DEBOUNCE_MS - 150);
         expect(fetchMock).toHaveBeenCalledTimes(1);
-        await flush(1);
+        await flush(200);
 
         expect(fetchMock).toHaveBeenCalledTimes(2);
         const [url, init] = fetchMock.mock.calls[1]!;

@@ -58,6 +58,42 @@ final class TemplateFixtures
                 transparentBackground: true,
                 locale: Locale::Es,
             ),
+            TemplateSlug::Neon => new WidgetConfigData(
+                visibleFields: [WidgetField::Icon, WidgetField::RiotId, WidgetField::Emblem, WidgetField::Rank, WidgetField::Lp, WidgetField::WinsLosses, WidgetField::Streak],
+                colors: new WidgetColorsData(text: '#E0F2FE', accent: '#22D3EE', background: '#0B1020E6', win: '#4ADE80', loss: '#F472B6'),
+                fontFamily: FontFamily::Inter,
+                size: WidgetSize::Md,
+                align: TextAlign::Left,
+                transparentBackground: false,
+                locale: Locale::Es,
+            ),
+            TemplateSlug::Esports => new WidgetConfigData(
+                visibleFields: [WidgetField::Icon, WidgetField::RiotId, WidgetField::Emblem, WidgetField::Rank, WidgetField::Lp, WidgetField::WinsLosses, WidgetField::Streak],
+                colors: new WidgetColorsData(text: '#F5F5F5', accent: '#C8AA6E', background: '#16181DF0', win: '#3FB950', loss: '#F85149'),
+                fontFamily: FontFamily::Montserrat,
+                size: WidgetSize::Md,
+                align: TextAlign::Left,
+                transparentBackground: false,
+                locale: Locale::Es,
+            ),
+            TemplateSlug::Glass => new WidgetConfigData(
+                visibleFields: [WidgetField::Icon, WidgetField::RiotId, WidgetField::Emblem, WidgetField::Rank, WidgetField::Lp, WidgetField::WinsLosses, WidgetField::Streak],
+                colors: new WidgetColorsData(text: '#F5F3FF', accent: '#A78BFA', background: '#1E1B4BCC', win: '#4ADE80', loss: '#FB7185'),
+                fontFamily: FontFamily::Poppins,
+                size: WidgetSize::Md,
+                align: TextAlign::Left,
+                transparentBackground: false,
+                locale: Locale::Es,
+            ),
+            TemplateSlug::Split => new WidgetConfigData(
+                visibleFields: [WidgetField::Icon, WidgetField::RiotId, WidgetField::Emblem, WidgetField::Rank, WidgetField::Lp, WidgetField::WinsLosses, WidgetField::Streak],
+                colors: new WidgetColorsData(text: '#F5F5F5', accent: '#C8AA6E', background: '#0F1520E6', win: '#3FB950', loss: '#F85149'),
+                fontFamily: FontFamily::Inter,
+                size: WidgetSize::Md,
+                align: TextAlign::Left,
+                transparentBackground: false,
+                locale: Locale::Es,
+            ),
             TemplateSlug::Vertical => new WidgetConfigData(
                 visibleFields: [WidgetField::Emblem, WidgetField::Rank, WidgetField::Lp, WidgetField::WinsLosses, WidgetField::Winrate, WidgetField::Streak, WidgetField::QueueLabel],
                 colors: $colors,
@@ -77,6 +113,10 @@ final class TemplateFixtures
             TemplateSlug::Card => ['Tarjeta', 'Tarjeta con ícono, Riot ID, rango, winrate y racha.'],
             TemplateSlug::BadgeOnly => ['Solo emblema', 'Emblema grande con LP debajo.'],
             TemplateSlug::Vertical => ['Vertical', 'Columna angosta para un lateral de la escena.'],
+            TemplateSlug::Neon => ['Neón', 'Marco neón con esquinas cortadas, ícono hexagonal y chips de rango, LP y W/L.'],
+            TemplateSlug::Esports => ['Esports', 'Barra metálica con borde dorado, escudo para el ícono y nombre en grande.'],
+            TemplateSlug::Glass => ['Cristal', 'Tarjeta de vidrio con degradado, ícono redondeado y resumen en una línea.'],
+            TemplateSlug::Split => ['Modular', 'Piezas separadas: ícono redondo, bloque de nombre, rango y LP, y bloque de W/L.'],
         };
 
         return new TemplateSummaryData(

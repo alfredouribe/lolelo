@@ -1,0 +1,24 @@
+<div class="neon">
+  <span class="fill"></span>
+  <span class="edge top"></span><span class="edge bottom"></span>
+  <span class="edge left"></span><span class="edge right"></span>
+  <span class="cut tl"></span><span class="cut br"></span>
+  <span class="dashes"></span>
+
+  <span class="hex"><img src="{{ icon_url }}" alt=""></span>
+
+  <div class="info">
+    <div class="name">{{ summoner_name }}</div>
+    <div class="chips">
+      <span class="chip rank">
+        {{#if is_ranked}}<img class="emblem" src="{{ emblem_url }}" alt="{{ rank_label }}">{{/if}}
+        {{ rank_label }}
+      </span>
+      {{#if is_ranked}}<span class="chip lp">{{ lp }} LP</span>{{/if}}
+      <span class="chip record"><b class="win">{{ wins }}W</b> - <b class="loss">{{ losses }}L</b></span>
+    </div>
+  </div>
+
+  {{#if streak_win}}<span class="streak win">▲ {{ streak }}</span>{{/if}}
+  {{#if streak_loss}}<span class="streak loss">▼ {{ streak | abs }}</span>{{/if}}
+</div>

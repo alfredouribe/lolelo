@@ -1,0 +1,23 @@
+<div class="bar">
+  <span class="ring"></span>
+  <span class="shine top"></span><span class="shine bottom"></span>
+
+  <span class="shield"><img src="{{ icon_url }}" alt=""></span>
+
+  <div class="info">
+    <div class="name">{{ summoner_name }}</div>
+    <div class="row">
+      <span class="tier">
+        <span class="tier-name">
+          {{#if is_ranked}}<img class="emblem" src="{{ emblem_url }}" alt="{{ rank_label }}">{{/if}}
+          {{ rank_label }}
+        </span>
+        {{#if is_ranked}}<span class="tier-lp">{{ lp }} LP</span>{{/if}}
+      </span>
+      <span class="record"><b class="win">W {{ wins }}</b> - <b class="loss">L {{ losses }}</b></span>
+    </div>
+  </div>
+
+  {{#if streak_win}}<span class="divider"></span><span class="streak win">▲ {{ streak }}</span>{{/if}}
+  {{#if streak_loss}}<span class="divider"></span><span class="streak loss">▼ {{ streak | abs }}</span>{{/if}}
+</div>

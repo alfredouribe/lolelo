@@ -66,7 +66,7 @@ it('sends the editor props: kill switch, starters, variables, filters and revisi
         ->viewData('page')['props'];
 
     expect($props['customCodeEnabled'])->toBeTrue()
-        ->and(array_column($props['starters'], 'slug'))->toBe(['compact-line', 'card', 'badge-only', 'vertical'])
+        ->and(array_column($props['starters'], 'slug'))->toBe(['compact-line', 'card', 'badge-only', 'vertical', 'neon', 'esports', 'glass', 'split'])
         ->and($props['starters'][0]['name'])->toBe('Línea compacta')
         ->and(array_column($props['templateVariables'], 'name'))->toContain('rank_label', 'lp')
         ->and($props['templateFilters'])->not->toBeEmpty()

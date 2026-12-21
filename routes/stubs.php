@@ -20,6 +20,7 @@ declare(strict_types=1);
 |   /players/lookup?gameName=notfound&… → 404 RIOT_ACCOUNT_NOT_FOUND
 |   POST /try/preview?fail=404|429|503 (or gameName "notfound") → error answers
 |   /w/{token}?status=ok|stale|pending|unavailable|disabled (also /data)
+|   /w/{token}?template={slug} · /w/{token}?custom=1[&starter={slug}] (009/CR-005)
 |   Any token other than WidgetFixtures::TOKEN → 404 WIDGET_NOT_FOUND.
 |
 | Registered from bootstrap/app.php only when App\Support\Stubs::enabled().
@@ -27,6 +28,7 @@ declare(strict_types=1);
 
 use App\Actions\Widgets\SaveCustomCode;
 use App\Data\Enums\ErrorCode;
+use App\Data\Enums\TemplateSlug;
 use App\Data\Enums\WidgetMode;
 use App\Data\Enums\WidgetStatus;
 use App\Data\Fixtures\LandingFixtures;
@@ -197,11 +199,13 @@ Route::domain(config('app.render_domain'))->middleware('render')->group(function
         $status = WidgetStatus::tryFrom((string) $request->query('status', 'ok')) ?? WidgetStatus::Ok;
 
         // 009: ?custom=1 → a custom-code widget (the CSS only on render.show, like the real one).
+        // ?template={slug} → that system template; ?custom=1&starter={slug} → that code starter, clean.
+        $slug = TemplateSlug::tryFrom((string) $request->query('template', $request->query('starter', '')));
         if ($request->boolean('custom')) {
-            return WidgetFixtures::customRender($status, withCss: ! str_ends_with($request->path(), '/data'));
+            return WidgetFixtures::customRender($status, withCss: ! str_ends_with($request->path(), '/data'), starter: $request->has('starter') ? $slug : null);
         }
 
-        return WidgetFixtures::render($status);
+        return WidgetFixtures::render($status, $slug ?? TemplateSlug::CompactLine);
     };
 
     Route::get('/w/{token}', function (Request $request, string $token) use ($widget) {

@@ -2,6 +2,13 @@
 
 Formato: [SemVer](https://semver.org/lang/es/). Ver regla C-CON-5 en la constitución.
 
+## [0.4.0] — 2026-12-21 — ✅ APROBADO ([CR-005](change-requests/CR-005-more-system-templates.md))
+
+Cuatro templates de sistema nuevos, cada uno también como starter de código. Cambio *minor*: solo se agregan valores.
+
+### Añadido
+- `TemplateSlug`: `neon`, `esports`, `glass`, `split` (al final). `TemplateFixtures`, el seeder de `templates`, `WidgetFormPageData.templates` y `starters` pasan de 4 a 8.
+
 ## [0.3.0] — 2026-12-21 — ✅ APROBADO ([CR-004](change-requests/CR-004-custom-code.md))
 
 Modo código (specs 007, 008, 009 aprobadas el mismo día). Cambio *minor*: todo es aditivo.

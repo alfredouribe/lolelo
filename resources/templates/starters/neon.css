@@ -1,0 +1,69 @@
+/* Neón: marco con esquinas cortadas. Cambia --cyan y --magenta para otra paleta. */
+.neon {
+  --cyan: #22d3ee;
+  --magenta: #f472b6;
+  --cut: 0.9em;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.7em 1.3em 0.7em 0.9em;
+  color: #e0f2fe;
+  font: 600 20px/1.2 Inter, sans-serif;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 16, 32, 0.9);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.edge, .cut { position: absolute; box-shadow: 0 0 0.35em rgba(34, 211, 238, 0.8); }
+.top { top: 0; left: var(--cut); right: 0; height: 0.12em; background: linear-gradient(90deg, var(--cyan), var(--magenta)); }
+.bottom { bottom: 0; left: 0; right: var(--cut); height: 0.12em; background: linear-gradient(90deg, var(--cyan), var(--magenta)); }
+.left { left: 0; top: var(--cut); bottom: 0; width: 0.12em; background: var(--cyan); }
+.right { right: 0; top: 0; bottom: var(--cut); width: 0.12em; background: var(--magenta); }
+.cut { width: 1.27em; height: 0.12em; transform: rotate(-45deg); }
+.tl { left: 0; top: 0.84em; transform-origin: left center; background: var(--cyan); }
+.br { right: 0; bottom: 0.84em; transform-origin: right center; background: var(--magenta); }
+.dashes {
+  position: absolute;
+  top: -0.4em;
+  right: 1.4em;
+  width: 3.5em;
+  height: 0.14em;
+  background: repeating-linear-gradient(90deg, var(--magenta) 0 0.45em, transparent 0.45em 0.7em);
+}
+.hex {
+  position: relative;
+  width: 3.2em;
+  height: 3.2em;
+  padding: 0.14em;
+  box-sizing: border-box;
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  background: linear-gradient(135deg, var(--cyan), var(--magenta));
+}
+.hex img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+}
+.info { position: relative; display: flex; flex-direction: column; gap: 0.35em; }
+.name { font-size: 1.35em; font-weight: 700; text-shadow: 0 0 0.3em rgba(34, 211, 238, 0.6); }
+.chips { display: flex; gap: 0.45em; font-size: 0.8em; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.12em 0.55em;
+  border: 0.08em solid rgba(224, 242, 254, 0.8);
+  border-radius: 0.25em;
+  background: rgba(224, 242, 254, 0.1);
+}
+.chip.rank { color: var(--cyan); border-color: var(--cyan); text-transform: uppercase; }
+.chip.lp { color: #fde047; border-color: #fde047; }
+.emblem { width: 1.4em; height: 1.4em; }
+.win { color: #4ade80; }
+.loss { color: #f472b6; }
+.streak { position: relative; font-size: 1.3em; font-weight: 700; margin-left: 0.3em; }

@@ -1,0 +1,19 @@
+<div class="glass">
+  <img class="avatar" src="{{ icon_url }}" alt="">
+
+  <div class="info">
+    <div class="name">
+      {{#if is_ranked}}<img class="emblem" src="{{ emblem_url }}" alt="{{ rank_label }}">{{/if}}
+      {{ summoner_name }}
+    </div>
+    <div class="summary">
+      <span class="rank">{{ rank_label }}</span>
+      {{#if is_ranked}}<span class="bar"></span><span class="lp">{{ lp }} LP</span>{{/if}}
+      <span class="bar"></span>
+      <span class="record"><b class="win">{{ wins }}W</b> - <b class="loss">{{ losses }}L</b></span>
+    </div>
+  </div>
+
+  {{#if streak_win}}<span class="streak win">▲ {{ streak }}</span>{{/if}}
+  {{#if streak_loss}}<span class="streak loss">▼ {{ streak | abs }}</span>{{/if}}
+</div>

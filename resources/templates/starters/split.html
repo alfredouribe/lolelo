@@ -1,0 +1,20 @@
+<div class="split">
+  <span class="avatar"><img src="{{ icon_url }}" alt=""></span>
+
+  <div class="block player">
+    <div class="name">{{ summoner_name }}</div>
+    <div class="rank-row">
+      <span class="rank">
+        {{#if is_ranked}}<img class="emblem" src="{{ emblem_url }}" alt="{{ rank_label }}">{{/if}}
+        {{ rank_label }}
+      </span>
+      {{#if is_ranked}}<span class="lp">{{ lp }} LP</span>{{/if}}
+    </div>
+  </div>
+
+  <div class="block stats">
+    <div class="record"><b class="win">W {{ wins }}</b> / <b class="loss">L {{ losses }}</b></div>
+    {{#if streak_win}}<div class="streak win">▲ {{ streak }}</div>{{/if}}
+    {{#if streak_loss}}<div class="streak loss">▼ {{ streak | abs }}</div>{{/if}}
+  </div>
+</div>
