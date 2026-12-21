@@ -10,10 +10,34 @@ import { routeIf } from '@/lib/routes';
 import type { SharedPropsData } from '@/types/generated';
 
 /** Common frame for AppLayout and GuestLayout: stub banner, header, flash toasts, footer. */
-export default function Shell({ nav, children }: { nav?: ReactNode; children: ReactNode }) {
+type Props = {
+    nav?: ReactNode;
+    /**
+     * Full-bleed hero above <main> (landing, CR-003). Receives the header so it can draw it transparent
+     * over its scene; with a hero the header is 4rem tall and has no border.
+     */
+    hero?: (header: ReactNode) => ReactNode;
+    children: ReactNode;
+};
+
+export default function Shell({ nav, hero, children }: Props) {
     const t = useT();
     const { appName, auth, flash, stubs } = usePage<SharedPropsData>().props;
     const brandHref = (auth.user ? routeIf('dashboard') : null) ?? routeIf('home') ?? '/';
+
+    const header = (
+        <header className={hero ? 'flex h-16 items-center px-6' : 'border-b border-neutral-800 px-6 py-3'}>
+            <div className={`mx-auto flex w-full items-center gap-6 ${hero ? 'max-w-[1280px]' : 'max-w-5xl'}`}>
+                <Link href={brandHref} className="min-w-0 truncate text-lg font-bold tracking-tight text-amber-400">
+                    {appName}
+                </Link>
+                {nav}
+                <div className="ml-auto shrink-0">
+                    {auth.user ? <UserMenu user={auth.user} /> : <GoogleSignInButton />}
+                </div>
+            </div>
+        </header>
+    );
 
     return (
         <div className="flex min-h-screen flex-col bg-neutral-950 text-neutral-100">
@@ -23,15 +47,7 @@ export default function Shell({ nav, children }: { nav?: ReactNode; children: Re
                 </p>
             )}
 
-            <header className="border-b border-neutral-800 px-6 py-3">
-                <div className="mx-auto flex max-w-5xl items-center gap-6">
-                    <Link href={brandHref} className="text-lg font-bold tracking-tight text-amber-400">
-                        {appName}
-                    </Link>
-                    {nav}
-                    <div className="ml-auto">{auth.user ? <UserMenu user={auth.user} /> : <GoogleSignInButton />}</div>
-                </div>
-            </header>
+            {hero ? hero(header) : header}
 
             <FlashToaster flash={flash} />
 

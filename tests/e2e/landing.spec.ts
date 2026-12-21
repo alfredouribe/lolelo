@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // "Continuar donde quedaste" → editor prefilled. Nothing is created automatically.
 test('try it on the landing and continue after the login', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Tu rango de LoL');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Tu próximo overlay de LoL');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og\.png$/);
 
     const form = page.locator('#try');
@@ -48,4 +48,25 @@ test('legal pages and the Riot notice in the footer (AC-006-10/11)', async ({ pa
 
     await page.getByRole('link', { name: 'Términos' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Términos y condiciones' })).toBeVisible();
+});
+
+test('cloud card → preview dialog → try it with that template (CR-003)', async ({ page }) => {
+    await page.goto('/');
+    const cloud = page.getByTestId('card-cloud');
+    await expect(cloud.locator('[data-card]')).toHaveCount(34);
+
+    // The cloud moves: open a card through the DOM instead of aiming at a moving target.
+    await page.evaluate(() => (document.querySelector('[data-card^="vertical"]') as HTMLButtonElement).click());
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByTestId('cloud-preview').locator('[data-template="vertical"]')).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+
+    await page.evaluate(() => (document.querySelector('[data-card^="vertical"]') as HTMLButtonElement).click());
+    await page.getByRole('button', { name: /Probar con mi Riot ID/ }).click();
+
+    const form = page.locator('#try');
+    await expect(form.getByRole('textbox', { name: 'Riot ID' })).toBeFocused();
+    await expect(form.getByRole('radio', { name: /Vertical/ })).toBeChecked();
 });

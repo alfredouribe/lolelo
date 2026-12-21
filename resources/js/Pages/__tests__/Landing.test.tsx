@@ -42,12 +42,15 @@ afterEach(() => {
 });
 
 describe('Landing', () => {
-    it('shows hero, showcase, features, FAQ and the sign-in CTA (AC-006-01)', () => {
+    it('shows the cloud hero, features, FAQ and the sign-in CTA (AC-006-01, CR-003)', () => {
         render(<Landing {...page} />);
 
-        expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Tu rango de LoL');
+        expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Tu próximo overlay de LoL');
+        expect(screen.getByRole('link', { name: /Pruébalo sin cuenta/ }).getAttribute('href')).toBe('#try');
         expect(screen.getAllByText('Entrar con Google').length).toBeGreaterThan(0);
-        expect(screen.getByRole('heading', { name: '4 diseños listos para usar' })).toBeTruthy();
+        // 34 live cards on desktop; only the first 8 are in the tab order.
+        expect(screen.getByTestId('card-cloud').querySelectorAll('[data-card] [data-template]')).toHaveLength(34);
+        expect(screen.getAllByRole('button', { name: /^Ver .+ · / })).toHaveLength(8);
         expect(screen.getAllByText('Próximamente')).toHaveLength(2);
         expect(screen.getByText('¿Es oficial de Riot?')).toBeTruthy();
     });
@@ -59,7 +62,29 @@ describe('Landing', () => {
             } as never),
         );
         render(<Landing {...page} />);
-        expect(screen.getByRole('link', { name: 'Ir a mi panel' }).getAttribute('href')).toBe('/dashboard');
+        const links = screen.getAllByRole('link', { name: /Ir a mi panel/ });
+        expect(links.length).toBeGreaterThan(0);
+        links.forEach((link) => expect(link.getAttribute('href')).toBe('/dashboard'));
+    });
+
+    it('opens a cloud card and preselects its template in the form (AC-006-15/16)', () => {
+        render(<Landing {...page} />);
+        const dialog = () => screen.getByTestId('cloud-preview').closest('dialog')!;
+
+        // Card order cycles card → compact-line → vertical → badge-only.
+        fireEvent.click(screen.getAllByRole('button', { name: /^Ver .+ · / })[2]!);
+        expect(screen.getByTestId('cloud-preview').querySelector('[data-template="vertical"]')).toBeTruthy();
+        expect(dialog().hasAttribute('open')).toBe(true);
+
+        fireEvent(dialog(), new Event('cancel', { cancelable: true }));
+        expect(screen.queryByTestId('cloud-preview')).toBeNull();
+
+        fireEvent.click(screen.getAllByRole('button', { name: /^Ver .+ · / })[2]!);
+        fireEvent.click(screen.getByRole('button', { name: /Probar con mi Riot ID/ }));
+
+        expect(screen.queryByTestId('cloud-preview')).toBeNull();
+        expect((screen.getByRole('radio', { name: /Vertical/ }) as HTMLInputElement).checked).toBe(true);
+        expect(document.activeElement).toBe(riotIdBox());
     });
 
     it('validates the Riot ID before sending', () => {

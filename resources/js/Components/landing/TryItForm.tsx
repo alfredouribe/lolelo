@@ -20,18 +20,40 @@ type Props = {
     defaultPlatform: Platform;
     templates: TemplateSummaryData[];
     onResult: (result: TryPreviewResponseData, request: TryRequest) => void;
+    /** Optional controlled template (the hero dialog preselects one, AC-006-16). */
+    templateSlug?: TemplateSlug;
+    onTemplateSlugChange?: (slug: TemplateSlug) => void;
+    /** id for the Riot ID input, so the hero can focus it. */
+    riotIdInputId?: string;
 };
 
 const QUEUES: Queue[] = ['RANKED_SOLO_5x5', 'RANKED_FLEX_SR'];
 
 /** "Pruébalo con tu cuenta": Riot ID, server, queue, template (AC-006-02/05/12). Keeps the input on errors. */
-export default function TryItForm({ platforms, defaultPlatform, templates, onResult }: Props) {
+export default function TryItForm({
+    platforms,
+    defaultPlatform,
+    templates,
+    onResult,
+    templateSlug: controlledSlug,
+    onTemplateSlugChange,
+    riotIdInputId,
+}: Props) {
     const t = useT();
-    const ids = { riotId: useId(), platform: useId(), queue: useId(), error: useId(), trust: useId() };
+    const generatedRiotId = useId();
+    const ids = {
+        riotId: riotIdInputId ?? generatedRiotId,
+        platform: useId(),
+        queue: useId(),
+        error: useId(),
+        trust: useId(),
+    };
     const [riotId, setRiotId] = useState('');
     const [platform, setPlatform] = useState<Platform>(defaultPlatform);
     const [queue, setQueue] = useState<Queue>('RANKED_SOLO_5x5');
-    const [templateSlug, setTemplateSlug] = useState<TemplateSlug>('card');
+    const [ownSlug, setOwnSlug] = useState<TemplateSlug>('card');
+    const templateSlug = controlledSlug ?? ownSlug;
+    const setTemplateSlug = onTemplateSlugChange ?? setOwnSlug;
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [riotIdError, setRiotIdError] = useState<string | null>(null);

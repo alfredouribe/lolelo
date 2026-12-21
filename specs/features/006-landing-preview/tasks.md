@@ -14,13 +14,15 @@
 
 ## [FE]
 - [x] `Landing` layout + Hero + Features + FAQ + footer legal. — AC-006-01/08/11
-- [x] `TemplateShowcase` con `sampleVariables`. — AC-006-01
+- [x] ~~`TemplateShowcase` con `sampleVariables`.~~ — AC-006-01 — retirada por CR-003 (la nube la reemplaza).
 - [x] `TryItForm` (parseo Riot ID, plataforma, cola, template, estados). — AC-006-02/05/12
 - [x] `TryItResult` con cambio de template local. — AC-006-03
 - [x] `tryDraft` + "Continuar donde quedaste" en dashboard. — AC-006-07
 - [x] Páginas `Legal/Terms`, `Legal/Privacy`. — AC-006-10
 - [ ] SEO/OG + revisión Lighthouse. — AC-006-09 — SEO/OG hechos; Performance móvil 82 con compresión (objetivo 90, ver notas).
 - [x] Playwright (stub) del flujo de prueba.
+- [x] Hero con nube orbital: `cloud/orbit.ts` (matemática pura), `deck.ts`, `CardCloud`, `CloudPreviewDialog`, `HeroCloud`; `Shell` con slot `hero`; `TryItForm` con template controlado. — CR-003, AC-006-01/13–17
+- [x] Tests de la nube (Vitest: órbita, mazo, modal → formulario; Playwright: tarjeta → modal → Escape → probar). — CR-003
 
 ## Notas de implementación (2026-12-20)
 - **Textos (Q-006-2):** copy de la landing y páginas legales son **borradores** escritos por ingeniería a partir de lo que la app guarda de verdad (C-PRIV-1, CR-002). Las legales muestran el aviso "Texto provisional"; faltan nombre del producto y `[CORREO_DE_CONTACTO]`. El aviso de Riot en el footer ya existía (C-SEC-9).
@@ -30,4 +32,5 @@
 - **Borrador post-login (AC-006-07):** `sessionStorage` → banner en el dashboard → `/widgets/create?draft=1` precarga Riot ID, servidor, cola y template y busca el jugador. No se crea nada solo.
 - **SEO:** meta description y Open Graph se renderizan en `app.blade.php` (los crawlers no ejecutan JS). `public/og.png` se genera con `node scripts/make-og.mjs <url>`; **regenerarla cuando haya nombre de producto**.
 - **Lighthouse móvil (home):** Accessibility 96, SEO 100, Best Practices 100. Performance **63 sin compresión** (`php artisan serve`) y **82 con gzip** (proxy local); LCP 4,4 s porque la página se pinta en el cliente (153 KB gz de React + Inertia). Para ≥ 90: compresión en el servidor de producción (obligatoria) **e Inertia SSR** (decisión de infraestructura pendiente).
+- **CR-003 (2026-12-21):** sin dependencias JS nuevas (chunk `Landing` 8,7 KB gz); solo `@fontsource/instrument-serif` (latin 400 italic). Velocidades medidas en Chromium: ~16 px/300 ms en reposo, ~220 px/300 ms durante el scroll, de vuelta a la base en < 1,2 s. Respecto al prompt se ajustaron `damping` 0.92 → 0.9 y el suavizado 0.1 → 0.2 para cumplir "< 1 s". Lighthouse **pendiente de volver a medir** (no hay Lighthouse local).
 - `app.tsx`: el glob de páginas excluye `__tests__` (antes se empaquetaban los tests y Vitest en chunks muertos).

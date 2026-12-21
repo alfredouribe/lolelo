@@ -9,7 +9,7 @@ export default function Faq() {
     const { appName } = usePage<SharedPropsData>().props;
 
     return (
-        <section className="flex flex-col gap-4" aria-labelledby="faq-title">
+        <section id="faq" className="flex scroll-mt-20 flex-col gap-4" aria-labelledby="faq-title">
             <h2 id="faq-title" className="text-2xl font-bold tracking-tight">
                 {t('landing.faqTitle')}
             </h2>

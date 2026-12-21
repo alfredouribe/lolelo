@@ -1,8 +1,14 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 
 import Shell from './Shell';
 
+type Props = Pick<ComponentProps<typeof Shell>, 'nav' | 'hero'> & { children: ReactNode };
+
 /** Layout for public pages (landing, legal). Header shows "Entrar con Google" (AC-001-12). */
-export default function GuestLayout({ children }: { children: ReactNode }) {
-    return <Shell>{children}</Shell>;
+export default function GuestLayout({ nav, hero, children }: Props) {
+    return (
+        <Shell nav={nav} hero={hero}>
+            {children}
+        </Shell>
+    );
 }

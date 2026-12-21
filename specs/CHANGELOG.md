@@ -2,6 +2,10 @@
 
 Formato: [SemVer](https://semver.org/lang/es/). Ver regla C-CON-5 en la constitución.
 
+## Spec 006 — 2026-12-21 — ✅ APROBADO ([CR-003](change-requests/CR-003-landing-orbiting-hero.md)) · contrato sin cambios (sigue 0.2.0)
+
+Hero de la landing con nube orbital de widgets en vivo y modal de preview. AC-006-01 reescrito; nuevos AC-006-13..17; se retira la galería de 4 templates. Sin cambios en DTOs, rutas ni fixtures.
+
 ## [0.2.0] — 2026-12-20 — ✅ APROBADO ([CR-002](change-requests/CR-002-players-inside-widgets.md))
 
 El jugador vive dentro del widget: nadie "vincula" cuentas. Cambio incompatible publicado como 0.2.0 (contrato en 0.x, sin consumidores en producción).

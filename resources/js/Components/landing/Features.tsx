@@ -17,7 +17,7 @@ export default function Features() {
     const { appName } = usePage<SharedPropsData>().props;
 
     return (
-        <section className="flex flex-col gap-6" aria-labelledby="features-title">
+        <section id="features" className="flex scroll-mt-20 flex-col gap-6" aria-labelledby="features-title">
             <h2 id="features-title" className="text-2xl font-bold tracking-tight">
                 {t('landing.featuresTitle', { app: appName })}
             </h2>
