@@ -19,7 +19,7 @@
 - [x] Pest 3 (+ plugin Laravel), Larastan nivel 6; Vitest + Testing Library; Playwright (Chromium); ESLint 9 + Prettier (`generated.ts` excluido de Prettier y ESLint: es código generado y CI compara byte a byte).
 - [x] Test de contrato base: macros `assertInertiaPropsMatch(DTO::class, 'Component')` y `assertJsonMatchesDto(DTO::class)` en `tests/Support/ContractAssertions.php` (round-trip DTO: mismas claves, sin extras/faltantes, enums como string). Probadas contra 4 tipos de deriva en `tests/Unit/ContractAssertionsTest.php`. `tests/Contract/StubRoutesTest.php` cubre todas las rutas stub.
 - [x] CI (`.github/workflows/ci.yml`): Pint, Larastan, Pest (SQLite + MySQL 8.4), `typescript:transform` + `git diff --exit-code resources/js/types`, `tsc`, ESLint, Prettier, Vitest, build + size-limit del entry render, E2E Playwright en modo stub.
-- [x] `deploy/deploy.sh` y plantillas `deploy/nginx.conf`, `deploy/supervisor.conf`, `deploy/cron`.
+- [x] `deploy/deploy.sh` y plantillas `deploy/nginx.conf`, `deploy/supervisor.conf`, `deploy/cron`. *(2026-12-20: reemplazadas por `deploy/nginx/`, `deploy/php-fpm/`, `deploy/supervisor/` + runbook `docs/deploy/README.md`, para un VPS compartido con otros sitios.)*
 
 ## Hallazgos durante Fase 0
 - `User` usaba los atributos `#[Fillable]`/`#[Hidden]` de Laravel 13, que en Laravel 12 no existen y se ignoran en silencio (`password` quedaba visible al serializar). Corregido a `$fillable`/`$hidden`. Lo detectó Larastan.
