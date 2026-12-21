@@ -37,7 +37,7 @@ Columnas: **S** spec · **P** plan · **T** tasks escritos — **Apr** aprobada 
 | # | Feature | Fase | Estado | S | P | T | Apr | BE | FE | Tests | DoD | Tareas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 000 | [foundations](features/000-foundations/tasks.md) | 0 | 🏁 Terminada | — | — | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | 15/15 |
-| 001 | [auth-google](features/001-auth-google/spec.md) | 1 | 🚧 En implementación (falta Google, al final) | ☑ | ☑ | ☑ | ☑ | ◐ | ☑ | ◐ | ☐ | 15/19 |
+| 001 | [auth-google](features/001-auth-google/spec.md) | 1 | 🚧 Implementada, rama `feat/001-google-auth` (falta probar el login real con tu cuenta; cliente OAuth de prod con el deploy) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 19/19 |
 | ~~002~~ | [~~riot-account-link~~](features/002-riot-account-link/spec.md) | — | ⛔ Retirada (CR-002: fusionada en 003/004) | — | — | — | — | — | — | — | — | — |
 | 003 | [riot-data-sync](features/003-riot-data-sync/spec.md) | 1 | 🚧 Implementada (verificada con API real; falta production key) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 22/23 |
 | 004 | [widgets-templates](features/004-widgets-templates/spec.md) | 1 | 🚧 Implementada, en `main` (diseño de templates pendiente de visto bueno) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 28/29 |
