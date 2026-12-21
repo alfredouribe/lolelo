@@ -1,0 +1,130 @@
+[
+  {
+    "name": "if true",
+    "template": "{{#if is_ranked}}<b>{{ rank_label }}</b>{{/if}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<b>Platino II</b>"
+  },
+  {
+    "name": "if false",
+    "template": "{{#if is_ranked}}<b>{{ rank_label }}</b>{{/if}}",
+    "variables": "unranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": ""
+  },
+  {
+    "name": "if else",
+    "template": "{{#if is_ranked}}R{{else}}Sin rango{{/if}}",
+    "variables": "unranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "Sin rango"
+  },
+  {
+    "name": "unless true",
+    "template": "{{#unless is_ranked}}x{{/unless}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": ""
+  },
+  {
+    "name": "unless else, divisions",
+    "template": "{{#unless has_division}}apex{{else}}div {{ division }}{{/unless}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "div II"
+  },
+  {
+    "name": "unless else, apex",
+    "template": "{{#unless has_division}}apex{{else}}div {{ division }}{{/unless}}",
+    "variables": "master",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "apex"
+  },
+  {
+    "name": "streak win",
+    "template": "{{#if streak_win}}🔥 {{ streak }}{{/if}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "🔥 3"
+  },
+  {
+    "name": "streak loss",
+    "template": "{{#if streak_loss}}{{ streak | abs }}D{{/if}}",
+    "variables": "master",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "2D"
+  },
+  {
+    "name": "losing streak fixture",
+    "template": "{{#if streak_loss}}{{ streak | abs }}D{{/if}}",
+    "variables": "losingStreak",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "4D"
+  },
+  {
+    "name": "three levels deep",
+    "template": "{{#if is_ranked}}{{#if has_division}}{{#if streak_win}}ok{{/if}}{{/if}}{{/if}}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "ok"
+  },
+  {
+    "name": "zero is falsy",
+    "template": "{{#if wins}}w{{else}}0w{{/if}}",
+    "variables": "unranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "0w"
+  },
+  {
+    "name": "null string is falsy",
+    "template": "{{#if division}}d{{/if}}",
+    "variables": "master",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": ""
+  },
+  {
+    "name": "non-empty string is truthy",
+    "template": "{{#if tier}}{{ tier }}{{/if}}",
+    "variables": "master",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "MASTER"
+  },
+  {
+    "name": "blocks between elements",
+    "template": "<ul>{{#if is_ranked}}<li>{{ lp }} LP</li>{{/if}}</ul>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<ul><li>57 LP</li></ul>"
+  },
+  {
+    "name": "comment is dropped",
+    "template": "a{{! nota }}b",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "ab"
+  },
+  {
+    "name": "comment inside an attribute",
+    "template": "<div class=\"a{{! x }}b\"></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<div class=\"ab\"></div>"
+  }
+]

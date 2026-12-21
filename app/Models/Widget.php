@@ -26,6 +26,12 @@ use Illuminate\Support\Carbon;
  * @property string $public_token
  * @property Queue $queue
  * @property WidgetConfigData $config
+ * @property string|null $custom_html
+ * @property string|null $custom_css
+ * @property string|null $compiled_html
+ * @property string|null $compiled_css
+ * @property array<string, mixed>|null $compiled_ast
+ * @property int $code_revision
  * @property bool $is_active
  * @property Carbon|null $last_viewed_at
  * @property Carbon $created_at
@@ -48,7 +54,7 @@ class Widget extends Model
     protected $fillable = ['player_id', 'template_id', 'name', 'public_token', 'queue', 'config', 'is_active', 'last_viewed_at'];
 
     /** @var list<string> */
-    protected $hidden = ['public_token', 'custom_html', 'custom_css', 'compiled_html'];
+    protected $hidden = ['public_token', 'custom_html', 'custom_css', 'compiled_html', 'compiled_css', 'compiled_ast'];
 
     /** Drop the render cache (AC-005-10: a regenerated token answers 404 at once). */
     protected static function booted(): void
@@ -70,6 +76,8 @@ class Widget extends Model
         return [
             'queue' => Queue::class,
             'config' => WidgetConfigData::class,
+            'compiled_ast' => 'array',
+            'code_revision' => 'integer',
             'is_active' => 'boolean',
             'last_viewed_at' => 'datetime',
         ];

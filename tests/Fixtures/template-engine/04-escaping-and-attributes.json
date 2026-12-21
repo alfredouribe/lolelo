@@ -1,0 +1,232 @@
+[
+  {
+    "name": "xss in text",
+    "template": "{{ summoner_name }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "summoner_name": "\"><img src=x onerror=alert(1)>"
+    },
+    "html": "&quot;&gt;&lt;img src=x onerror=alert(1)&gt;"
+  },
+  {
+    "name": "xss in attribute",
+    "template": "<div title=\"{{ summoner_name }}\"></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "summoner_name": "\"><img src=x onerror=alert(1)>"
+    },
+    "html": "<div title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt;\"></div>"
+  },
+  {
+    "name": "ampersand",
+    "template": "{{ summoner_name }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "summoner_name": "A&B"
+    },
+    "html": "A&amp;B"
+  },
+  {
+    "name": "single quote",
+    "template": "{{ summoner_name }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "summoner_name": "O'Neil"
+    },
+    "html": "O&apos;Neil"
+  },
+  {
+    "name": "single-quoted attribute",
+    "template": "<div title='{{ summoner_name }}'></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "summoner_name": "O'Neil"
+    },
+    "html": "<div title='O&apos;Neil'></div>"
+  },
+  {
+    "name": "utf-8 name",
+    "template": "{{ summoner_name }}",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "summoner_name": "Señor Ñandú"
+    },
+    "html": "Señor Ñandú"
+  },
+  {
+    "name": "class with filter",
+    "template": "<div class=\"tier-{{ tier | lower }}\"></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<div class=\"tier-platinum\"></div>"
+  },
+  {
+    "name": "data attribute",
+    "template": "<div data-lp=\"{{ lp }}\"></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<div data-lp=\"57\"></div>"
+  },
+  {
+    "name": "aria attribute",
+    "template": "<span aria-label=\"{{ rank_label }}\"></span>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<span aria-label=\"Platino II\"></span>"
+  },
+  {
+    "name": "alt attribute",
+    "template": "<img alt=\"{{ rank_label }}\">",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<img alt=\"Platino II\">"
+  },
+  {
+    "name": "style number",
+    "template": "<div style=\"width: {{ winrate }}%\"></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<div style=\"width: 55%\"></div>"
+  },
+  {
+    "name": "style percent",
+    "template": "<div style=\"width: {{ winrate | percent:1 }}\"></div>",
+    "variables": "master",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<div style=\"width: 53.1%\"></div>"
+  },
+  {
+    "name": "style signed uses ascii minus",
+    "template": "<i style=\"--d: {{ session_lp_delta | signed }}\"></i>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "session_lp_delta": -3
+    },
+    "html": "<i style=\"--d: -3\"></i>"
+  },
+  {
+    "name": "style null is zero",
+    "template": "<i style=\"--lp: {{ lp }}\"></i>",
+    "variables": "unranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<i style=\"--lp: 0\"></i>"
+  },
+  {
+    "name": "src emblem",
+    "template": "<img src=\"{{ emblem_url }}\" alt=\"\">",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<img src=\"https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-mini-crests/platinum.svg\" alt=\"\">"
+  },
+  {
+    "name": "src with spaces around the marker",
+    "template": "<img src=\" {{ emblem_url }} \">",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<img src=\" https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-mini-crests/platinum.svg \">"
+  },
+  {
+    "name": "src from another host is dropped",
+    "template": "<img src=\"{{ icon_url }}\">",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "icon_url": "https://evil.example/x.png"
+    },
+    "html": "<img src=\"\">"
+  },
+  {
+    "name": "src javascript is dropped",
+    "template": "<img src=\"{{ icon_url }}\">",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "icon_url": "javascript:alert(1)"
+    },
+    "html": "<img src=\"\">"
+  },
+  {
+    "name": "src lookalike host is dropped",
+    "template": "<img src=\"{{ icon_url }}\">",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "overrides": {
+      "icon_url": "https://ddragon.leagueoflegends.com.evil.example/x.png"
+    },
+    "html": "<img src=\"\">"
+  },
+  {
+    "name": "src null",
+    "template": "<img src=\"{{ emblem_url }}\">",
+    "variables": "unranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<img src=\"\">"
+  },
+  {
+    "name": "tag name case and attributes case",
+    "template": "<DIV CLASS=\"{{ tier | lower }}\"></DIV>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<DIV CLASS=\"platinum\"></DIV>"
+  },
+  {
+    "name": "uppercase IMG SRC",
+    "template": "<IMG SRC=\"{{ emblem_url }}\">",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<IMG SRC=\"https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-mini-crests/platinum.svg\">"
+  },
+  {
+    "name": "self-closing img",
+    "template": "<img src=\"{{ emblem_url }}\"/>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<img src=\"https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-mini-crests/platinum.svg\"/>"
+  },
+  {
+    "name": "svg text node",
+    "template": "<svg viewBox=\"0 0 10 10\"><text x=\"1\" y=\"9\">{{ lp }}</text></svg>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<svg viewBox=\"0 0 10 10\"><text x=\"1\" y=\"9\">57</text></svg>"
+  },
+  {
+    "name": "greater-than inside a quoted value",
+    "template": "<div title=\"a>b {{ lp }}\"></div>",
+    "variables": "ranked",
+    "locale": "es",
+    "serverTime": "2026-11-15T18:35:00Z",
+    "html": "<div title=\"a>b 57\"></div>"
+  }
+]

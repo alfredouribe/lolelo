@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Render;
 
+use App\CustomCode\CustomRenderCache;
 use App\Data\Enums\WidgetStatus;
 use App\Data\Render\WidgetRenderData;
 use App\Models\Widget;
 use App\Stats\StatsReader;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -17,7 +19,10 @@ use Illuminate\Support\Facades\Cache;
  */
 final class WidgetRenderer
 {
-    public function __construct(private readonly StatsReader $stats) {}
+    public function __construct(
+        private readonly StatsReader $stats,
+        private readonly CustomRenderCache $custom = new CustomRenderCache,
+    ) {}
 
     public static function cacheKey(string $token): string
     {
@@ -61,17 +66,25 @@ final class WidgetRenderer
         return $snapshot !== null ? $this->render($snapshot) : null;
     }
 
-    public function render(WidgetSnapshot $snapshot): WidgetRenderData
+    /** @param bool $withCss render.show only: the CSS of a custom widget is not polled (contract). */
+    public function render(WidgetSnapshot $snapshot, bool $withCss = false): WidgetRenderData
     {
         $config = $snapshot->config();
+        $serverTime = CarbonImmutable::now('UTC');
 
-        if (! $snapshot->isActive) {
+        // The kill switch (AC-007-02) shows custom widgets as disabled.
+        if (! $snapshot->isActive || ($snapshot->isCustom() && ! config('custom_code.enabled'))) {
             $status = WidgetStatus::Disabled;
             $variables = null;
         } else {
             $result = $this->stats->read($snapshot->player(), $snapshot->queue(), $config->locale);
             $status = $result->status;
             $variables = $result->variables;
+        }
+
+        $customHtml = null;
+        if ($snapshot->isCustom() && $variables !== null && $snapshot->customAst !== null) {
+            $customHtml = $this->custom->html($snapshot->widgetId, $snapshot->templateVersion, $snapshot->customAst, $variables, $config->locale, $serverTime);
         }
 
         $poll = config('render.poll');
@@ -87,7 +100,10 @@ final class WidgetRenderer
                 WidgetStatus::Disabled => $poll['disabled'],
                 default => $poll['normal'],
             },
-            serverTime: now()->utc()->format('Y-m-d\TH:i:s\Z'),
+            serverTime: $serverTime->format('Y-m-d\TH:i:s\Z'),
+            customHtml: $customHtml,
+            customCss: $snapshot->isCustom() && $withCss ? ($snapshot->customCss ?? '') : null,
+            customHash: $customHtml !== null ? sha1($customHtml) : null,
         );
     }
 }

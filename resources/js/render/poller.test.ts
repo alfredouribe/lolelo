@@ -21,6 +21,9 @@ function payload(over: Partial<WidgetRenderData> = {}): WidgetRenderData {
         variables: null,
         pollIntervalSeconds: 45,
         serverTime: '2026-12-20T12:00:00Z',
+        customHtml: null,
+        customCss: null,
+        customHash: null,
         ...over,
     };
 }

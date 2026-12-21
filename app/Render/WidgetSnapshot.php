@@ -19,6 +19,7 @@ final readonly class WidgetSnapshot
     /**
      * @param  array<string, mixed>  $config  WidgetConfigData as JSON-decoded array
      * @param  array<string, mixed>  $player  raw `players` attributes needed by StatsReader
+     * @param  array<string, mixed>|null  $customAst  widgets.compiled_ast of a custom-code widget (CR-004)
      */
     public function __construct(
         public string $widgetId,
@@ -28,6 +29,8 @@ final readonly class WidgetSnapshot
         public ?string $templateSlug,
         public int $templateVersion,
         public array $player,
+        public ?array $customAst = null,
+        public ?string $customCss = null,
     ) {}
 
     public static function fromWidget(Widget $widget): self
@@ -40,14 +43,24 @@ final readonly class WidgetSnapshot
             queue: $widget->queue->value,
             config: json_decode($widget->config->toJson(), true),
             templateSlug: $widget->template?->slug,
-            templateVersion: $widget->template->version ?? 1,
+            // A custom widget's version is its code revision: saving code reloads the Browser Source.
+            templateVersion: $widget->template_id === null && $widget->compiled_ast !== null
+                ? $widget->code_revision
+                : ($widget->template->version ?? 1),
             player: [
                 'id' => $player->id,
                 'platform' => $player->getRawOriginal('platform'),
                 'puuid' => $player->puuid,
                 'last_sync_error' => $player->getRawOriginal('last_sync_error'),
             ],
+            customAst: $widget->template_id === null ? $widget->compiled_ast : null,
+            customCss: $widget->template_id === null ? $widget->compiled_css : null,
         );
+    }
+
+    public function isCustom(): bool
+    {
+        return $this->customAst !== null;
     }
 
     public function queue(): Queue

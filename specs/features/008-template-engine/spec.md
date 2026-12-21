@@ -1,6 +1,6 @@
 # 008 — Motor de templates
 
-> Estado: **✅ Aprobada** (2026-12-21, v0.3.0) · Fase 2 · Dueños: BE (principal) + FE (documentación para autocompletado) · Depende de 003 · Contrato: [CR-004](../../change-requests/CR-004-custom-code.md)
+> Estado: **🚧 Implementada** (2026-12-21, rama `feat/008-template-engine`) · Aprobada v0.3.0 (2026-12-21) · Fase 2 · Dueños: BE (principal) + FE (documentación para autocompletado) · Depende de 003 · Contrato: [CR-004](../../change-requests/CR-004-custom-code.md)
 
 ## Contexto y objetivo
 Motor de sustitución de variables con lista blanca, filtros simples y condicionales mínimos, **sin ejecución de JS** y **con una sola implementación, en PHP** (decisión del dueño, 2026-12-21). Lo usan:
@@ -45,7 +45,7 @@ Todas las claves de `WidgetVariablesData` (contract.md §003), más estos boolea
 |---|---|---|
 | `upper`, `lower` | texto | `{{ tier \| lower }}` → `platinum` |
 | `default:"x"` | si el valor es null o `""`, devuelve `x` | `{{ lp \| default:"–" }}` |
-| `number` | número con separador de miles según `config.locale` | `1184` → `1,184` / `1 184` |
+| `number` | número con separador de miles según `config.locale` (en: coma; es: espacio fino no separable) | `1184` → `1,184` / `1 184` |
 | `percent` / `percent:1` | número → `55%` / `55.0%` | `{{ winrate \| percent }}` |
 | `signed` | número → `+24` / `−3` / `0` | `{{ session_lp_delta \| signed }}` |
 | `abs` | valor absoluto | `{{ streak \| abs }}` |
@@ -54,7 +54,7 @@ Todas las claves de `WidgetVariablesData` (contract.md §003), más estos boolea
 ## Criterios de aceptación
 - **AC-008-01** *Given* un template válido y `WidgetVariablesData`, *When* se renderiza, *Then* cada `{{ var | filtros }}` se reemplaza por su valor filtrado y escapado, y los bloques `#if`/`#unless` eligen su rama.
 - **AC-008-02** Compilación con errores precisos, cada uno con `line`, `column` (1-based) y `code`:
-  `UNKNOWN_VARIABLE` (con sugerencia "¿quisiste decir `lp`?" por distancia de edición ≤ 2), `UNKNOWN_FILTER`, `BAD_FILTER_ARGUMENT`, `UNCLOSED_BLOCK`, `UNEXPECTED_CLOSE`, `ELSE_OUTSIDE_BLOCK`, `TOO_DEEP` (anidamiento > 3), `BLOCK_IN_TAG` (ver AC-008-04), `VARIABLE_NOT_ALLOWED_HERE` (ver AC-008-05), `TOO_LARGE` (> 50 KB). Un template con errores no se guarda.
+  `UNKNOWN_VARIABLE` (con sugerencia "¿quisiste decir `lp`?" por distancia de edición ≤ 2), `UNKNOWN_FILTER`, `BAD_FILTER_ARGUMENT`, `UNCLOSED_BLOCK`, `UNEXPECTED_CLOSE`, `ELSE_OUTSIDE_BLOCK`, `TOO_DEEP` (anidamiento > 3), `BLOCK_IN_TAG` (ver AC-008-04), `VARIABLE_NOT_ALLOWED_HERE` (ver AC-008-05), `TOO_LARGE` (> 50 KB). *Aclaración de implementación:* también `FILTER_TYPE_MISMATCH` (filtro sobre un tipo que no acepta, p. ej. `{{ tier | percent }}`), `MISMATCHED_CLOSE`, `DUPLICATE_ELSE`, `UNCLOSED_TAG` (`{{` sin `}}`), `RAW_OUTPUT` (`{{{ }}}`) y `SYNTAX_ERROR` (expresiones o bloques desconocidos como `#each`). Un template con errores no se guarda.
 - **AC-008-03** Escape: en texto, `& < > " '` → entidades; en atributos, ídem y nunca se puede cerrar la comilla. Un `summoner_name` como `"><img src=x onerror=alert(1)>` aparece literal en pantalla.
 - **AC-008-04** Los bloques (`{{#if}}`, `{{else}}`, `{{/if}}`, `{{#unless}}`) solo pueden ir **entre** etiquetas (posición de texto), nunca dentro de una etiqueta ni de un atributo. Así el HTML del template es HTML válido antes de sustituir, y se puede sanitizar (009).
 - **AC-008-05** Variables dentro de atributos, solo en estos casos:
@@ -62,6 +62,7 @@ Todas las claves de `WidgetVariablesData` (contract.md §003), más estos boolea
   - `src` de `<img>`: solo `icon_url` o `emblem_url`, ocupando **todo** el valor (`src="{{ icon_url }}"`).
   - `style`: solo variables numéricas (`level, lp, wins, losses, games, winrate, streak, session_wins, session_losses, session_lp_delta`) con filtros numéricos.
   - Cualquier otro atributo (incluidos `href` y `on*`, que además elimina 009) → `VARIABLE_NOT_ALLOWED_HERE`.
+  - Valores sin comillas (`class={{ x }}`), nombres de etiqueta (`<{{ x }}>`, `</{{ x }}>`), nombres de atributo, comentarios HTML y contenido de `script/style/textarea/title` → `VARIABLE_NOT_ALLOWED_HERE` (un valor con espacios podría crear atributos o etiquetas).
 - **AC-008-06** El CSS **no** admite `{{ }}` (es estático; lo dinámico va con clases o `style`). Si aparece `{{`, error `VARIABLE_NOT_ALLOWED_HERE` con su línea en el CSS.
 - **AC-008-07** Determinismo: el mismo template y las mismas variables (más `serverTime` para `time_ago`) producen exactamente el mismo HTML. Se verifica con la suite de casos dorados `tests/Fixtures/template-engine/*.json` (entrada, variables, salida esperada o errores esperados), mínimo 60 casos.
 - **AC-008-08** Rendimiento: compilar un template de 50 KB < 50 ms; renderizar un template ya compilado < 2 ms (p95, máquina de CI). El resultado compilado (AST serializado) se guarda al guardar el widget, para no volver a parsear en cada request.

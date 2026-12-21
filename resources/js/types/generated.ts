@@ -8,6 +8,15 @@ email: string,
 avatarUrl: string | null,
 locale: Locale,
 };
+export type CodeDiagnosticData = {
+severity: DiagnosticSeverity,
+source: CodeSource,
+line: number,
+column: number,
+code: string,
+message: string,
+};
+export type CodeSource = 'html' | 'css';
 export type CursorPaginatedDataCollection<TKey, TValue> = CursorPaginator<TKey, TValue>;
 export type CursorPaginator<TKey, TValue> = {
 data: TKey extends string ? Record<TKey, TValue> : TValue[],
@@ -30,8 +39,9 @@ export type DashboardPageData = {
 widgets: WidgetSummaryData[],
 limits: LimitsData,
 };
+export type DiagnosticSeverity = 'error' | 'warning';
 export type Division = 'I' | 'II' | 'III' | 'IV';
-export type ErrorCode = 'VALIDATION_FAILED' | 'UNAUTHENTICATED' | 'RATE_LIMITED' | 'WIDGET_NOT_FOUND' | 'RIOT_ACCOUNT_NOT_FOUND' | 'WIDGET_LIMIT_REACHED' | 'RIOT_RATE_LIMITED' | 'RIOT_UNAVAILABLE';
+export type ErrorCode = 'VALIDATION_FAILED' | 'UNAUTHENTICATED' | 'RATE_LIMITED' | 'WIDGET_NOT_FOUND' | 'RIOT_ACCOUNT_NOT_FOUND' | 'WIDGET_LIMIT_REACHED' | 'RIOT_RATE_LIMITED' | 'RIOT_UNAVAILABLE' | 'CUSTOM_CODE_DISABLED' | 'TEMPLATE_INVALID';
 export type ErrorData = {
 code: ErrorCode,
 message: string,
@@ -126,6 +136,12 @@ flash: FlashData,
 stubs: boolean,
 };
 export type StreakType = 'win' | 'loss';
+export type TemplateFilterDocData = {
+name: string,
+signature: string,
+description: string,
+example: string,
+};
 export type TemplateSlug = 'compact-line' | 'card' | 'badge-only' | 'vertical';
 export type TemplateSummaryData = {
 slug: TemplateSlug,
@@ -134,6 +150,14 @@ description: string | null,
 version: number,
 defaultConfig: WidgetConfigData,
 };
+export type TemplateVariableDocData = {
+name: string,
+type: TemplateVariableType,
+nullable: boolean,
+description: string,
+example: string,
+};
+export type TemplateVariableType = 'string' | 'number' | 'boolean' | 'url' | 'datetime';
 export type TextAlign = 'left' | 'center' | 'right';
 export type Tier = 'IRON' | 'BRONZE' | 'SILVER' | 'GOLD' | 'PLATINUM' | 'EMERALD' | 'DIAMOND' | 'MASTER' | 'GRANDMASTER' | 'CHALLENGER';
 export type TryPreviewRequestData = {
@@ -185,6 +209,7 @@ defaultPlatform: Platform,
 options: WidgetOptionsData,
 limits: LimitsData,
 };
+export type WidgetMode = 'template' | 'custom';
 export type WidgetOptionsData = {
 queues: Queue[],
 fields: WidgetField[],
@@ -201,6 +226,9 @@ status: WidgetStatus,
 variables: WidgetVariablesData | null,
 pollIntervalSeconds: number,
 serverTime: string,
+customHtml: string | null,
+customCss: string | null,
+customHash: string | null,
 };
 export type WidgetSize = 'sm' | 'md' | 'lg' | 'xl';
 export type WidgetStatus = 'ok' | 'stale' | 'pending' | 'unavailable' | 'disabled';

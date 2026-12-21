@@ -37,15 +37,15 @@ Columnas: **S** spec · **P** plan · **T** tasks escritos — **Apr** aprobada 
 | # | Feature | Fase | Estado | S | P | T | Apr | BE | FE | Tests | DoD | Tareas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 000 | [foundations](features/000-foundations/tasks.md) | 0 | 🏁 Terminada | — | — | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | 15/15 |
-| 001 | [auth-google](features/001-auth-google/spec.md) | 1 | 🚧 Implementada, rama `feat/001-google-auth` (falta probar el login real con tu cuenta; cliente OAuth de prod con el deploy) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 19/19 |
+| 001 | [auth-google](features/001-auth-google/spec.md) | 1 | 🚧 Implementada, en `main` (login real probado por el dueño 2026-12-21; falta cliente OAuth de prod con el deploy) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 19/19 |
 | ~~002~~ | [~~riot-account-link~~](features/002-riot-account-link/spec.md) | — | ⛔ Retirada (CR-002: fusionada en 003/004) | — | — | — | — | — | — | — | — | — |
 | 003 | [riot-data-sync](features/003-riot-data-sync/spec.md) | 1 | 🚧 Implementada (verificada con API real; falta production key) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 22/23 |
 | 004 | [widgets-templates](features/004-widgets-templates/spec.md) | 1 | 🚧 Implementada, en `main` (diseño de templates pendiente de visto bueno) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 28/29 |
 | 005 | [public-render](features/005-public-render/spec.md) | 1 | 🚧 Implementada, en `main` (falta pasada manual en OBS) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 18/19 |
 | 006 | [landing-preview](features/006-landing-preview/spec.md) | 1 | 🚧 Implementada, en `main` (hero rehecho por CR-003; textos provisionales; Lighthouse 82, re-medir) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 16/18 |
-| 007 | [custom-code-editor](features/007-custom-code-editor/spec.md) | 2 | ✅ Aprobada (CR-004) · implementar después de 008 y 009 | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | — |
-| 008 | [template-engine](features/008-template-engine/spec.md) | 2 | ✅ Aprobada (CR-004) · siguiente | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | — |
-| 009 | [sanitization-sandbox](features/009-sanitization-sandbox/spec.md) | 2 | ✅ Aprobada (CR-004) · spike S-1 en OBS antes del render | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | — |
+| 007 | [custom-code-editor](features/007-custom-code-editor/spec.md) | 2 | 🚧 En implementación (se adelanta al render de 009; el editor ya guarda sanitizado) | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | — |
+| 008 | [template-engine](features/008-template-engine/spec.md) | 2 | 🚧 Implementada, en `main` | ☑ | ☑ | ☑ | ☑ | ☑ | — | ☑ | ☐ | 10/10 |
+| 009 | [sanitization-sandbox](features/009-sanitization-sandbox/spec.md) | 2 | 🚧 Backend implementado, en `main` · falta spike S-1 en OBS → render, CSP y E2E | ☑ | ☑ | ☑ | ☑ | ◐ | ☐ | ◐ | ☐ | 9/14 |
 | 010 | [stream-session](features/010-stream-session/spec.md) | 2 | 📝 Borrador | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | — |
 | — | [phase-3-backlog](features/phase-3-backlog.md) | 3 | 📝 Borrador | — | — | — | — | — | — | — | — | — |
 
