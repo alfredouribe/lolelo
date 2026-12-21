@@ -27,7 +27,7 @@ Los streamers necesitan una cuenta para crear y administrar widgets. En el MVP e
 
 ## Reglas de negocio
 - **BR-001-1** Solo se guardan `name, email, avatar_url, google_id` de Google (C-PRIV-1).
-- **BR-001-2** `locale` inicial: `es`. (Fase 3 podría inferirlo de `Accept-Language`.)
+- **BR-001-2** `locale` inicial: `es`. (Fase 3 podría inferirlo de `Accept-Language`.) Los visitantes ven la UI en `es`, salvo la landing, que sigue al navegador ([CR-007](../../change-requests/CR-007-browser-language.md), AC-006-18).
 - **BR-001-3** La sesión vive solo en el dominio principal (cookie host-only), nunca en `render.*` (C-SEC-7).
 - **BR-001-4** No hay registro con email/contraseña ni recuperación de contraseña en el MVP. Se eliminan del esqueleto las columnas `password`, `email_verified_at` y la tabla `password_reset_tokens`.
 

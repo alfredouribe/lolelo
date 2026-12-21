@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\PlayerLookupController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TryPreviewController;
@@ -19,6 +20,8 @@ use Illuminate\Support\Facades\Route;
 // 006 — landing, try-it preview (no account) and legal pages
 Route::get('/', LandingController::class)->name('home');
 Route::post('/try/preview', TryPreviewController::class)->middleware('throttle:try-preview')->name('try.preview');
+// CR-007 — a guest picks the landing language (cookie)
+Route::post('/locale', LocaleController::class)->middleware('guest')->name('locale.update');
 Route::inertia('/legal/terms', 'Legal/Terms')->name('legal.terms');
 Route::inertia('/legal/privacy', 'Legal/Privacy')->name('legal.privacy');
 

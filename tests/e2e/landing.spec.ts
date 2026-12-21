@@ -70,3 +70,26 @@ test('cloud card → preview dialog → try it with that template (CR-003)', asy
     await expect(form.getByRole('textbox', { name: 'Riot ID' })).toBeFocused();
     await expect(form.getByRole('radio', { name: /^Neón/ })).toBeChecked();
 });
+
+test.describe('with an English browser (CR-007)', () => {
+    test.use({ locale: 'en-US' });
+
+    test('shows the landing in English and switches to Spanish from the footer', async ({ page }) => {
+        await page.goto('/');
+        await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+        await expect(page.getByText('14 OBS designs that update themselves')).toBeVisible();
+
+        const switcher = page.getByRole('group', { name: 'Language' });
+        await switcher.getByRole('button', { name: 'Español' }).click();
+
+        await expect(page.getByText('14 diseños para OBS que se actualizan solos')).toBeVisible();
+        await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+        await expect(
+            page.getByRole('group', { name: 'Idioma' }).getByRole('button', { name: 'Español' }),
+        ).toHaveAttribute('aria-pressed', 'true');
+
+        // The cookie keeps it on the next visit, over the browser language.
+        await page.reload();
+        await expect(page.getByText('14 diseños para OBS que se actualizan solos')).toBeVisible();
+    });
+});

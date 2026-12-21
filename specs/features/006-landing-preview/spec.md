@@ -28,6 +28,8 @@ La landing explica el producto a streamers de LATAM y convierte: el visitante es
 - **AC-006-15** *(CR-003)* Clic o Enter en una tarjeta abre un modal con ese template en grande y en vivo; la tarjeta "crece" hasta el modal donde el navegador soporte View Transitions. Cierra con ✕, clic fuera o Escape; la nube se pausa mientras está abierto.
 - **AC-006-16** *(CR-003)* "Probar con mi Riot ID" en el modal cierra, hace scroll a `#try`, enfoca el Riot ID y preselecciona ese template.
 - **AC-006-17** *(CR-003)* `prefers-reduced-motion`: nube estática, sin impulso por scroll ni animaciones de entrada. Las tarjetas de atrás (opacidad < 0.25) no reciben clic. Sin re-render de React por frame.
+- **AC-006-18** *(CR-007)* Idioma de la landing (`home` y `try.preview`), solo para visitantes: la cookie `locale` del selector; si no hay, `Accept-Language` (español en cualquier variante preferido sobre inglés → `es`; si no, o sin cabecera → `en`). Con sesión, el idioma del usuario. La respuesta lleva `Vary: Accept-Language`. El resto de páginas de visitante siguen en `es` (BR-001-2).
+- **AC-006-19** *(CR-007)* Pie de la landing, solo visitantes: selector `Español · English` (cada uno en su idioma, el actual con `aria-pressed`). Elegir otro hace `POST locale.update`, guarda la cookie un año y la landing se vuelve a pintar en ese idioma sin perder el scroll.
 
 ## Reglas de negocio
 - **BR-006-1** La preview nunca expone puuid ni ids (C-SEC-3) — el DTO solo tiene `WidgetVariablesData` + config.

@@ -2,6 +2,14 @@
 
 Formato: [SemVer](https://semver.org/lang/es/). Ver regla C-CON-5 en la constitución.
 
+## [0.6.0] — 2026-12-21 — ✅ APROBADO ([CR-007](change-requests/CR-007-browser-language.md))
+
+La landing sale en el idioma del navegador (es / en) y tiene un selector de idioma. Cambio *minor*: ruta nueva.
+
+### Añadido
+- Ruta `POST /locale` (`locale.update`, solo invitados) con `UpdateLocaleData { locale: Locale }` → cookie `locale`.
+- 006: AC-006-18 (reglas de idioma de la landing) y AC-006-19 (selector). 001: nota en BR-001-2 (el resto sigue en `es` para visitantes).
+
 ## [0.5.0] — 2026-12-21 — ✅ APROBADO ([CR-006](change-requests/CR-006-themed-templates.md))
 
 Seis templates temáticos de sistema, cada uno también como starter de código. Cambio *minor*: solo se agregan valores.

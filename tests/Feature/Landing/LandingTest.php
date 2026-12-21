@@ -12,6 +12,8 @@ uses(RefreshDatabase::class);
 
 beforeEach(function (): void {
     $this->seed(TemplateSeeder::class);
+    // The landing follows the browser language (CR-007); these cases check the Spanish copy.
+    $this->withHeader('Accept-Language', 'es');
     cache()->forever('ddragon:version', '16.22.1');
 });
 
