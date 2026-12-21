@@ -135,6 +135,11 @@ const es = {
     'obs.step2': 'Pega la URL y usa :width × :height px.',
     'obs.step3': 'Deja desactivado «Apagar la fuente cuando no esté visible».',
     'obs.private': 'Quien tenga esta URL puede ver el widget; no la compartas en el chat.',
+    'obs.regenerate': 'Regenerar URL',
+    'obs.regenerating': 'Regenerando…',
+    'obs.regenerate_title': '¿Regenerar la URL?',
+    'obs.regenerate_body': 'La URL actual dejará de funcionar en OBS; tendrás que pegar la nueva.',
+    'obs.regenerate_confirm': 'Regenerar',
 } as const;
 
 export type MessageKey = keyof typeof es;

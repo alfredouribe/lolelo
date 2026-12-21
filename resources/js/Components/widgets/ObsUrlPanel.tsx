@@ -1,14 +1,25 @@
+import { useState } from 'react';
+
+import ConfirmDialog from '@/Components/ConfirmDialog';
 import { useT } from '@/i18n';
 import { OBS_SIZE, SCALE } from '@/render/templates';
 import type { TemplateSlug, WidgetSize } from '@/types/generated';
 
 import CopyButton from './CopyButton';
 
-type Props = { url: string; slug: TemplateSlug; size: WidgetSize };
+type Props = {
+    url: string;
+    slug: TemplateSlug;
+    size: WidgetSize;
+    /** AC-005-10: POST widgets.token.regenerate (after the confirmation here). */
+    onRegenerate?: () => void;
+    regenerating?: boolean;
+};
 
 /** Public URL + OBS Browser Source instructions with a size suggestion (AC-004-09). */
-export default function ObsUrlPanel({ url, slug, size }: Props) {
+export default function ObsUrlPanel({ url, slug, size, onRegenerate, regenerating = false }: Props) {
     const t = useT();
+    const [confirming, setConfirming] = useState(false);
     const width = Math.round(OBS_SIZE[slug].width * SCALE[size]);
     const height = Math.round(OBS_SIZE[slug].height * SCALE[size]);
 
@@ -33,7 +44,35 @@ export default function ObsUrlPanel({ url, slug, size }: Props) {
                 <li>{t('obs.step2', { width, height })}</li>
                 <li>{t('obs.step3')}</li>
             </ol>
-            <p className="text-xs text-neutral-500">{t('obs.private')}</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-neutral-500">{t('obs.private')}</p>
+                {onRegenerate && (
+                    <button
+                        type="button"
+                        onClick={() => setConfirming(true)}
+                        disabled={regenerating}
+                        className="rounded-md border border-neutral-700 px-2.5 py-1 text-xs text-neutral-300 hover:border-neutral-500 hover:text-white disabled:opacity-50"
+                    >
+                        {regenerating ? t('obs.regenerating') : t('obs.regenerate')}
+                    </button>
+                )}
+            </div>
+            {onRegenerate && (
+                <ConfirmDialog
+                    open={confirming}
+                    title={t('obs.regenerate_title')}
+                    confirmLabel={t('obs.regenerate_confirm')}
+                    cancelLabel={t('common.cancel')}
+                    danger
+                    onConfirm={() => {
+                        setConfirming(false);
+                        onRegenerate();
+                    }}
+                    onCancel={() => setConfirming(false)}
+                >
+                    {t('obs.regenerate_body')}
+                </ConfirmDialog>
+            )}
         </section>
     );
 }

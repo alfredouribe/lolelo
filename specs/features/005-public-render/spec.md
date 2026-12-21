@@ -1,6 +1,6 @@
 # 005 — Render público del widget
 
-> Estado: **✅ Aprobada v0.1.0 (2026-11-16)** · Fase 1 · Dueños: BE + FE · Depende de 003, 004
+> Estado: **🚧 Implementada** (2026-12-20, rama `feat/005-public-render`; falta pasada manual en OBS) · Aprobada v0.1.0 (2026-11-16) · Fase 1 · Dueños: BE + FE · Depende de 003, 004
 
 ## Contexto y objetivo
 La URL que el streamer pega en OBS/Streamlabs como Browser Source. Debe cargar rapidísimo, ser liviana (< 60 KB JS gz), tener fondo transparente real, actualizarse sola y no exponer ningún dato privado. Se sirve en `render.[dominio]` para aislarla del dominio con sesión.

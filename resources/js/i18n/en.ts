@@ -136,6 +136,11 @@ const en: Messages = {
     'obs.step2': 'Paste the URL and use :width × :height px.',
     'obs.step3': 'Leave "Shutdown source when not visible" unchecked.',
     'obs.private': 'Anyone with this URL can see the widget; do not share it in chat.',
+    'obs.regenerate': 'Regenerate URL',
+    'obs.regenerating': 'Regenerating…',
+    'obs.regenerate_title': 'Regenerate the URL?',
+    'obs.regenerate_body': 'The current URL will stop working in OBS; you will have to paste the new one.',
+    'obs.regenerate_confirm': 'Regenerate',
 };
 
 export default en;

@@ -34,14 +34,13 @@ final class RenderSecurityHeaders
         $connect = $self;
         $font = $self;
 
-        $hotFile = public_path('render.hot');
-        if (app()->isLocal() && is_file($hotFile)) {
-            $origin = rtrim(trim((string) file_get_contents($hotFile)), '/');
-            $ws = preg_replace('#^http#', 'ws', $origin);
-            $script .= " {$origin}";
-            $style .= " {$origin} 'unsafe-inline'";
-            $connect .= " {$origin} {$ws}";
-            $font .= " {$origin}";
+        // Local + render Vite dev server running: allow it. Its origin is often an IPv6 literal
+        // (http://[::1]:5174), which CSP host-sources cannot express, so use scheme-sources.
+        if (app()->isLocal() && is_file(public_path('render.hot'))) {
+            $script .= ' http:';
+            $style .= " http: 'unsafe-inline'";
+            $connect .= ' http: ws:';
+            $font .= ' http:';
         }
 
         return implode('; ', [

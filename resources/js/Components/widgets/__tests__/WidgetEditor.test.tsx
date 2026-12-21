@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SAMPLE_VARIABLES } from '@/render/templates/samples';
-import { formCalls, setFormErrors, setPageProps, sharedProps } from '@/test/inertia';
+import { formCalls, router, setFormErrors, setPageProps, sharedProps } from '@/test/inertia';
 import { formPage, player } from '@/test/widgets';
 
 import WidgetEditor from '../WidgetEditor';
@@ -161,5 +161,23 @@ describe('WidgetEditor — edit', () => {
         const [url, data] = formCalls.put.mock.calls[0]!;
         expect(url).toBe('/widgets/9f1c2d3e-0000-4000-8000-000000000001');
         expect(data).toMatchObject({ isActive: false, gameName: 'Kaiser', tagLine: 'LAN' });
+    });
+
+    it('regenerates the public URL after confirming (AC-005-10)', async () => {
+        mockLookup(okLookup);
+        router.post.mockReset();
+        render(<WidgetEditor {...formPage(true)} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Regenerar URL' }));
+        expect(screen.getByText('¿Regenerar la URL?')).toBeTruthy();
+        expect(router.post).not.toHaveBeenCalled();
+
+        await act(async () => {
+            fireEvent.click(screen.getByRole('button', { name: 'Regenerar', hidden: true }));
+        });
+
+        const [url, , opts] = router.post.mock.calls[0]!;
+        expect(url).toBe('/widgets/9f1c2d3e-0000-4000-8000-000000000001/token');
+        expect(opts).toMatchObject({ preserveState: true });
     });
 });

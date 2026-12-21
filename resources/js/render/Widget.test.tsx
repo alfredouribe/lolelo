@@ -33,3 +33,31 @@ describe('Widget', () => {
         expect(container.querySelector('[data-status="pending"]')).toBeTruthy();
     });
 });
+
+describe('Widget states (AC-005-04/14)', () => {
+    it('paints the given variables instead of the response ones (unavailable keeps the last data)', () => {
+        const { container } = render(
+            <Widget data={{ ...base, status: 'unavailable', variables: null }} variables={SAMPLE_VARIABLES.ranked} />,
+        );
+        expect(container.querySelector('[data-template="card"]')).toBeTruthy();
+    });
+
+    it('paints nothing when disabled', () => {
+        const { container } = render(<Widget data={{ ...base, status: 'disabled', variables: null }} />);
+        expect(container.querySelector('[data-status="disabled"]')?.childElementCount).toBe(0);
+    });
+
+    it('aligns the widget inside the viewport by config.align', () => {
+        const { container } = render(
+            <Widget
+                data={{
+                    ...base,
+                    config: { ...base.config, align: 'right' },
+                    status: 'ok',
+                    variables: SAMPLE_VARIABLES.ranked,
+                }}
+            />,
+        );
+        expect((container.firstElementChild as HTMLElement).style.justifyContent).toBe('flex-end');
+    });
+});
