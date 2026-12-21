@@ -1,23 +1,33 @@
 # 006 — Tareas
 
 ## [SHARED]
-- [ ] Copy de la landing, nombre del producto, textos legales y aviso Riot exacto. *(producto)* — Q-006-2, AC-006-10/11
-- [ ] Stubs `home` (`LandingFixtures::page()`) y `try.preview` (`LandingFixtures::tryPreview()`, `?fail=404|429|503`). *(orquestador, Fase 0)*
+- [ ] Copy de la landing, nombre del producto, textos legales y aviso Riot exacto. *(producto)* — Q-006-2, AC-006-10/11 — hay borradores (ver notas).
+- [x] Stubs `home` (`LandingFixtures::page()`) y `try.preview` (`LandingFixtures::tryPreview()`, `?fail=404|429|503`). *(orquestador, Fase 0)*
 
 ## [BE]
-- [ ] `LandingController` + `config/landing.php` (sampleVariables) + contrato. — AC-006-01
-- [ ] `BuildTryPreview` con cachés y timeout total 6 s. — AC-006-04, BR-006-2
-- [ ] `TryPreviewController` + mapeo de errores a `ErrorData`. — AC-006-05
-- [ ] Limiter `try-preview` (min + día) y `hasHeadroom()`. — AC-006-06, BR-006-3
-- [ ] Rutas `legal.*`. — AC-006-10
-- [ ] Tests Pest de todos los casos.
+- [x] `LandingController` + `config/landing.php` (sampleVariables) + contrato. — AC-006-01
+- [x] `BuildTryPreview` con cachés y timeout total 6 s. — AC-006-04, BR-006-2
+- [x] `TryPreviewController` + mapeo de errores a `ErrorData`. — AC-006-05
+- [x] Limiter `try-preview` (min + día) y `hasHeadroom()`. — AC-006-06, BR-006-3
+- [x] Rutas `legal.*`. — AC-006-10
+- [x] Tests Pest de todos los casos.
 
 ## [FE]
-- [ ] `Landing` layout + Hero + Features + FAQ + footer legal. — AC-006-01/08/11
-- [ ] `TemplateShowcase` con `sampleVariables`. — AC-006-01
-- [ ] `TryItForm` (parseo Riot ID, plataforma, cola, template, estados). — AC-006-02/05/12
-- [ ] `TryItResult` con cambio de template local. — AC-006-03
-- [ ] `tryDraft` + "Continuar donde quedaste" en dashboard. — AC-006-07
-- [ ] Páginas `Legal/Terms`, `Legal/Privacy`. — AC-006-10
-- [ ] SEO/OG + revisión Lighthouse. — AC-006-09
-- [ ] Playwright (stub) del flujo de prueba.
+- [x] `Landing` layout + Hero + Features + FAQ + footer legal. — AC-006-01/08/11
+- [x] `TemplateShowcase` con `sampleVariables`. — AC-006-01
+- [x] `TryItForm` (parseo Riot ID, plataforma, cola, template, estados). — AC-006-02/05/12
+- [x] `TryItResult` con cambio de template local. — AC-006-03
+- [x] `tryDraft` + "Continuar donde quedaste" en dashboard. — AC-006-07
+- [x] Páginas `Legal/Terms`, `Legal/Privacy`. — AC-006-10
+- [ ] SEO/OG + revisión Lighthouse. — AC-006-09 — SEO/OG hechos; Performance móvil 82 con compresión (objetivo 90, ver notas).
+- [x] Playwright (stub) del flujo de prueba.
+
+## Notas de implementación (2026-12-20)
+- **Textos (Q-006-2):** copy de la landing y páginas legales son **borradores** escritos por ingeniería a partir de lo que la app guarda de verdad (C-PRIV-1, CR-002). Las legales muestran el aviso "Texto provisional"; faltan nombre del producto y `[CORREO_DE_CONTACTO]`. El aviso de Riot en el footer ya existía (C-SEC-9).
+- **Sin TanStack Query:** `TryItForm` usa `fetch` + cookie `XSRF-TOKEN` (`lib/tryPreview.ts`), igual que `players.lookup`; una dependencia para un solo formulario no compensaba.
+- **Cachés de `try.preview`:** la cuenta usa la misma clave que `ResolvePlayer` (`riot:account:…`, 10 min); stats en `try:stats:{platform}:{puuid}:{queue}` 5 min. El timeout total de 6 s se controla entre llamadas (cada llamada a Riot ya tiene su propio timeout de 5 s).
+- **BR-006-3:** `RiotRateLimiter::hasHeadroom($host, 0.2)` solo se consulta antes de llamadas que no están en caché.
+- **Borrador post-login (AC-006-07):** `sessionStorage` → banner en el dashboard → `/widgets/create?draft=1` precarga Riot ID, servidor, cola y template y busca el jugador. No se crea nada solo.
+- **SEO:** meta description y Open Graph se renderizan en `app.blade.php` (los crawlers no ejecutan JS). `public/og.png` se genera con `node scripts/make-og.mjs <url>`; **regenerarla cuando haya nombre de producto**.
+- **Lighthouse móvil (home):** Accessibility 96, SEO 100, Best Practices 100. Performance **63 sin compresión** (`php artisan serve`) y **82 con gzip** (proxy local); LCP 4,4 s porque la página se pinta en el cliente (153 KB gz de React + Inertia). Para ≥ 90: compresión en el servidor de producción (obligatoria) **e Inertia SSR** (decisión de infraestructura pendiente).
+- `app.tsx`: el glob de páginas excluye `__tests__` (antes se empaquetaban los tests y Vitest en chunks muertos).

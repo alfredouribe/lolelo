@@ -1,6 +1,7 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { useId } from 'react';
 
+import DraftBanner from '@/Components/landing/DraftBanner';
 import WidgetCard from '@/Components/widgets/WidgetCard';
 import { useT } from '@/i18n';
 import AppLayout from '@/Layouts/AppLayout';
@@ -34,6 +35,7 @@ export default function Index({ widgets, limits }: DashboardPageData) {
     return (
         <AppLayout>
             <Head title={t('dashboard.title')} />
+            <DraftBanner canCreate={!full} />
 
             {widgets.length === 0 ? (
                 <section className="mx-auto flex max-w-md flex-col items-center gap-4 py-16 text-center">

@@ -6,6 +6,7 @@ import { usePlayerLookup } from '@/hooks/usePlayerLookup';
 import { useT } from '@/i18n';
 import { contrastRatio, MIN_WIDGET_CONTRAST } from '@/lib/contrast';
 import { formatRiotId, parseRiotId, splitRiotId } from '@/lib/riotId';
+import { clearTryDraft, readTryDraft } from '@/lib/tryDraft';
 import { SAMPLE_VARIABLES } from '@/render/templates/samples';
 import { FONT_STACK } from '@/render/templates/styles';
 import type {
@@ -48,23 +49,30 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
     const isNew = widget === null;
     const ids = { name: useId(), queue: useId(), font: useId(), size: useId(), locale: useId(), nameError: useId() };
 
+    // AC-006-07: "Continuar donde quedaste" opens /widgets/create?draft=1 with what was tried on the landing.
+    const [draft] = useState(() =>
+        isNew && new URLSearchParams(window.location.search).get('draft') === '1' ? readTryDraft() : null,
+    );
+    const draftParts = draft ? splitRiotId(draft.riotId) : null;
+
     // The backend always sends the 4 system templates; WidgetFormPageData has no empty case.
-    const initialTemplate = (templates.find((tpl) => tpl.slug === widget?.templateSlug) ?? templates[0])!;
+    const initialTemplate = (templates.find((tpl) => tpl.slug === (widget?.templateSlug ?? draft?.templateSlug)) ??
+        templates[0])!;
 
     const form = useForm<WidgetUpsertData>({
         name: widget?.name ?? '',
-        gameName: widget?.player.gameName ?? '',
-        tagLine: widget?.player.tagLine ?? '',
-        platform: widget?.player.platform ?? defaultPlatform,
+        gameName: widget?.player.gameName ?? draftParts?.gameName ?? '',
+        tagLine: widget?.player.tagLine ?? draftParts?.tagLine ?? '',
+        platform: widget?.player.platform ?? draft?.platform ?? defaultPlatform,
         templateSlug: initialTemplate.slug,
-        queue: widget?.queue ?? options.queues[0] ?? 'RANKED_SOLO_5x5',
+        queue: widget?.queue ?? draft?.queue ?? options.queues[0] ?? 'RANKED_SOLO_5x5',
         config: widget?.config ?? initialTemplate.defaultConfig,
         isActive: widget?.isActive ?? true,
     });
     const { data } = form;
     const errors = form.errors as Record<string, string | undefined>;
 
-    const [riotIdInput, setRiotIdInput] = useState(widget?.player.riotId ?? '');
+    const [riotIdInput, setRiotIdInput] = useState(widget?.player.riotId ?? draft?.riotId ?? '');
     const [nameTouched, setNameTouched] = useState(!isNew);
     const [resetTo, setResetTo] = useState<TemplateSlug | null>(null);
     const [deleting, setDeleting] = useState(false);
@@ -92,6 +100,10 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
     // Edit: show the real data of the followed player right away (AC-004-23).
     useEffect(() => {
         if (widget) search(widget.player.riotId, widget.player.platform, widget.queue, widget.config.locale);
+        else if (draft) {
+            search(draft.riotId, draft.platform, draft.queue, initialTemplate.defaultConfig.locale);
+            clearTryDraft();
+        }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 

@@ -1,0 +1,41 @@
+import { usePage } from '@inertiajs/react';
+
+import { useT } from '@/i18n';
+import type { SharedPropsData } from '@/types/generated';
+
+const FEATURES = [
+    { key: 1, soon: false },
+    { key: 2, soon: false },
+    { key: 3, soon: false },
+    { key: 4, soon: true },
+    { key: 5, soon: true },
+] as const;
+
+/** Differentiators (AC-006-01): minimal templates, auto refresh, no linking; code mode and session stats "soon". */
+export default function Features() {
+    const t = useT();
+    const { appName } = usePage<SharedPropsData>().props;
+
+    return (
+        <section className="flex flex-col gap-6" aria-labelledby="features-title">
+            <h2 id="features-title" className="text-2xl font-bold tracking-tight">
+                {t('landing.featuresTitle', { app: appName })}
+            </h2>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {FEATURES.map(({ key, soon }) => (
+                    <li key={key} className="rounded-xl border border-neutral-800 bg-neutral-900/50 p-4">
+                        <h3 className="flex items-center gap-2 font-semibold">
+                            {t(`landing.feature${key}Title`)}
+                            {soon && (
+                                <span className="rounded-full bg-neutral-800 px-2 py-0.5 text-[0.65rem] font-medium tracking-wide text-neutral-300 uppercase">
+                                    {t('landing.soon')}
+                                </span>
+                            )}
+                        </h3>
+                        <p className="mt-1 text-sm text-neutral-400">{t(`landing.feature${key}Body`)}</p>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}

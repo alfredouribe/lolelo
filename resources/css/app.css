@@ -5,6 +5,21 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* 006 — preview entrance (AC-006-12), only for users who accept motion. */
+@media (prefers-reduced-motion: no-preference) {
+    .try-in {
+        animation: try-in 0.35s ease-out;
+    }
+}
+
+@keyframes try-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
 }
