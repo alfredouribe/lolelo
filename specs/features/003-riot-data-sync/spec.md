@@ -1,6 +1,6 @@
 # 003 — Sincronización de datos de Riot
 
-> Estado: **✅ Aprobada v0.2.0** (v0.1.0 del 2026-11-16 + CR-002 del 2026-12-20) · Fase 1 · Dueño: BE (FE solo consume `players.lookup` y el botón "Actualizar" del widget)
+> Estado: **🚧 En implementación** (aprobada v0.2.0) · Fase 1 · Dueño: BE (FE solo consume `players.lookup` y el botón "Actualizar" del widget)
 
 ## Contexto y objetivo
 Los widgets muestran rango, LP, W/L, winrate y racha casi en tiempo real, sin que el navegador toque la Riot API y sin exceder los límites de la API key. Esta feature define el cliente Riot, el rate limiter, los jobs, la caché y el cálculo de variables.

@@ -31,6 +31,12 @@ const es = {
     'danger.cancel': 'Cancelar',
     'danger.confirm': 'Eliminar definitivamente',
     'danger.deleting': 'Eliminando…',
+    'sync.updated': 'Actualizado :when',
+    'sync.never': 'Aún sin datos de Riot',
+    'sync.errorNotFound': 'No encontramos a :riotId en Riot. Edita el widget y búscalo de nuevo.',
+    'sync.errorUnavailable': 'Riot no responde; reintentaremos en unos minutos.',
+    'sync.refresh': 'Actualizar',
+    'sync.refreshIn': 'Actualizar (:seconds s)',
 } as const;
 
 export type MessageKey = keyof typeof es;

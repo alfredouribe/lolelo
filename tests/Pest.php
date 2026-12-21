@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Riot\Contracts\RiotClient;
+use App\Riot\FakeRiotClient;
 use App\Support\Stubs;
 use Illuminate\Support\Facades\Route;
 use Tests\Support\ContractAssertions;
@@ -42,4 +44,13 @@ function enableStubs(): void
 function stubLogin(): void
 {
     test()->withSession([Stubs::SESSION_KEY => true]);
+}
+
+/** The in-memory Riot API bound for this test (tests/TestCase.php). */
+function fakeRiot(): FakeRiotClient
+{
+    $riot = app(RiotClient::class);
+    assert($riot instanceof FakeRiotClient);
+
+    return $riot;
 }

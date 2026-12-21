@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Data\Enums\ErrorCode;
+use App\Data\Shared\ErrorData;
+use App\Riot\Contracts\RiotClient;
+use App\Riot\HttpRiotClient;
+use App\Riot\RateLimiter\RiotRateLimiter;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -13,7 +18,12 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // BR-003-4: tests bind FakeRiotClient instead (tests/TestCase.php).
+        $this->app->singleton(RiotClient::class, fn ($app) => new HttpRiotClient(
+            $app->make(RiotRateLimiter::class),
+            (string) config('riot.api_key'),
+            (int) config('riot.timeout'),
+        ));
     }
 
     public function boot(): void
@@ -25,5 +35,17 @@ class AppServiceProvider extends ServiceProvider
     private function configureRateLimiting(): void
     {
         RateLimiter::for('oauth', fn (Request $request) => Limit::perMinute(20)->by('oauth:'.$request->ip()));
+
+        RateLimiter::for('players-lookup', fn (Request $request) => Limit::perMinute(30)
+            ->by('players-lookup:'.($request->user()?->getAuthIdentifier() ?? $request->ip()))
+            ->response(fn (Request $request, array $headers) => response()->json(
+                new ErrorData(
+                    ErrorCode::RateLimited,
+                    __('riot.errors.too_many_lookups', ['seconds' => (int) ($headers['Retry-After'] ?? 60)]),
+                    (int) ($headers['Retry-After'] ?? 60),
+                ),
+                429,
+                $headers,
+            )));
     }
 }

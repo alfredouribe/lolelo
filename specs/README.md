@@ -39,7 +39,7 @@ Columnas: **S** spec · **P** plan · **T** tasks escritos — **Apr** aprobada 
 | 000 | [foundations](features/000-foundations/tasks.md) | 0 | 🏁 Terminada | — | — | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | 15/15 |
 | 001 | [auth-google](features/001-auth-google/spec.md) | 1 | 🚧 En implementación (falta Google, al final) | ☑ | ☑ | ☑ | ☑ | ◐ | ☑ | ◐ | ☐ | 15/19 |
 | ~~002~~ | [~~riot-account-link~~](features/002-riot-account-link/spec.md) | — | ⛔ Retirada (CR-002: fusionada en 003/004) | — | — | — | — | — | — | — | — | — |
-| 003 | [riot-data-sync](features/003-riot-data-sync/spec.md) | 1 | ✅ Aprobada v0.2.0 | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 1/22 |
+| 003 | [riot-data-sync](features/003-riot-data-sync/spec.md) | 1 | 🚧 En implementación (falta key de Riot; `widgets.sync` → 004) | ☑ | ☑ | ☑ | ☑ | ◐ | ☑ | ☑ | ☐ | 20/22 |
 | 004 | [widgets-templates](features/004-widgets-templates/spec.md) | 1 | ✅ Aprobada v0.2.0 | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 1/29 |
 | 005 | [public-render](features/005-public-render/spec.md) | 1 | ✅ Aprobada | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 0/19 |
 | 006 | [landing-preview](features/006-landing-preview/spec.md) | 1 | ✅ Aprobada | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 0/16 |

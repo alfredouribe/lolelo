@@ -32,6 +32,12 @@ const en: Messages = {
     'danger.cancel': 'Cancel',
     'danger.confirm': 'Delete permanently',
     'danger.deleting': 'Deleting…',
+    'sync.updated': 'Updated :when',
+    'sync.never': 'No Riot data yet',
+    'sync.errorNotFound': "We couldn't find :riotId on Riot. Edit the widget and search again.",
+    'sync.errorUnavailable': "Riot isn't responding; we'll retry in a few minutes.",
+    'sync.refresh': 'Refresh',
+    'sync.refreshIn': 'Refresh (:seconds s)',
 };
 
 export default en;

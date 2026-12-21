@@ -147,8 +147,8 @@ Seed: `compact-line`, `card`, `badge-only`, `vertical`.
 
 | Clave | Contenido | TTL físico |
 |---|---|---|
-| `stats:{puuid}:{queue}` | `WidgetVariablesData` base (sin sesión) + `fresh_until` | 24 h (se sirve stale) |
+| `stats:{platform}:{puuid}:{queue}` | Stats crudas (`CachedStats`: rango, W/L, racha, nivel, ícono) + `fresh_until` | 24 h (se sirve stale) |
 | `riot:account:{platform}:{gameName}#{tagLine}` (normalizado a minúsculas) | resolución Riot ID → puuid (landing preview) | 10 min |
 | `ddragon:version` | versión actual de Data Dragon | 6 h |
 | `riot:ratelimit:*` | ventanas del rate limiter | según ventana |
-| `sync:lock:{puuid}` | lock de `ShouldBeUnique` | 120 s |
+| lock de `SyncPlayerJob` (`ShouldBeUnique`, por `player_id`) | lock de `ShouldBeUnique` | 120 s |

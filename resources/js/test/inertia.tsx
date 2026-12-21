@@ -52,6 +52,7 @@ const knownRoutes: Record<string, string> = {
     'profile.edit': '/profile',
     logout: '/logout',
     'auth.google.redirect': '/auth/google/redirect',
+    'players.lookup': '/players/lookup',
 };
 
 const routeMock = Object.assign((name?: string) => {
@@ -62,3 +63,5 @@ const routeMock = Object.assign((name?: string) => {
 }, {});
 
 vi.stubGlobal('route', routeMock);
+
+export const router = { post: vi.fn(), visit: vi.fn(), reload: vi.fn() };
