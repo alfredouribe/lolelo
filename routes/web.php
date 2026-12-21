@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LandingController;
@@ -19,7 +20,12 @@ Route::post('/try/preview', TryPreviewController::class)->middleware('throttle:t
 Route::inertia('/legal/terms', 'Legal/Terms')->name('legal.terms');
 Route::inertia('/legal/privacy', 'Legal/Privacy')->name('legal.privacy');
 
-// 001 — auth (Google OAuth routes come last in 001; meanwhile APP_STUBS=true provides login)
+// 001 — auth: Google OAuth (the only sign-in method, AC-001-01..05)
+Route::middleware(['guest', 'throttle:oauth'])->group(function (): void {
+    Route::get('/auth/google/redirect', [GoogleController::class, 'redirect'])->name('auth.google.redirect');
+    Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('auth.google.callback');
+});
+
 Route::middleware('auth')->group(function (): void {
     Route::post('/logout', LogoutController::class)->name('logout');
 
