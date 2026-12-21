@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Data\Fixtures;
 
+use App\CustomCode\CodeStarters;
+use App\Data\CustomCode\CodeRevisionData;
+use App\Data\CustomCode\CodeRevisionSummaryData;
+use App\Data\CustomCode\CodeStarterData;
 use App\Data\Enums\FontFamily;
 use App\Data\Enums\Locale;
 use App\Data\Enums\Platform;
@@ -11,6 +15,7 @@ use App\Data\Enums\Queue;
 use App\Data\Enums\TemplateSlug;
 use App\Data\Enums\TextAlign;
 use App\Data\Enums\WidgetField;
+use App\Data\Enums\WidgetMode;
 use App\Data\Enums\WidgetSize;
 use App\Data\Enums\WidgetStatus;
 use App\Data\Render\WidgetRenderData;
@@ -19,6 +24,7 @@ use App\Data\Widgets\WidgetDetailData;
 use App\Data\Widgets\WidgetFormPageData;
 use App\Data\Widgets\WidgetOptionsData;
 use App\Data\Widgets\WidgetSummaryData;
+use App\TemplateEngine\Docs;
 
 final class WidgetFixtures
 {
@@ -36,10 +42,14 @@ final class WidgetFixtures
         return new WidgetDetailData(
             id: self::ID,
             name: 'Overlay principal',
+            mode: WidgetMode::Template,
             templateSlug: TemplateSlug::CompactLine,
             player: PlayerFixtures::kaiser(),
             queue: Queue::RankedSolo,
             config: TemplateFixtures::defaultConfig(TemplateSlug::CompactLine),
+            customHtml: null,
+            customCss: null,
+            codeRevision: 0,
             isActive: true,
             publicUrl: self::publicUrl(),
             createdAt: '2026-11-10T02:30:00Z',
@@ -54,6 +64,7 @@ final class WidgetFixtures
             new WidgetSummaryData(
                 id: self::ID,
                 name: 'Overlay principal',
+                mode: WidgetMode::Template,
                 templateSlug: TemplateSlug::CompactLine,
                 templateName: 'Línea compacta',
                 player: PlayerFixtures::kaiser(),
@@ -66,6 +77,7 @@ final class WidgetFixtures
             new WidgetSummaryData(
                 id: '1f0d2c3b-4a59-4e6f-8a7b-9c0d1e2f3a4b',
                 name: 'Tarjeta Flex',
+                mode: WidgetMode::Template,
                 templateSlug: TemplateSlug::Card,
                 templateName: 'Tarjeta',
                 player: PlayerFixtures::kaiser(),
@@ -78,6 +90,7 @@ final class WidgetFixtures
             new WidgetSummaryData(
                 id: '7e6d5c4b-3a29-4180-9f8e-7d6c5b4a3921',
                 name: 'Smurf (pausado)',
+                mode: WidgetMode::Template,
                 templateSlug: TemplateSlug::BadgeOnly,
                 templateName: 'Solo emblema',
                 player: PlayerFixtures::smurf(),
@@ -111,13 +124,79 @@ final class WidgetFixtures
             defaultPlatform: Platform::LA1,
             options: self::options(),
             limits: SharedFixtures::limits(),
+            customCodeEnabled: true,
+            starters: CodeStarters::all(self::starterNames()),
+            revisions: [],
+            templateVariables: Docs::variables(),
+            templateFilters: Docs::filters(),
         );
+    }
+
+    /** A code-mode widget (007): ?mode=custom on the stub edit page. */
+    public static function customDetail(): WidgetDetailData
+    {
+        $detail = self::detail();
+        $detail->name = 'Mi widget de código';
+        $detail->mode = WidgetMode::Custom;
+        $detail->templateSlug = null;
+        $detail->customHtml = self::starter()->html;
+        $detail->customCss = self::starter()->css;
+        $detail->codeRevision = 3;
+
+        return $detail;
+    }
+
+    /** @return list<CodeRevisionSummaryData> */
+    public static function revisions(): array
+    {
+        return [
+            new CodeRevisionSummaryData(id: 3, createdAt: '2026-11-14T22:05:00Z', sizeBytes: 1840),
+            new CodeRevisionSummaryData(id: 2, createdAt: '2026-11-13T20:41:00Z', sizeBytes: 1712),
+            new CodeRevisionSummaryData(id: 1, createdAt: '2026-11-12T19:00:00Z', sizeBytes: 1650),
+        ];
+    }
+
+    public static function revision(int $id): CodeRevisionData
+    {
+        $starter = self::starter();
+
+        return new CodeRevisionData(
+            id: $id,
+            createdAt: '2026-11-1'.(1 + $id).'T20:00:00Z',
+            html: $starter->html,
+            css: $starter->css,
+        );
+    }
+
+    private static function starter(): CodeStarterData
+    {
+        return CodeStarters::all(self::starterNames())[0];
+    }
+
+    /** @return array<string, string> */
+    private static function starterNames(): array
+    {
+        $names = [];
+        foreach (TemplateFixtures::all() as $template) {
+            $names[$template->slug->value] = $template->name;
+        }
+
+        return $names;
     }
 
     public static function editPage(): WidgetFormPageData
     {
         $page = self::createPage();
         $page->widget = self::detail();
+
+        return $page;
+    }
+
+    public static function customEditPage(): WidgetFormPageData
+    {
+        $page = self::createPage();
+        $page->widget = self::customDetail();
+        $page->revisions = self::revisions();
 
         return $page;
     }

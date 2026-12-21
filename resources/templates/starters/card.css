@@ -1,0 +1,24 @@
+/* Tarjeta: jugador, rango, barra de winrate y racha. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  width: 18em;
+  padding: 0.9em 1em;
+  border-radius: 0.75em;
+  border: 1px solid rgba(200, 155, 60, 0.45);
+  background: rgba(10, 12, 20, 0.88);
+  color: #ffffff;
+  font: 500 20px/1.25 Inter, sans-serif;
+}
+.header, .rank { display: flex; align-items: center; gap: 0.6em; }
+.icon { width: 2.6em; height: 2.6em; border-radius: 50%; }
+.name { font-weight: 700; font-size: 1.05em; }
+.level, .queue { font-size: 0.8em; opacity: 0.7; }
+.emblem { width: 3.4em; height: 3.4em; }
+.tier { font-size: 1.2em; font-weight: 700; color: #c89b3c; }
+.bar { height: 0.4em; border-radius: 999px; background: rgba(229, 72, 77, 0.6); overflow: hidden; }
+.fill { height: 100%; background: #3fbf7f; }
+.record { display: flex; justify-content: space-between; font-size: 0.85em; }
+.win { color: #3fbf7f; }
+.loss { color: #e5484d; }

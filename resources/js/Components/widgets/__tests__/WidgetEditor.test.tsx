@@ -9,6 +9,7 @@ import { formPage, player } from '@/test/widgets';
 import WidgetEditor from '../WidgetEditor';
 
 vi.mock('@inertiajs/react', () => import('@/test/inertia'));
+vi.mock('../code/CodeEditor', () => import('../code/__tests__/editorMock'));
 
 function mockLookup(body: unknown, status = 200) {
     return vi
@@ -205,5 +206,74 @@ describe('WidgetEditor — edit', () => {
         const [url, , opts] = router.post.mock.calls[0]!;
         expect(url).toBe('/widgets/9f1c2d3e-0000-4000-8000-000000000001/token');
         expect(opts).toMatchObject({ preserveState: true });
+    });
+});
+
+describe('WidgetEditor — code mode (007)', () => {
+    const previewOk = { html: '<p>Oro I</p>', css: '', diagnostics: [], variables: SAMPLE_VARIABLES.ranked };
+
+    it('switches to code, hides the template controls and keeps the code when going back (AC-007-03)', async () => {
+        mockLookup(previewOk);
+        render(<WidgetEditor {...formPage(false)} />);
+
+        fireEvent.click(screen.getByRole('radio', { name: /Código/ }));
+
+        expect(await screen.findByTestId('code-workspace')).toBeTruthy();
+        expect(screen.queryByRole('radio', { name: /Tarjeta/ })).toBeNull();
+        expect(screen.queryByTestId('widget-preview')).toBeNull();
+        expect(screen.getByText('Función nueva: si algo no se ve bien, avísanos')).toBeTruthy();
+        expect(screen.getByLabelText('Idioma del widget')).toBeTruthy();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Línea compacta' }));
+        fireEvent.click(screen.getByRole('radio', { name: 'Plantilla' }));
+        expect(screen.queryByTestId('code-workspace')).toBeNull();
+        expect(screen.getByTestId('widget-preview')).toBeTruthy();
+
+        fireEvent.click(screen.getByRole('radio', { name: /Código/ }));
+        const editor = (await screen.findByTestId('code-editor-html')) as HTMLTextAreaElement;
+        expect(editor.value).toBe('<div class="w">{{ rank_label }}</div>');
+    });
+
+    it('saves in code mode with the code (AC-007-10)', async () => {
+        mockLookup(previewOk);
+        render(<WidgetEditor {...formPage(false)} />);
+        fireEvent.change(screen.getByRole('textbox', { name: 'Riot ID' }), { target: { value: 'Kaiser#LAN' } });
+        fireEvent.click(screen.getByRole('radio', { name: /Código/ }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Tarjeta' }));
+
+        fireEvent.click(screen.getAllByRole('button', { name: 'Crear widget' })[0]!);
+
+        const [, data] = formCalls.post.mock.calls[0]!;
+        expect(data).toMatchObject({
+            mode: 'custom',
+            customHtml: '<div class="card">{{ riot_id }}</div>',
+            customCss: '.card { padding: 8px }',
+            name: 'Widget de código — Kaiser#LAN',
+        });
+    });
+
+    it('hides "Código" for new widgets while the kill switch is off (AC-007-02)', () => {
+        render(<WidgetEditor {...formPage(false)} customCodeEnabled={false} />);
+        expect(screen.queryByRole('radio', { name: /Código/ })).toBeNull();
+    });
+
+    it('opens an existing custom widget read only while the kill switch is off (AC-007-02)', async () => {
+        const fetchMock = mockLookup(previewOk);
+        const page = formPage(true);
+        page.widget = {
+            ...page.widget!,
+            mode: 'custom',
+            templateSlug: null,
+            customHtml: '<b>{{ lp }}</b>',
+            customCss: 'b{}',
+            codeRevision: 2,
+        };
+        render(<WidgetEditor {...page} customCodeEnabled={false} />);
+
+        const editor = (await screen.findByTestId('code-editor-html')) as HTMLTextAreaElement;
+        expect(editor.readOnly).toBe(true);
+        expect(editor.value).toBe('<b>{{ lp }}</b>');
+        expect(screen.getByText(/pausado temporalmente/)).toBeTruthy();
+        expect(fetchMock.mock.calls.some(([u]) => String(u) === '/widgets/preview')).toBe(false);
     });
 });

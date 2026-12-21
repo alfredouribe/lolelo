@@ -76,6 +76,7 @@ export const player: PlayerData = {
 export const summary: WidgetSummaryData = {
     id: '9f1c2d3e-0000-4000-8000-000000000001',
     name: 'Overlay principal',
+    mode: 'template',
     templateSlug: 'compact-line',
     templateName: 'Línea compacta',
     player,
@@ -92,10 +93,14 @@ export function formPage(widget: boolean): WidgetFormPageData {
             ? {
                   id: summary.id,
                   name: summary.name,
+                  mode: 'template',
                   templateSlug: 'compact-line',
                   player,
                   queue: 'RANKED_SOLO_5x5',
                   config: configs['compact-line'],
+                  customHtml: null,
+                  customCss: null,
+                  codeRevision: 0,
                   isActive: true,
                   publicUrl: summary.publicUrl,
                   createdAt: '2026-11-10T02:30:00Z',
@@ -128,5 +133,25 @@ export function formPage(widget: boolean): WidgetFormPageData {
             locales: ['es', 'en'],
         },
         limits: { maxWidgets: 20, widgetsCount: 1 },
+        customCodeEnabled: true,
+        starters: [
+            {
+                slug: 'compact-line',
+                name: 'Línea compacta',
+                html: '<div class="w">{{ rank_label }}</div>',
+                css: '.w { color: #fff }',
+            },
+            {
+                slug: 'card',
+                name: 'Tarjeta',
+                html: '<div class="card">{{ riot_id }}</div>',
+                css: '.card { padding: 8px }',
+            },
+        ],
+        revisions: [],
+        templateVariables: [
+            { name: 'rank_label', type: 'string', nullable: false, description: 'Rango', example: 'Oro I' },
+        ],
+        templateFilters: [{ name: 'upper', signature: 'upper', description: 'Mayúsculas', example: 'ORO I' }],
     };
 }

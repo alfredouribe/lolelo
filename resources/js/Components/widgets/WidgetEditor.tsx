@@ -1,5 +1,5 @@
 import { Link, router, useForm } from '@inertiajs/react';
-import { type FormEvent, useCallback, useEffect, useId, useRef, useState } from 'react';
+import { type FormEvent, lazy, Suspense, useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import ConfirmDialog from '@/Components/ConfirmDialog';
 import { usePlayerLookup } from '@/hooks/usePlayerLookup';
@@ -18,11 +18,14 @@ import type {
     WidgetColorsData,
     WidgetConfigData,
     WidgetFormPageData,
+    WidgetMode,
     WidgetSize,
     WidgetUpsertData,
     WidgetVariablesData,
 } from '@/types/generated';
 
+import { byteSize, MAX_CODE_BYTES } from './code/completions';
+import DesignModeSwitch from './code/DesignModeSwitch';
 import ColorInput from './ColorInput';
 import FieldsChecklist from './FieldsChecklist';
 import ObsUrlPanel from './ObsUrlPanel';
@@ -38,13 +41,27 @@ const FONT_NAME: Record<FontFamily, string> = {
     bebas_neue: 'Bebas Neue',
 };
 
+// 007: CodeMirror and the rest of code mode load only when it is opened (AC-007-04).
+const CodeWorkspace = lazy(() => import('./code/CodeWorkspace'));
+
 const COLOR_KEYS: (keyof WidgetColorsData)[] = ['text', 'accent', 'background', 'win', 'loss'];
 
 const input =
     'rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none';
 
 /** Create / edit form shared by `Widgets/Create` and `Widgets/Edit` (AC-004-04..15, 20..23). */
-export default function WidgetEditor({ widget, templates, platforms, defaultPlatform, options }: WidgetFormPageData) {
+export default function WidgetEditor({
+    widget,
+    templates,
+    platforms,
+    defaultPlatform,
+    options,
+    customCodeEnabled,
+    starters,
+    revisions,
+    templateVariables,
+    templateFilters,
+}: WidgetFormPageData) {
     const t = useT();
     const isNew = widget === null;
     const ids = { name: useId(), queue: useId(), font: useId(), size: useId(), locale: useId(), nameError: useId() };
@@ -68,8 +85,16 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
         queue: widget?.queue ?? draft?.queue ?? options.queues[0] ?? 'RANKED_SOLO_5x5',
         config: widget?.config ?? initialTemplate.defaultConfig,
         isActive: widget?.isActive ?? true,
+        mode: widget?.mode ?? 'template',
+        customHtml: widget?.customHtml ?? '',
+        customCss: widget?.customCss ?? '',
     });
     const { data } = form;
+    /** The form always holds a template, also in code mode, so switching back finds it (AC-007-03). */
+    const slug = data.templateSlug ?? initialTemplate.slug;
+    const isCustom = data.mode === 'custom';
+    /** Code as last saved: the "•" per tab (AC-007-11) and "Descartar" of a loaded version (AC-007-14). */
+    const [savedCode, setSavedCode] = useState({ html: widget?.customHtml ?? '', css: widget?.customCss ?? '' });
     const errors = form.errors as Record<string, string | undefined>;
 
     const [riotIdInput, setRiotIdInput] = useState(widget?.player.riotId ?? draft?.riotId ?? '');
@@ -137,12 +162,13 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
     useEffect(() => {
         if (nameTouched) return;
         const parts = parseRiotId(riotIdInput);
-        const name = parts
-            ? `${templateName(data.templateSlug)} — ${formatRiotId(parts)}`
-            : templateName(data.templateSlug);
+        const design = isCustom ? t('code.defaultName') : templateName(slug);
+        const name = parts ? `${design} — ${formatRiotId(parts)}` : design;
         form.setData('name', name.slice(0, 60));
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [nameTouched, riotIdInput, data.templateSlug]);
+    }, [nameTouched, riotIdInput, slug, isCustom]);
+
+    const chooseMode = (mode: WidgetMode) => form.setData('mode', mode);
 
     // ------------------------------------------------------------------ template + config
 
@@ -217,12 +243,21 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
         };
     }, [form.isDirty, t]);
 
+    const codeTooLarge =
+        isCustom &&
+        (byteSize(data.customHtml ?? '') > MAX_CODE_BYTES || byteSize(data.customCss ?? '') > MAX_CODE_BYTES);
+    const playerParts = parseRiotId(riotIdInput);
+
     const submit = (event: FormEvent) => {
         event.preventDefault();
+        if (codeTooLarge) return; // AC-007-12: blocked here before the backend's TOO_LARGE
         submitting.current = true;
         const opts = {
             preserveScroll: true,
-            onSuccess: () => form.setDefaults(),
+            onSuccess: () => {
+                form.setDefaults();
+                setSavedCode({ html: data.customHtml ?? '', css: data.customCss ?? '' });
+            },
             onFinish: () => {
                 submitting.current = false;
             },
@@ -272,7 +307,11 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
                     </Link>
                     <h1 className="text-2xl font-bold">{isNew ? t('editor.createTitle') : t('editor.editTitle')}</h1>
                 </div>
-                <SaveButton processing={form.processing} isNew={isNew} disabled={!isNew && !form.isDirty} />
+                <SaveButton
+                    processing={form.processing}
+                    isNew={isNew}
+                    disabled={(!isNew && !form.isDirty) || codeTooLarge}
+                />
             </div>
 
             {errors.widget && (
@@ -284,12 +323,15 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
                 {/* ---------------------------------------------------- controls */}
                 <div className="flex flex-col gap-8">
-                    <TemplatePicker
-                        templates={templates}
-                        value={data.templateSlug}
-                        onChange={chooseTemplate}
-                        label={t('editor.template')}
-                    />
+                    <DesignModeSwitch value={data.mode} onChange={chooseMode} customAvailable={customCodeEnabled} />
+                    {!isCustom && (
+                        <TemplatePicker
+                            templates={templates}
+                            value={slug}
+                            onChange={chooseTemplate}
+                            label={t('editor.template')}
+                        />
+                    )}
                     {errors.templateSlug && <p className="text-sm text-red-400">{errors.templateSlug}</p>}
 
                     <section className="flex flex-col gap-4">
@@ -353,7 +395,16 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
                         )}
                     </div>
 
-                    <section className="flex flex-col gap-6">
+                    {isCustom && (
+                        <LocaleSelect
+                            id={ids.locale}
+                            value={data.config.locale}
+                            locales={options.locales}
+                            onChange={(locale) => setConfig('locale', locale)}
+                        />
+                    )}
+
+                    <section className={`flex flex-col gap-6 ${isCustom ? 'hidden' : ''}`}>
                         <h2 className="text-sm font-medium text-neutral-300">{t('editor.style')}</h2>
 
                         <FieldsChecklist
@@ -459,23 +510,14 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
                                     ))}
                                 </div>
                             </fieldset>
-                            <div className="flex flex-col gap-1.5">
-                                <label htmlFor={ids.locale} className="text-sm font-medium">
-                                    {t('editor.widgetLocale')}
-                                </label>
-                                <select
+                            {!isCustom && (
+                                <LocaleSelect
                                     id={ids.locale}
                                     value={data.config.locale}
-                                    onChange={(e) => setConfig('locale', e.target.value as Locale)}
-                                    className={input}
-                                >
-                                    {options.locales.map((locale) => (
-                                        <option key={locale} value={locale}>
-                                            {t(`locale.${locale}`)}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
+                                    locales={options.locales}
+                                    onChange={(locale) => setConfig('locale', locale)}
+                                />
+                            )}
                         </div>
                     </section>
 
@@ -494,7 +536,11 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
                     </label>
 
                     <div className="flex flex-wrap items-center gap-3">
-                        <SaveButton processing={form.processing} isNew={isNew} disabled={!isNew && !form.isDirty} />
+                        <SaveButton
+                            processing={form.processing}
+                            isNew={isNew}
+                            disabled={(!isNew && !form.isDirty) || codeTooLarge}
+                        />
                         {widget && (
                             <button
                                 type="button"
@@ -509,11 +555,11 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
 
                 {/* ---------------------------------------------------- preview */}
                 <div className="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start">
-                    <WidgetPreview slug={data.templateSlug} config={data.config} variables={variables} mode={mode} />
+                    {!isCustom && <WidgetPreview slug={slug} config={data.config} variables={variables} mode={mode} />}
                     {widget && (
                         <ObsUrlPanel
                             url={widget.publicUrl}
-                            slug={data.templateSlug}
+                            slug={isCustom ? null : slug}
                             size={data.config.size}
                             onRegenerate={regenerateToken}
                             regenerating={regenerating}
@@ -521,6 +567,28 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
                     )}
                 </div>
             </div>
+
+            {isCustom && (
+                <Suspense fallback={<p className="text-sm text-neutral-500">{t('code.loading')}</p>}>
+                    <CodeWorkspace
+                        widgetId={widget?.id ?? null}
+                        html={data.customHtml ?? ''}
+                        css={data.customCss ?? ''}
+                        onChange={({ html, css }) => form.setData((d) => ({ ...d, customHtml: html, customCss: css }))}
+                        savedHtml={savedCode.html}
+                        savedCss={savedCode.css}
+                        errors={{ customHtml: errors.customHtml, customCss: errors.customCss }}
+                        readOnly={!customCodeEnabled}
+                        starters={starters}
+                        revisions={revisions}
+                        variables={templateVariables}
+                        filters={templateFilters}
+                        locale={data.config.locale}
+                        player={playerParts ? { ...playerParts, platform: data.platform, queue: data.queue } : null}
+                        playerHasData={mode === 'live' || mode === 'stale'}
+                    />
+                </Suspense>
+            )}
 
             <ConfirmDialog
                 open={resetTo !== null}
@@ -545,6 +613,34 @@ export default function WidgetEditor({ widget, templates, platforms, defaultPlat
                 {t('editor.deleteText')}
             </ConfirmDialog>
         </form>
+    );
+}
+
+function LocaleSelect({
+    id,
+    value,
+    locales,
+    onChange,
+}: {
+    id: string;
+    value: Locale;
+    locales: Locale[];
+    onChange: (locale: Locale) => void;
+}) {
+    const t = useT();
+    return (
+        <div className="flex flex-col gap-1.5">
+            <label htmlFor={id} className="text-sm font-medium">
+                {t('editor.widgetLocale')}
+            </label>
+            <select id={id} value={value} onChange={(e) => onChange(e.target.value as Locale)} className={input}>
+                {locales.map((locale) => (
+                    <option key={locale} value={locale}>
+                        {t(`locale.${locale}`)}
+                    </option>
+                ))}
+            </select>
+        </div>
     );
 }
 

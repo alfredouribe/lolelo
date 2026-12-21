@@ -10,6 +10,8 @@ use App\Http\Controllers\PlayerLookupController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TryPreviewController;
 use App\Http\Controllers\WidgetController;
+use App\Http\Controllers\WidgetPreviewController;
+use App\Http\Controllers\WidgetRevisionController;
 use App\Http\Controllers\WidgetSyncController;
 use App\Http\Controllers\WidgetTokenController;
 use Illuminate\Support\Facades\Route;
@@ -38,6 +40,10 @@ Route::middleware('auth')->group(function (): void {
     Route::resource('widgets', WidgetController::class)->except(['index', 'show']);
     Route::post('/widgets/{widget}/sync', WidgetSyncController::class)->name('widgets.sync');
     Route::post('/widgets/{widget}/token', WidgetTokenController::class)->name('widgets.token.regenerate');
+
+    // 007 — custom code: live preview and saved versions (CR-004)
+    Route::post('/widgets/preview', WidgetPreviewController::class)->middleware('throttle:widgets-preview')->name('widgets.preview');
+    Route::get('/widgets/{widget}/revisions/{revision}', WidgetRevisionController::class)->name('widgets.revisions.show');
 
     // 003/004 — player search + preview for the widget editor (CR-002)
     Route::get('/players/lookup', PlayerLookupController::class)->middleware('throttle:players-lookup')->name('players.lookup');

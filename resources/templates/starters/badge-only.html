@@ -1,0 +1,9 @@
+<div class="badge">
+  {{#if is_ranked}}
+    <img class="emblem" src="{{ emblem_url }}" alt="{{ rank_label }}">
+    <div class="tier">{{ rank_label }}</div>
+    <div class="lp">{{ lp }} LP</div>
+  {{else}}
+    <div class="tier">{{ rank_label }}</div>
+  {{/if}}
+</div>

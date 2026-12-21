@@ -43,7 +43,7 @@ Columnas: **S** spec · **P** plan · **T** tasks escritos — **Apr** aprobada 
 | 004 | [widgets-templates](features/004-widgets-templates/spec.md) | 1 | 🚧 Implementada, en `main` (diseño de templates pendiente de visto bueno) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 28/29 |
 | 005 | [public-render](features/005-public-render/spec.md) | 1 | 🚧 Implementada, en `main` (falta pasada manual en OBS) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 18/19 |
 | 006 | [landing-preview](features/006-landing-preview/spec.md) | 1 | 🚧 Implementada, en `main` (hero rehecho por CR-003; textos provisionales; Lighthouse 82, re-medir) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 16/18 |
-| 007 | [custom-code-editor](features/007-custom-code-editor/spec.md) | 2 | 🚧 En implementación (se adelanta al render de 009; el editor ya guarda sanitizado) | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | — |
+| 007 | [custom-code-editor](features/007-custom-code-editor/spec.md) | 2 | 🚧 Implementada en rama `feat/007-code-editor` (falta prueba del dueño; pintar en OBS depende del `CustomFrame` de 009) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 20/20 |
 | 008 | [template-engine](features/008-template-engine/spec.md) | 2 | 🚧 Implementada, en `main` | ☑ | ☑ | ☑ | ☑ | ☑ | — | ☑ | ☐ | 10/10 |
 | 009 | [sanitization-sandbox](features/009-sanitization-sandbox/spec.md) | 2 | 🚧 Backend implementado, en `main` · falta spike S-1 en OBS → render, CSP y E2E | ☑ | ☑ | ☑ | ☑ | ◐ | ☐ | ◐ | ☐ | 9/14 |
 | 010 | [stream-session](features/010-stream-session/spec.md) | 2 | 📝 Borrador | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | — |

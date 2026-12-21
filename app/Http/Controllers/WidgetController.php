@@ -29,7 +29,7 @@ final class WidgetController extends Controller
     {
         $widget = $save->create($this->user($request), WidgetUpsertData::validateAndCreate($request->all()));
 
-        return redirect()->route('widgets.edit', $widget)->with('success', __('widgets.flash.created'));
+        return redirect()->route('widgets.edit', $widget)->with('success', self::flash('created', $save));
     }
 
     public function edit(Request $request, Widget $widget): Response
@@ -47,7 +47,7 @@ final class WidgetController extends Controller
 
         $save->update($widget, WidgetUpsertData::validateAndCreate($request->all()));
 
-        return back()->with('success', __('widgets.flash.saved'));
+        return back()->with('success', self::flash('saved', $save));
     }
 
     public function destroy(Widget $widget): RedirectResponse
@@ -57,6 +57,14 @@ final class WidgetController extends Controller
         $widget->delete();
 
         return redirect()->route('dashboard')->with('success', __('widgets.flash.deleted'));
+    }
+
+    /** AC-007-10: a save with sanitizer warnings says how many. */
+    private static function flash(string $key, SaveWidget $save): string
+    {
+        return $save->warnings() > 0
+            ? trans_choice('widgets.flash.saved_with_warnings', $save->warnings(), ['count' => $save->warnings()])
+            : __('widgets.flash.'.$key);
     }
 
     private function user(Request $request): User

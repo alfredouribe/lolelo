@@ -8,10 +8,12 @@ use App\Data\Enums\Queue;
 use App\Data\Widgets\WidgetConfigData;
 use App\Render\WidgetRenderer;
 use Database\Factories\WidgetFactory;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
@@ -39,6 +41,7 @@ use Illuminate\Support\Carbon;
  * @property-read User $user
  * @property-read Player $player
  * @property-read Template|null $template
+ * @property-read Collection<int, WidgetCodeRevision> $codeRevisions
  */
 class Widget extends Model
 {
@@ -99,5 +102,17 @@ class Widget extends Model
     public function template(): BelongsTo
     {
         return $this->belongsTo(Template::class);
+    }
+
+    /** @return HasMany<WidgetCodeRevision, $this> */
+    public function codeRevisions(): HasMany
+    {
+        return $this->hasMany(WidgetCodeRevision::class);
+    }
+
+    /** CR-004 / BR-007-1: no template means the widget draws its own code. */
+    public function isCustom(): bool
+    {
+        return $this->template_id === null;
     }
 }

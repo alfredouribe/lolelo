@@ -64,6 +64,10 @@ class AppServiceProvider extends ServiceProvider
         ]);
 
         // AC-005-15: per IP + token; the client treats 429 like a network error (backoff).
+        // BR-007-4: editor preview, per user.
+        RateLimiter::for('widgets-preview', fn (Request $request) => Limit::perMinute((int) config('custom_code.preview_per_minute'))
+            ->by('widgets-preview:'.($request->user()?->getAuthIdentifier() ?? $request->ip())));
+
         RateLimiter::for('render', fn (Request $request) => Limit::perMinute((int) config('render.rate_per_minute'))
             ->by('render:'.$request->ip().':'.(string) $request->route('token'))
             ->response(fn (Request $request, array $headers) => response()->json(
