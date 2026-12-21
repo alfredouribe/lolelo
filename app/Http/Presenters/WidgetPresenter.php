@@ -66,7 +66,7 @@ final class WidgetPresenter
     {
         return new WidgetFormPageData(
             widget: $widget !== null ? $this->detail($widget) : null,
-            templates: $this->templates(),
+            templates: self::templates(),
             platforms: self::platforms(),
             defaultPlatform: Platform::LA1,
             options: new WidgetOptionsData(
@@ -100,7 +100,7 @@ final class WidgetPresenter
      *
      * @return list<TemplateSummaryData>
      */
-    private function templates(): array
+    public static function templates(): array
     {
         $bySlug = Template::query()->where('is_system', true)->get()->keyBy('slug');
 

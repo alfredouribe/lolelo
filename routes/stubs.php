@@ -18,6 +18,7 @@ declare(strict_types=1);
 |   /dashboard?empty=1 · /widgets/create?full=1
 |   /players/lookup?…&case=ranked|master|unranked|losingStreak&status=ok|stale|pending
 |   /players/lookup?gameName=notfound&… → 404 RIOT_ACCOUNT_NOT_FOUND
+|   POST /try/preview?fail=404|429|503 (or gameName "notfound") → error answers
 |   /w/{token}?status=ok|stale|pending|unavailable|disabled (also /data)
 |   Any token other than WidgetFixtures::TOKEN → 404 WIDGET_NOT_FOUND.
 |
@@ -53,6 +54,18 @@ Route::middleware('web')->group(function () use ($ok): void {
 
     Route::post('/try/preview', function (Request $request) {
         $data = TryPreviewRequestData::validateAndCreate($request->all());
+
+        // ?fail=404|429|503 (or gameName "notfound") → the error answers of the real endpoint.
+        $fail = strtolower($data->gameName) === 'notfound' ? '404' : (string) $request->query('fail');
+        $error = match ($fail) {
+            '404' => [404, new ErrorData(ErrorCode::RiotAccountNotFound, "No encontramos {$data->gameName}#{$data->tagLine} en {$data->platform->value}", null)],
+            '429' => [429, new ErrorData(ErrorCode::RateLimited, 'Hiciste muchas pruebas, espera 42 s', 42)],
+            '503' => [503, new ErrorData(ErrorCode::RiotUnavailable, 'Riot no responde, intenta en unos minutos', null)],
+            default => null,
+        };
+        if ($error !== null) {
+            return response()->json($error[1], $error[0]);
+        }
 
         // response()->json(): a Data returned from a POST would answer 201, the contract says 200.
         return response()->json(LandingFixtures::tryPreview($data->templateSlug));

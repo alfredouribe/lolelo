@@ -43,5 +43,7 @@ return [
         'unavailable' => 'Riot no responde, intenta en unos minutos',
         'rate_limited' => 'Riot está saturado, intenta en :seconds s',
         'too_many_lookups' => 'Demasiadas búsquedas, espera :seconds s',
+        'not_found_on' => 'No encontramos :riotId en :platform',
+        'too_many_tries' => 'Hiciste muchas pruebas, espera :seconds s',
     ],
 ];

@@ -10,17 +10,17 @@ export default function SiteFooter({ appName }: { appName: string }) {
     const privacy = routeIf('legal.privacy');
 
     return (
-        <footer className="border-t border-neutral-800 px-6 py-6 text-xs text-neutral-500">
+        <footer className="border-t border-neutral-800 px-6 py-6 text-xs text-neutral-400">
             <div className="mx-auto flex max-w-5xl flex-col gap-3">
                 {(terms || privacy) && (
                     <nav className="flex gap-4">
                         {terms && (
-                            <Link href={terms} className="hover:text-neutral-300">
+                            <Link href={terms} className="hover:text-neutral-200">
                                 {t('legal.terms')}
                             </Link>
                         )}
                         {privacy && (
-                            <Link href={privacy} className="hover:text-neutral-300">
+                            <Link href={privacy} className="hover:text-neutral-200">
                                 {t('legal.privacy')}
                             </Link>
                         )}

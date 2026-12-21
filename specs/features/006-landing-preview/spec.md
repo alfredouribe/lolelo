@@ -1,6 +1,6 @@
 # 006 — Landing y preview sin cuenta
 
-> Estado: **✅ Aprobada v0.1.0 (2026-11-16)** · Fase 1 · Dueños: FE (principal) + BE · Depende de 003, 004
+> Estado: **🚧 Implementada** (2026-12-20, rama `feat/006-landing-preview`; textos provisionales, Lighthouse móvil 82) · Aprobada v0.1.0 (2026-11-16) · Fase 1 · Dueños: FE (principal) + BE · Depende de 003, 004
 
 ## Contexto y objetivo
 La landing explica el producto a streamers de LATAM y convierte: el visitante escribe su Riot ID y ve **sus** stats en un template real, sin registrarse. Luego un CTA lo lleva al login con Google. Incluye las páginas legales que Google OAuth y Riot exigen.

@@ -42,7 +42,7 @@ Columnas: **S** spec · **P** plan · **T** tasks escritos — **Apr** aprobada 
 | 003 | [riot-data-sync](features/003-riot-data-sync/spec.md) | 1 | 🚧 Implementada (verificada con API real; falta production key) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 22/23 |
 | 004 | [widgets-templates](features/004-widgets-templates/spec.md) | 1 | 🚧 Implementada, en `main` (diseño de templates pendiente de visto bueno) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 28/29 |
 | 005 | [public-render](features/005-public-render/spec.md) | 1 | 🚧 Implementada, en `main` (falta pasada manual en OBS) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 18/19 |
-| 006 | [landing-preview](features/006-landing-preview/spec.md) | 1 | ✅ Aprobada | ☑ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ | ☐ | 0/16 |
+| 006 | [landing-preview](features/006-landing-preview/spec.md) | 1 | 🚧 Implementada en `feat/006-landing-preview` (textos provisionales; Lighthouse 82) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 14/16 |
 | 007 | [custom-code-editor](features/007-custom-code-editor/spec.md) | 2 | 📝 Borrador · ⛔ por 008, 009 | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | — |
 | 008 | [template-engine](features/008-template-engine/spec.md) | 2 | 📝 Borrador | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | — |
 | 009 | [sanitization-sandbox](features/009-sanitization-sandbox/spec.md) | 2 | 📝 Borrador | ☑ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | — |

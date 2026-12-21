@@ -1,5 +1,7 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { readTryDraft, saveTryDraft } from '@/lib/tryDraft';
 
 import { setPageProps, sharedProps } from '@/test/inertia';
 import { summary } from '@/test/widgets';
@@ -37,5 +39,47 @@ describe('Dashboard/Index', () => {
         const button = screen.getByRole('button', { name: 'Nuevo widget' }) as HTMLButtonElement;
         expect(button.disabled).toBe(true);
         expect(screen.getByText(/Llegaste al máximo de 20 widgets/)).toBeTruthy();
+    });
+});
+
+describe('Dashboard/Index — landing draft (AC-006-07)', () => {
+    afterEach(() => sessionStorage.clear());
+
+    const draft = {
+        riotId: 'ZetaMid#LAS1',
+        platform: 'LA2',
+        queue: 'RANKED_FLEX_SR',
+        templateSlug: 'vertical',
+    } as const;
+
+    it('offers to continue with what was tried on the landing', () => {
+        saveTryDraft(draft);
+        setPageProps(sharedProps({ auth: { user } }));
+        render(<Index widgets={[]} limits={{ maxWidgets: 20, widgetsCount: 0 }} />);
+
+        expect(screen.getByText(/Probaste ZetaMid#LAS1/)).toBeTruthy();
+        expect(screen.getByRole('link', { name: 'Continuar' }).getAttribute('href')).toBe('/widgets/create?draft=1');
+    });
+
+    it('can discard the draft', () => {
+        saveTryDraft(draft);
+        setPageProps(sharedProps({ auth: { user } }));
+        render(<Index widgets={[]} limits={{ maxWidgets: 20, widgetsCount: 0 }} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Descartar' }));
+
+        expect(screen.queryByTestId('draft-banner')).toBeNull();
+        expect(readTryDraft()).toBeNull();
+    });
+
+    it('shows nothing without a draft or at the widget limit', () => {
+        setPageProps(sharedProps({ auth: { user } }));
+        const { unmount } = render(<Index widgets={[]} limits={{ maxWidgets: 20, widgetsCount: 0 }} />);
+        expect(screen.queryByTestId('draft-banner')).toBeNull();
+        unmount();
+
+        saveTryDraft(draft);
+        render(<Index widgets={[summary]} limits={{ maxWidgets: 1, widgetsCount: 1 }} />);
+        expect(screen.queryByTestId('draft-banner')).toBeNull();
     });
 });

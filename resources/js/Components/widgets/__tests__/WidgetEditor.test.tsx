@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { readTryDraft, saveTryDraft } from '@/lib/tryDraft';
 import { SAMPLE_VARIABLES } from '@/render/templates/samples';
 import { formCalls, router, setFormErrors, setPageProps, sharedProps } from '@/test/inertia';
 import { formPage, player } from '@/test/widgets';
@@ -120,6 +121,31 @@ describe('WidgetEditor — create', () => {
         expect(screen.getByText('No encontramos la cuenta X#Y')).toBeTruthy();
         expect(screen.getByText('Color inválido')).toBeTruthy();
         expect(screen.getByRole('alert').textContent).toBe('Límite');
+    });
+});
+
+describe('WidgetEditor — landing draft (AC-006-07)', () => {
+    it('prefills the player, queue and template from ?draft=1 and searches it', async () => {
+        saveTryDraft({ riotId: 'Kaiser#LAN', platform: 'LA2', queue: 'RANKED_FLEX_SR', templateSlug: 'vertical' });
+        window.history.replaceState(null, '', '/widgets/create?draft=1');
+        const fetch = mockLookup(okLookup);
+
+        render(<WidgetEditor {...formPage(false)} />);
+
+        expect((screen.getByRole('textbox', { name: 'Riot ID' }) as HTMLInputElement).value).toBe('Kaiser#LAN');
+        expect((screen.getByRole('radio', { name: /Vertical/ }) as HTMLInputElement).checked).toBe(true);
+        await waitFor(() => expect(fetch).toHaveBeenCalled());
+        expect(String(fetch.mock.calls[0]![0])).toContain('platform=LA2');
+        expect(String(fetch.mock.calls[0]![0])).toContain('queue=RANKED_FLEX_SR');
+        expect(readTryDraft()).toBeNull();
+        window.history.replaceState(null, '', '/');
+    });
+
+    it('ignores the draft without ?draft=1', () => {
+        saveTryDraft({ riotId: 'Kaiser#LAN', platform: 'LA2', queue: 'RANKED_FLEX_SR', templateSlug: 'vertical' });
+        render(<WidgetEditor {...formPage(false)} />);
+        expect((screen.getByRole('textbox', { name: 'Riot ID' }) as HTMLInputElement).value).toBe('');
+        sessionStorage.clear();
     });
 });
 

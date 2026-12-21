@@ -61,6 +61,10 @@ const knownRoutes: Record<string, string> = {
     'widgets.destroy': '/widgets/{id}',
     'widgets.sync': '/widgets/{id}/sync',
     'widgets.token.regenerate': '/widgets/{id}/token',
+    home: '/',
+    'try.preview': '/try/preview',
+    'legal.terms': '/legal/terms',
+    'legal.privacy': '/legal/privacy',
 };
 
 const routeMock = Object.assign((name?: string, param?: string | number) => {

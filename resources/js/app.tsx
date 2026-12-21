@@ -10,7 +10,8 @@ type PageModule = { default: ComponentType };
 
 const appName = import.meta.env.VITE_APP_NAME ?? 'Laravel';
 
-const pages = import.meta.glob<PageModule>('./Pages/**/*.tsx');
+// Tests live next to the pages (__tests__): keep them out of the production bundle.
+const pages = import.meta.glob<PageModule>(['./Pages/**/*.tsx', '!./Pages/**/__tests__/**']);
 
 createInertiaApp({
     title: (title) => (title ? `${title} · ${appName}` : appName),

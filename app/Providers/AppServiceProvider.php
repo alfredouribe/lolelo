@@ -48,6 +48,21 @@ class AppServiceProvider extends ServiceProvider
                 $headers,
             )));
 
+        // AC-006-06: 5/min and 30/day per IP.
+        $tooManyTries = fn (Request $request, array $headers) => response()->json(
+            new ErrorData(
+                ErrorCode::RateLimited,
+                __('riot.errors.too_many_tries', ['seconds' => (int) ($headers['Retry-After'] ?? 60)]),
+                (int) ($headers['Retry-After'] ?? 60),
+            ),
+            429,
+            $headers,
+        );
+        RateLimiter::for('try-preview', fn (Request $request) => [
+            Limit::perMinute(5)->by('try-preview:min:'.$request->ip())->response($tooManyTries),
+            Limit::perDay(30)->by('try-preview:day:'.$request->ip())->response($tooManyTries),
+        ]);
+
         // AC-005-15: per IP + token; the client treats 429 like a network error (backoff).
         RateLimiter::for('render', fn (Request $request) => Limit::perMinute((int) config('render.rate_per_minute'))
             ->by('render:'.$request->ip().':'.(string) $request->route('token'))
