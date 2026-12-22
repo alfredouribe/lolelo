@@ -3,7 +3,7 @@
 - **Autor:** orquestador
 - **Fecha:** 2026-12-21
 - **Feature(s) afectada(s):** 001, 004, 005, 006 (toda la interfaz web); documentos base de `specs/`
-- **Estado:** aprobado (implementado en `feat/cr-010-brand`, v0.8.1)
+- **Estado:** aplicado (v0.8.1)
 
 ## Motivo
 El producto ya tiene nombre, dominio y logo: **ShowmElo**, `https://showmelo.site/`. Los logos están en
