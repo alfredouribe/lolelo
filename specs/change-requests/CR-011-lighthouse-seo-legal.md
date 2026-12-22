@@ -66,7 +66,7 @@
 ### 4. Textos legales (AC-006-10)
 - Términos y Aviso de privacidad completos para ShowmElo. Están escritos para México (LFPDPPP: responsable,
   finalidades, derechos ARCO, transferencias, cambios) a partir de lo que la app guarda de verdad.
-  - Contacto: `contacto@showmelo.site`.
+  - Contacto: el correo del dueño (`CONTACT_EMAIL` en `LegalPage.tsx`).
 - Se quita el aviso "Texto provisional". Siguen siendo textos redactados por ingeniería, **no revisados por
   un abogado**. La recomendación es que alguien con formación legal los lea antes de crecer.
 - Siguen en español para visitantes (BR-001-2).
@@ -104,7 +104,7 @@
   - `robots.txt` pasa de archivo estático a ruta (`seo.robots`), para que el sitemap lleve el dominio real.
   - HTTP/2 documentado en el runbook.
 - **Pendiente fuera del código:**
-  - Crear el buzón `contacto@showmelo.site`.
+  - ~~Crear el buzón de contacto~~: se usa el correo personal del dueño (2026-12-21).
   - La LFPDPPP pide el nombre y el domicilio del responsable en el aviso de privacidad; hoy dice "ShowmElo".
   - Que un abogado revise los textos.
   - En el VPS: instalar `lolelo-ssr.conf` (runbook §9).

@@ -5,7 +5,7 @@ import { useT } from '@/i18n';
 import GuestLayout from '@/Layouts/GuestLayout';
 
 /** Contact address shown in the legal pages (CR-011). */
-export const CONTACT_EMAIL = 'contacto@showmelo.site';
+export const CONTACT_EMAIL = 'zombiekaninchen@gmail.com';
 
 /** Frame of the legal pages (AC-006-10): readable column with the last update date. */
 export default function LegalPage({
