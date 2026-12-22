@@ -1,5 +1,7 @@
 # Deploy en el VPS (Hostinger, Ubuntu)
 
+> Para instalar con un agente (Claude Code) en el VPS, sigue [VPS-INSTALL.md](VPS-INSTALL.md): orden, revisiones y reglas para no tocar lo que ya corre.
+
 Runbook para poner lolelo en producción en un VPS Ubuntu **que ya sirve otros sitios**. Cada paso
 es copiar y pegar por SSH. Nada de esto modifica los sitios existentes: lolelo usa su propio usuario
 de sistema, su propio pool de PHP, su propia base de datos, sus propias bases de Redis y un archivo
@@ -11,13 +13,9 @@ de Nginx nuevo.
 
 ## Qué queda funcionando tras este deploy
 
-| Funciona | Todavía no |
-|---|---|
-| Landing con la prueba sin cuenta, Términos, Aviso de privacidad | Iniciar sesión (Google OAuth, feature 001, pendiente) |
-| Widgets para OBS (`render`) | Dashboard y editor (necesitan login) |
-| Sync con Riot (worker), limpieza diaria (scheduler) | |
-
-Suficiente para enseñarle a Riot un sitio público al pedir la *production key*.
+Todo: landing (con SSR), prueba sin cuenta, Términos y Aviso de privacidad, login con Google, panel y
+editor, widgets para OBS (`render`), sync con Riot (worker) y limpieza diaria (scheduler). Con la
+*development key* de Riot funciona con límites bajos; la *production key* se pide con el sitio ya público.
 
 ## Nombres
 
