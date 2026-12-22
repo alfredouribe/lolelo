@@ -3,7 +3,7 @@ import { type CSSProperties, useLayoutEffect, useRef } from 'react';
 import type { Locale, WidgetVariablesData } from '@/types/generated';
 
 import { formatWinrate, labels, streakLong, streakShort } from '../labels';
-import { ellipsis, fitName, NAME_FONT } from '../styles';
+import { ellipsis, NAME_FONT, scheduleFit } from '../styles';
 
 type V = { v: WidgetVariablesData; style?: CSSProperties };
 type VL = V & { locale: Locale };
@@ -17,16 +17,17 @@ export function RiotId({ v, style }: V) {
     const box = useRef<HTMLSpanElement>(null);
     const text = useRef<HTMLSpanElement>(null);
 
-    // Every render: name, font, size or scale may have changed. No state, so no render loop.
+    // Every render: name, font, size or scale may have changed. No state, so no render loop. The fit
+    // itself runs before the next paint, batched with the other names on the page (CR-011).
     useLayoutEffect(() => {
-        if (box.current && text.current) fitName(box.current, text.current);
+        if (box.current && text.current) scheduleFit(box.current, text.current);
     });
 
     useLayoutEffect(() => {
         const outer = box.current;
         const inner = text.current;
         if (!outer || !inner) return;
-        const refit = () => fitName(outer, inner);
+        const refit = () => scheduleFit(outer, inner);
         // Web fonts change the width after the first paint; hidden boxes (landing deck) fit on show.
         document.fonts?.addEventListener('loadingdone', refit);
         const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(refit);

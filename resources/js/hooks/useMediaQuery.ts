@@ -1,19 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
-/** `window.matchMedia(query).matches`, live. false where matchMedia does not exist (jsdom). */
+const supported = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function';
+
+/**
+ * `window.matchMedia(query).matches`, live. false on the server and where matchMedia does not exist
+ * (jsdom). The server value is used while hydrating, so SSR pages (CR-011) do not mismatch; React
+ * re-renders with the real value right after.
+ */
 export function useMediaQuery(query: string): boolean {
-    const get = () =>
-        typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches;
-    const [matches, setMatches] = useState(get);
+    const subscribe = useCallback(
+        (onChange: () => void) => {
+            if (!supported()) return () => {};
+            const list = window.matchMedia(query);
+            list.addEventListener('change', onChange);
+            return () => list.removeEventListener('change', onChange);
+        },
+        [query],
+    );
 
-    useEffect(() => {
-        if (typeof window.matchMedia !== 'function') return;
-        const list = window.matchMedia(query);
-        const update = () => setMatches(list.matches);
-        update();
-        list.addEventListener('change', update);
-        return () => list.removeEventListener('change', update);
-    }, [query]);
-
-    return matches;
+    return useSyncExternalStore(
+        subscribe,
+        () => supported() && window.matchMedia(query).matches,
+        () => false,
+    );
 }

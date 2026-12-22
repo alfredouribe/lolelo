@@ -13,8 +13,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * UI language. Signed in: the user's locale. Guests: `es` (BR-001-2), except on the landing (CR-007),
- * where the selector cookie wins and otherwise the browser's Accept-Language decides (Spanish → es,
- * anything else → en). Runs before HandleInertiaRequests.
+ * where `?lang=es|en` wins (CR-011, the URLs behind hreflang; the cookie is left alone), then the selector
+ * cookie, then the browser's Accept-Language (Spanish → es, anything else → en). Runs before
+ * HandleInertiaRequests.
  */
 final class SetLocale
 {
@@ -45,10 +46,11 @@ final class SetLocale
         return $response;
     }
 
-    /** Selector cookie, else Accept-Language. `en` comes first so no match (or no header) means English. */
+    /** ?lang, else the selector cookie, else Accept-Language. `en` comes first so no match (or no header) means English. */
     public static function forVisitor(Request $request): Locale
     {
-        $chosen = Locale::tryFrom((string) $request->cookie(self::COOKIE));
+        $chosen = Locale::tryFrom((string) $request->query('lang'))
+            ?? Locale::tryFrom((string) $request->cookie(self::COOKIE));
 
         return $chosen ?? Locale::from($request->getPreferredLanguage([Locale::En->value, Locale::Es->value]) ?? Locale::En->value);
     }

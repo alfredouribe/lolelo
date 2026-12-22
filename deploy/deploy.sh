@@ -35,5 +35,7 @@ $PHP artisan optimize
 
 echo "==> workers"
 $PHP artisan queue:restart
+# CR-011: Supervisor restarts the SSR process with the new bundle (bootstrap/ssr).
+$PHP artisan inertia:stop-ssr || true
 
 echo "==> done: $(git log --oneline -1)"

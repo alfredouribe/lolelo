@@ -11,26 +11,23 @@
         <link rel="manifest" href="/site.webmanifest">
         <meta name="theme-color" content="#0D0D14">
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
-
-        @if (request()->routeIs('home'))
-            {{-- AC-006-09: server-side, crawlers and link previews do not run JS. --}}
-            <meta name="description" content="{{ __('landing.meta_description') }}">
-            <meta property="og:type" content="website">
-            <meta property="og:site_name" content="{{ config('app.name') }}">
-            <meta property="og:title" content="{{ config('app.name') }} — {{ __('landing.meta_title') }}">
-            <meta property="og:description" content="{{ __('landing.meta_description') }}">
-            <meta property="og:url" content="{{ url('/') }}">
-            <meta property="og:image" content="{{ asset('og.png') }}">
-            <meta property="og:image:width" content="1200">
-            <meta property="og:image:height" content="630">
-            <meta name="twitter:card" content="summary_large_image">
-        @endif
-
         @routes
         @viteReactRefresh
         @vite(['resources/js/app.tsx'])
+        {{-- SSR pages (CR-011) bring their own <title> here; the one below is only for client-rendered pages. --}}
         @inertiaHead
+        @empty($__inertiaSsrResponse)
+            <title inertia>{{ match (true) {
+                request()->routeIs('home') => __('landing.meta_title').' · '.config('app.name'),
+                request()->routeIs('legal.terms') => __('landing.legal_title_terms').' · '.config('app.name'),
+                request()->routeIs('legal.privacy') => __('landing.legal_title_privacy').' · '.config('app.name'),
+                default => config('app.name', 'Laravel'),
+            } }}</title>
+        @endempty
+
+        @if (request()->routeIs('home', 'legal.terms', 'legal.privacy'))
+            @include('partials.seo')
+        @endif
     </head>
     <body class="font-sans antialiased bg-ink-950">
         @inertia

@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import type { WidgetConfigData } from '@/types/generated';
 
 import { formatWinrate, streakLong, streakShort } from './labels';
-import { fitName, NAME_FONT, nameFont, orderedFields, rootStyle, SCALE, withAlpha } from './styles';
+import { fitName, NAME_FONT, nameFont, orderedFields, rootStyle, SCALE, scheduleFit, withAlpha } from './styles';
 
 const config: WidgetConfigData = {
     visibleFields: ['lp', 'emblem', 'rank'],
@@ -87,6 +87,26 @@ describe('name fit (AC-004-18, AC-004-27, CR-009)', () => {
         // 0.65 / 1.5 ≈ 0.433 of the scaled size = 0.65 of the template size.
         expect(box.scrollWidth).toBeLessThanOrEqual(130);
         expect(text.style.fontSize).toBe(nameFont(0.433));
+    });
+
+    it('batches every queued name into one frame (CR-011)', () => {
+        const frames: FrameRequestCallback[] = [];
+        const raf = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => frames.push(cb));
+        const a = boxes(181, 200);
+        const b = boxes(100, 400);
+        document.body.append(a.box, b.box);
+
+        scheduleFit(a.box, a.text);
+        scheduleFit(b.box, b.text);
+        expect(frames).toHaveLength(1);
+        expect(a.text.style.fontSize).toBe('');
+
+        frames[0]!(0);
+        expect(a.text.style.fontSize).toBe(nameFont(0.9));
+        expect(b.text.style.fontSize).toBe(nameFont(0.65));
+        raf.mockRestore();
+        a.box.remove();
+        b.box.remove();
     });
 
     it('skips hidden boxes', () => {

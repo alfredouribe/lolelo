@@ -31,3 +31,6 @@ Thumbs.db
 /test-results
 /playwright-report
 /blob-report
+
+# CR-011: SSR bundle (vite build --ssr)
+/bootstrap/ssr

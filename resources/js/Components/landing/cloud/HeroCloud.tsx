@@ -1,7 +1,7 @@
 import '@fontsource/instrument-serif/latin-400-italic.css';
 
 import { Link, usePage } from '@inertiajs/react';
-import { type CSSProperties, Fragment, type ReactNode, useCallback, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, Fragment, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -26,6 +26,37 @@ type ViewTransitionDocument = Document & {
     startViewTransition?: (update: () => void) => { finished: Promise<void> };
 };
 
+type IdleWindow = Window & {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    cancelIdleCallback?: (id: number) => void;
+};
+
+/**
+ * CR-011: true once the page has loaded and the browser is idle (at most 1.5 s later). The cloud
+ * mounts then, so its ~30 live widgets, images and fonts do not compete with the headline (LCP).
+ */
+function useAfterLoad(): boolean {
+    const [ready, setReady] = useState(false);
+
+    useEffect(() => {
+        const w = window as IdleWindow;
+        let idle = 0;
+        const start = () => {
+            if (w.requestIdleCallback) idle = w.requestIdleCallback(() => setReady(true), { timeout: 1500 });
+            else idle = window.setTimeout(() => setReady(true), 200);
+        };
+        if (document.readyState === 'complete') start();
+        else window.addEventListener('load', start, { once: true });
+        return () => {
+            window.removeEventListener('load', start);
+            if (w.cancelIdleCallback) w.cancelIdleCallback(idle);
+            else window.clearTimeout(idle);
+        };
+    }, []);
+
+    return ready;
+}
+
 /**
  * Landing hero (CR-003): full-screen dark scene, 220 vh tall so scrolling spins the cloud while the
  * scene stays sticky. Headline and CTA sit above the cloud (z 200), the cloud never covers them.
@@ -42,6 +73,7 @@ export default function HeroCloud({ header, templates, sample, onTry }: Props) {
         [templates, sample, locale, mobile],
     );
     const [active, setActive] = useState<DeckCard | null>(null);
+    const cloudReady = useAfterLoad();
     const activeTile = useRef<HTMLElement | null>(null);
 
     const transition = useCallback(
@@ -106,7 +138,7 @@ export default function HeroCloud({ header, templates, sample, onTry }: Props) {
 
                         <h1
                             id="hero-title"
-                            className="pointer-events-auto font-['Inter',ui-sans-serif,system-ui,sans-serif] text-5xl leading-[1.05] font-medium tracking-[-0.04em] text-white [text-shadow:0_2px_24px_#0d0d14] md:text-7xl"
+                            className="pointer-events-auto font-['Inter_UI',ui-sans-serif,system-ui,sans-serif] text-5xl leading-[1.05] font-medium tracking-[-0.04em] text-white [text-shadow:0_2px_24px_#0d0d14] md:text-7xl"
                         >
                             <span className="block">{line1.map(word)}</span>
                             <span className="block">
@@ -170,16 +202,21 @@ export default function HeroCloud({ header, templates, sample, onTry }: Props) {
                     </div>
                 </div>
 
-                <CardCloud
-                    cards={cards}
-                    tileWidth={mobile ? 96 : 132}
-                    paused={active !== null}
-                    reducedMotion={reducedMotion}
-                    label={(card) =>
-                        t('landing.cloudCardLabel', { template: card.template.name, rank: card.variables.rank_label })
-                    }
-                    onOpen={open}
-                />
+                {cloudReady && (
+                    <CardCloud
+                        cards={cards}
+                        tileWidth={mobile ? 96 : 132}
+                        paused={active !== null}
+                        reducedMotion={reducedMotion}
+                        label={(card) =>
+                            t('landing.cloudCardLabel', {
+                                template: card.template.name,
+                                rank: card.variables.rank_label,
+                            })
+                        }
+                        onOpen={open}
+                    />
+                )}
 
                 <div
                     className="hero-fade pointer-events-none absolute inset-x-0 bottom-6 z-[200] flex justify-center px-6"

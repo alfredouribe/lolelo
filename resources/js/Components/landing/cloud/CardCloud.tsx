@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { DeckCard } from './deck';
 import { type Motion, ORBIT, addScroll, introAt, makeNodes, pose, radiiFor, step, transformOf } from './orbit';
@@ -19,6 +19,33 @@ type Props = {
 
 const FRAME_MS = 1000 / 60;
 
+/** Live previews mounted per idle slot (CR-011): a whole deck at once was one 200–300 ms task on phones. */
+const PER_SLOT = 2;
+
+type IdleWindow = Window & {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    cancelIdleCallback?: (id: number) => void;
+};
+
+/** 0 → total, PER_SLOT at a time, each step in its own idle callback so no step blocks input. */
+function useProgressive(total: number): number {
+    const [count, setCount] = useState(0);
+
+    useEffect(() => {
+        if (count >= total) return;
+        const w = window as IdleWindow;
+        const next = () => setCount((c) => Math.min(total, c + PER_SLOT));
+        if (w.requestIdleCallback) {
+            const id = w.requestIdleCallback(next, { timeout: 500 });
+            return () => w.cancelIdleCallback?.(id);
+        }
+        const id = window.setTimeout(next, 16);
+        return () => window.clearTimeout(id);
+    }, [count, total]);
+
+    return count;
+}
+
 /**
  * The orbiting cloud (CR-003, AC-006-13/14/17). One rAF loop writes transform/opacity/z-index straight
  * to each <button>: no React state per frame. The loop stops while the scene is off screen.
@@ -27,6 +54,7 @@ export default function CardCloud({ cards, tileWidth, paused, reducedMotion, lab
     const root = useRef<HTMLUListElement>(null);
     const buttons = useRef<(HTMLButtonElement | null)[]>([]);
     const nodes = useMemo(() => makeNodes(cards.length), [cards.length]);
+    const mounted = useProgressive(cards.length);
     const hovered = useRef<number | null>(null);
     const pausedRef = useRef(paused);
     pausedRef.current = paused;
@@ -119,10 +147,9 @@ export default function CardCloud({ cards, tileWidth, paused, reducedMotion, lab
                             }}
                             type="button"
                             data-card={card.id}
-                            aria-label={label(card)}
                             aria-hidden={inTabOrder ? undefined : true}
                             tabIndex={inTabOrder ? 0 : -1}
-                            onClick={(e) => onOpen(card, e.currentTarget.firstElementChild as HTMLElement)}
+                            onClick={(e) => onOpen(card, e.currentTarget.lastElementChild as HTMLElement)}
                             onPointerEnter={() => (hovered.current = i)}
                             onPointerLeave={() => (hovered.current = null)}
                             onFocus={() => (hovered.current = i)}
@@ -130,8 +157,17 @@ export default function CardCloud({ cards, tileWidth, paused, reducedMotion, lab
                             className="group focus-visible:outline-brand-400 absolute top-1/2 left-1/2 cursor-pointer rounded-[6px] opacity-0 will-change-transform focus-visible:outline-2 focus-visible:outline-offset-2"
                             style={{ width: tileWidth }}
                         >
-                            <span className="bg-ink-900 ring-ink-800/70 block overflow-hidden rounded-[6px] shadow-lg ring-1 transition-shadow group-hover:ring-white/40">
-                                <TemplateStage card={card} width={tileWidth} height={tileHeight} />
+                            {/* CR-011: the name is this text; the live preview inside is decorative. */}
+                            <span className="sr-only">{label(card)}</span>
+                            <span
+                                aria-hidden="true"
+                                className="bg-ink-900 ring-ink-800/70 block overflow-hidden rounded-[6px] shadow-lg ring-1 transition-shadow group-hover:ring-white/40"
+                            >
+                                {i < mounted ? (
+                                    <TemplateStage card={card} width={tileWidth} height={tileHeight} />
+                                ) : (
+                                    <span className="block" style={{ height: tileHeight }} />
+                                )}
                             </span>
                         </button>
                     </li>

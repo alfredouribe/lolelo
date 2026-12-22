@@ -243,7 +243,6 @@ const en: Messages = {
     'landing.faq3A':
         'No. :app is not endorsed by Riot Games; it uses Riot Games’ public API under its developer policies.',
     'legalPage.updated': 'Last updated: :date',
-    'legalPage.draft': 'Provisional text, pending legal review.',
     'dashboard.draftTitle': 'Pick up where you left off',
     'dashboard.draftBody': 'You tried :riotId on the home page. Create its widget?',
     'dashboard.draftContinue': 'Continue',

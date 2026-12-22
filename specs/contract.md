@@ -1,4 +1,4 @@
-# Contrato — Fases 1–2 (v0.8.0)
+# Contrato — Fases 1–2 (v0.9.0)
 
 > **Fuente de verdad ejecutable:** DTOs en [`app/Data/`](../app/Data/) y enums en [`app/Data/Enums/`](../app/Data/Enums/). Tipos TS generados en [`resources/js/types/generated.ts`](../resources/js/types/generated.ts).
 > Este documento describe rutas, qué DTO usa cada una, reglas de validación, errores y rate limits. Si hay discrepancia entre este documento y un DTO, **gana el DTO** y se abre un CR para alinear el documento.
@@ -31,11 +31,14 @@ Además Ziggy (`ziggy`) y `errors` (bag estándar de Inertia), que no son DTOs.
 
 | Método | URI | Nombre | Auth | Página / Respuesta | Request DTO | Feature |
 |---|---|---|---|---|---|---|
-| GET | `/` | `home` | — | Inertia `Landing` ← `LandingPageData` | — | 006 |
+| GET | `/` | `home` | — | Inertia `Landing` ← `LandingPageData`. Query opcional `?lang=es\|en`: fuerza ese idioma para la petición, por encima de la cookie, sin cambiarla (CR-011) | — | 006 |
 | POST | `/try/preview` | `try.preview` | — | JSON `TryPreviewResponseData` | `TryPreviewRequestData` | 006 |
 | POST | `/locale` | `locale.update` | guest | 302 → `home` + cookie `locale` (1 año); 422 si el locale no es válido | `UpdateLocaleData` `{ locale: Locale }` | 006 (CR-007) |
 | GET | `/legal/terms` | `legal.terms` | — | Inertia `Legal/Terms` (sin props propias) | — | 006 |
 | GET | `/legal/privacy` | `legal.privacy` | — | Inertia `Legal/Privacy` (sin props propias) | — | 006 |
+| GET | `/robots.txt` | `seo.robots` | — | `text/plain`: permite lo público (también rastreadores de IA), excluye `/dashboard`, `/widgets`, `/profile`, `/auth`; enlaza el sitemap | — | 006 (CR-011) |
+| GET | `/sitemap.xml` | `seo.sitemap` | — | `application/xml`: `home` en es/en con `hreflang` y las páginas legales | — | 006 (CR-011) |
+| GET | `/llms.txt` | `seo.llms` | — | `text/plain` (Markdown, formato llmstxt.org): qué es el producto, cómo se usa, preguntas frecuentes y enlaces | — | 006 (CR-011) |
 | GET | `/auth/google/redirect` | `auth.google.redirect` | guest | 302 → Google | — | 001 |
 | GET | `/auth/google/callback` | `auth.google.callback` | guest | 302 → `dashboard` (o `intended`) | — | 001 |
 | POST | `/logout` | `logout` | ✔ | 302 → `home` | — | 001 |

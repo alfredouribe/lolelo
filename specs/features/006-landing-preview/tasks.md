@@ -1,7 +1,7 @@
 # 006 — Tareas
 
 ## [SHARED]
-- [ ] Copy de la landing, nombre del producto, textos legales y aviso Riot exacto. *(producto)* — Q-006-2, AC-006-10/11 — hay borradores (ver notas).
+- [x] Copy de la landing, nombre del producto, textos legales y aviso Riot exacto. *(producto)* — Q-006-2, AC-006-10/11 — nombre ShowmElo (CR-010); textos legales completos (CR-011, sin revisión de abogado).
 - [x] Stubs `home` (`LandingFixtures::page()`) y `try.preview` (`LandingFixtures::tryPreview()`, `?fail=404|429|503`). *(orquestador, Fase 0)*
 
 ## [BE]
@@ -19,7 +19,7 @@
 - [x] `TryItResult` con cambio de template local. — AC-006-03
 - [x] `tryDraft` + "Continuar donde quedaste" en dashboard. — AC-006-07
 - [x] Páginas `Legal/Terms`, `Legal/Privacy`. — AC-006-10
-- [ ] SEO/OG + revisión Lighthouse. — AC-006-09 — SEO/OG hechos; Performance móvil 82 con compresión (objetivo 90, ver notas).
+- [x] SEO/OG + revisión Lighthouse. — AC-006-09 — CR-011: móvil Performance 89–91, Accessibility/Best Practices/SEO 100 (ver notas).
 - [x] Playwright (stub) del flujo de prueba.
 - [x] Hero con nube orbital: `cloud/orbit.ts` (matemática pura), `deck.ts`, `CardCloud`, `CloudPreviewDialog`, `HeroCloud`; `Shell` con slot `hero`; `TryItForm` con template controlado. — CR-003, AC-006-01/13–17
 - [x] Tests de la nube (Vitest: órbita, mazo, modal → formulario; Playwright: tarjeta → modal → Escape → probar). — CR-003
@@ -34,3 +34,10 @@
 - **Lighthouse móvil (home):** Accessibility 96, SEO 100, Best Practices 100. Performance **63 sin compresión** (`php artisan serve`) y **82 con gzip** (proxy local); LCP 4,4 s porque la página se pinta en el cliente (153 KB gz de React + Inertia). Para ≥ 90: compresión en el servidor de producción (obligatoria) **e Inertia SSR** (decisión de infraestructura pendiente).
 - **CR-003 (2026-12-21):** sin dependencias JS nuevas (chunk `Landing` 8,7 KB gz); solo `@fontsource/instrument-serif` (latin 400 italic). Velocidades medidas en Chromium: ~16 px/300 ms en reposo, ~220 px/300 ms durante el scroll, de vuelta a la base en < 1,2 s. Respecto al prompt se ajustaron `damping` 0.92 → 0.9 y el suavizado 0.1 → 0.2 para cumplir "< 1 s". Lighthouse **pendiente de volver a medir** (no hay Lighthouse local).
 - `app.tsx`: el glob de páginas excluye `__tests__` (antes se empaquetaban los tests y Vitest en chunks muertos).
+
+## Notas CR-011 (2026-12-21)
+- **SSR:** `App\Inertia\PublicPagesSsrGateway` solo manda a SSR `home`, `legal.terms` y `legal.privacy` (conexión 0,5 s, total 2 s); si falla, la página se pinta en el cliente. Bundle `bootstrap/ssr` (`npm run build`), proceso `inertia:start-ssr` bajo Supervisor (`deploy/supervisor/lolelo-ssr.conf`). En tests está apagado (`phpunit.xml`).
+- **Hidratación:** `useMediaQuery` usa `useSyncExternalStore` (en el servidor es `false`); `useNearViewport` arranca en `false`.
+- **Rendimiento:** la nube se monta tras `load` + `requestIdleCallback` (respaldo 1,5 s) y de 2 en 2 vistas previas; las miniaturas del selector de plantillas se montan al acercarse al viewport; `content-visibility: auto` bajo el hero; el título del hero usa Inter (latin 400, `swap`, precargada) en vez de las fuentes de los widgets (`block`); `fitName` agrupa lecturas y escrituras en un solo `requestAnimationFrame`.
+- **Lighthouse 12.8 móvil, con gzip (proxy local sobre `artisan serve`, TTFB ~545 ms):** `home` es Performance 89–91 (FCP 2,4 s, LCP 2,8 s, TBT 70–170 ms), en 92, `/legal/privacy` 98; escritorio 99. Accessibility, Best Practices y SEO 100 en todas. En producción (nginx, HTTP/2) debería quedar igual o mejor.
+- **Textos de los JSON-LD FAQ:** `lang/{es,en}/landing.php` (`faq`) debe ser idéntico a `resources/js/i18n` (lo verifica `tests/Feature/Seo/SeoTest.php`).

@@ -60,3 +60,11 @@ Paleta oficial: Obsidian `#0D0D14`, Graphite `#17171F`, Violet `#9B5DFF`, Lavend
 Graphite) y `brand-*` (500 = Violet, 300 = Lavender); los demás tonos son derivados. La interfaz no usa
 `amber-*` ni `neutral-*`. Botones: `bg-brand-500` + `text-ink-950` (4.98:1); el blanco sobre Violet no pasa AA.
 Las plantillas de widget conservan sus propios colores: son del producto, no de la marca.
+
+## D-18 — Inertia SSR solo en páginas públicas (✅ 2026-12-21, CR-011)
+`home`, `legal.terms` y `legal.privacy` se renderizan en el servidor (Node, `php artisan inertia:start-ssr`,
+puerto local 13714, bajo Supervisor) para que el título del hero pinte sin esperar al JS y los buscadores
+reciban HTML. `App\Inertia\PublicPagesSsrGateway` decide por nombre de ruta y corta en 0,5 s de conexión /
+2 s en total: si el proceso no está, la página se pinta en el cliente como antes. El panel y el editor no usan
+SSR (dependen de `window`, no los indexa nadie). Alternativas descartadas: HTML del hero duplicado en Blade
+(se desincroniza) y SSR en todo el sitio (más superficie y riesgo sin beneficio).

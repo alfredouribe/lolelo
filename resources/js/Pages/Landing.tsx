@@ -55,7 +55,9 @@ export default function Landing({ platforms, defaultPlatform, templates, sampleV
             )}
         >
             <Head title={t('landing.metaTitle')} />
-            <div className="flex flex-col gap-16">
+            {/* CR-011: everything here sits below the 220 vh hero; skip its style and paint (14 live
+                template previews) until the visitor gets close. */}
+            <div className="flex flex-col gap-16 [contain-intrinsic-size:auto_2600px] [content-visibility:auto]">
                 <section
                     id="try"
                     aria-labelledby="try-title"
