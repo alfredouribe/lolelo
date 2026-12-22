@@ -134,6 +134,7 @@ const es = {
     'obs.step1': 'En OBS, añade una fuente «Navegador» (Browser Source).',
     'obs.step2': 'Pega la URL y usa :width × :height px.',
     'obs.step3': 'Deja desactivado «Apagar la fuente cuando no esté visible».',
+    'obs.brand': 'De vez en cuando el widget gira unos segundos y muestra «:app · :host».',
     'obs.private': 'Quien tenga esta URL puede ver el widget; no la compartas en el chat.',
     'obs.regenerate': 'Regenerar URL',
     'obs.regenerating': 'Regenerando…',

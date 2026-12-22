@@ -20,6 +20,7 @@ const base = {
     },
     pollIntervalSeconds: 5,
     serverTime: '2026-11-15T18:30:00Z',
+    brand: { name: 'lolelo', host: 'lolelo.gg', everySeconds: 300, showSeconds: 3 },
     customHtml: null,
     customCss: null,
     customHash: null,

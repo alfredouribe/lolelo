@@ -31,6 +31,7 @@ La URL que el streamer pega en OBS/Streamlabs como Browser Source. Debe cargar r
 - **AC-005-12** El bundle `render` pesa < 60 KB gz (objetivo ≤ 20 KB, D-05); CI falla si se excede (size-limit).
 - **AC-005-13** Funciona en el Browser Source de OBS (CEF/Chromium) y Streamlabs; sin APIs que CEF no soporte. Prueba manual documentada + Playwright en Chromium.
 - **AC-005-14** El widget ajusta su tamaño al contenido (sin scrollbars, `overflow: hidden`), alineado según `config.align` dentro del viewport.
+- **AC-005-16** *(CR-008)* Cada `brand.everySeconds` (alineado al reloj; 300 por defecto) el widget da media vuelta, muestra `brand.name · brand.host` durante `brand.showSeconds` (3 por defecto) y regresa. La cara de atrás copia el tamaño, la fuente y los colores del widget (plantillas) o es una pastilla neutra arriba a la izquierda (código, fuera del iframe). No gira si no hay nada en pantalla; con `prefers-reduced-motion` hace un fundido. No se puede apagar. No aparece en la preview del editor ni en la landing.
 - **AC-005-15** Rate limit `render` (30/min por IP+token) → 429 `ErrorData{RATE_LIMITED}`; el cliente lo trata como error de red (backoff).
 
 ## Reglas de negocio

@@ -20,6 +20,7 @@ use App\Data\Enums\WidgetField;
 use App\Data\Enums\WidgetMode;
 use App\Data\Enums\WidgetSize;
 use App\Data\Enums\WidgetStatus;
+use App\Data\Render\RenderBrandData;
 use App\Data\Render\WidgetRenderData;
 use App\Data\Widgets\DashboardPageData;
 use App\Data\Widgets\WidgetDetailData;
@@ -249,6 +250,7 @@ final class WidgetFixtures
                 default => 45,
             },
             serverTime: SharedFixtures::NOW,
+            brand: RenderBrandData::fromConfig(),
         );
     }
 

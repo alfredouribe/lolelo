@@ -1,4 +1,4 @@
-# Contrato — Fases 1–2 (v0.6.0)
+# Contrato — Fases 1–2 (v0.7.0)
 
 > **Fuente de verdad ejecutable:** DTOs en [`app/Data/`](../app/Data/) y enums en [`app/Data/Enums/`](../app/Data/Enums/). Tipos TS generados en [`resources/js/types/generated.ts`](../resources/js/types/generated.ts).
 > Este documento describe rutas, qué DTO usa cada una, reglas de validación, errores y rate limits. Si hay discrepancia entre este documento y un DTO, **gana el DTO** y se abre un CR para alinear el documento.
@@ -188,6 +188,7 @@ Token inexistente → 404 (HTML mínimo transparente en `show`, `ErrorData{code:
 | customHtml | string\|null | Solo widgets custom (CR-004): body ya renderizado y re-sanitizado (009). Null si `pending`/`disabled` |
 | customCss | string\|null | Solo widgets custom y solo en `render.show` (en `render.data` siempre null) |
 | customHash | string\|null | sha1 de `customHtml`; el cliente solo reemplaza el iframe si cambió |
+| brand | `RenderBrandData` | CR-008: `{ name: string, host: string, everySeconds: int, showSeconds: int }` — `APP_NAME`, host de `APP_URL` sin esquema ni `www.`, y el ritmo de la firma (`RENDER_BRAND_EVERY` 300, `RENDER_BRAND_SHOW` 3) |
 
 Widget custom: `templateSlug = null` y `templateVersion = code_revision` (cambia al guardar código → el Browser Source se recarga, como en 005).
 

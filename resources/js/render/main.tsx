@@ -10,6 +10,7 @@ import { render } from 'preact';
 
 import type { WidgetRenderData, WidgetVariablesData } from '@/types/generated';
 
+import { startBrandFlip } from './brand';
 import { CustomFrames } from './custom/frames';
 import { startPoller } from './poller';
 import { CHECKER_BACKGROUND, type CustomPaint, dataUrl, visibleCustom, visibleVariables } from './view';
@@ -50,6 +51,17 @@ if (root && payload?.textContent) {
     }
 
     paint();
+
+    // CR-008: every few minutes the widget turns and shows the site name and host.
+    startBrandFlip({
+        root,
+        brand: data.brand,
+        custom: isCustom,
+        config: () => (isCustom ? null : data.config),
+        visible: () => (frames ? frames.shownHash !== null : root.firstElementChild !== null),
+        reducedMotion:
+            typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    });
 
     startPoller({
         url: dataUrl(window.location),

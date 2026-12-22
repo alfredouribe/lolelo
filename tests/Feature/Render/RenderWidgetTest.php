@@ -263,3 +263,30 @@ it('hides other users widgets from token regeneration', function (): void {
         ->post("/widgets/{$this->widget->id}/token")
         ->assertNotFound();
 });
+
+// ------------------------------------------------------------------ brand flip (CR-008)
+
+it('sends the site signature in render.show and render.data (CR-008)', function (): void {
+    config(['app.name' => 'lolelo', 'app.url' => 'https://www.lolelo.gg', 'render.brand.every' => 300, 'render.brand.show' => 3]);
+    $expected = ['name' => 'lolelo', 'host' => 'lolelo.gg', 'everySeconds' => 300, 'showSeconds' => 3];
+
+    expect(embeddedPayload($this->get(renderUrl($this->widget->public_token)))['brand'])->toBe($expected);
+    $this->getJson(renderUrl($this->widget->public_token, '/data'))->assertJsonPath('brand', $expected);
+});
+
+it('takes the brand timing from config, with floors (CR-008)', function (array $brand, int $every, int $show): void {
+    config(['render.brand' => $brand]);
+
+    $this->getJson(renderUrl($this->widget->public_token, '/data'))
+        ->assertJsonPath('brand.everySeconds', $every)
+        ->assertJsonPath('brand.showSeconds', $show);
+})->with([
+    'local test values' => [['every' => 30, 'show' => 10], 30, 10],
+    'too small' => [['every' => 1, 'show' => 0], 10, 1],
+]);
+
+it('keeps the host when APP_URL has a port and no www (CR-008)', function (): void {
+    config(['app.url' => 'http://127.0.0.1:8000']);
+
+    $this->getJson(renderUrl($this->widget->public_token, '/data'))->assertJsonPath('brand.host', '127.0.0.1');
+});

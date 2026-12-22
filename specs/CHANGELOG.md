@@ -2,6 +2,14 @@
 
 Formato: [SemVer](https://semver.org/lang/es/). Ver regla C-CON-5 en la constitución.
 
+## [0.7.0] — 2026-12-21 — ✅ APROBADO ([CR-008](change-requests/CR-008-overlay-brand-flip.md))
+
+Firma en el overlay: el widget gira de vez en cuando y muestra el nombre y el host del sitio. Cambio *minor*: campo nuevo.
+
+### Añadido
+- `WidgetRenderData.brand: RenderBrandData { name, host, everySeconds, showSeconds }` en `render.show` y `render.data`.
+- 005: AC-005-16. 004: aviso `obs.brand` en el panel de OBS.
+
 ## [0.6.0] — 2026-12-21 — ✅ APROBADO ([CR-007](change-requests/CR-007-browser-language.md))
 
 La landing sale en el idioma del navegador (es / en) y tiene un selector de idioma. Cambio *minor*: ruta nueva.
