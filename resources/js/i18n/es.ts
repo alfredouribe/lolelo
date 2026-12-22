@@ -102,6 +102,7 @@ const es = {
     'editor.color.win': 'Victorias',
     'editor.color.loss': 'Derrotas',
     'editor.font': 'Fuente',
+    'brand.slogan': 'Your rank. Your style.',
     'editor.size': 'Tamaño',
     'editor.size.sm': 'Chico',
     'editor.size.md': 'Mediano',

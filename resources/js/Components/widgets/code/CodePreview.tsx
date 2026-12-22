@@ -26,7 +26,7 @@ type Props = {
     disabled?: boolean;
 };
 
-const select = 'rounded-md border border-neutral-700 bg-neutral-900 px-2 py-1 text-xs text-neutral-200';
+const select = 'rounded-md border border-ink-700 bg-ink-900 px-2 py-1 text-xs text-ink-200';
 
 /**
  * Preview of the custom code (AC-007-07/08): the same sandboxed iframe document as OBS
@@ -74,20 +74,20 @@ export default function CodePreview({
     return (
         <section className="flex flex-col gap-3" data-testid="code-preview">
             <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="flex items-center gap-2 text-sm font-medium text-neutral-300">
+                <h3 className="text-ink-300 flex items-center gap-2 text-sm font-medium">
                     {t('code.preview.title')}
                     {preview.outdated && (
                         <span
-                            className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300"
+                            className="bg-brand-500/15 text-brand-300 rounded px-1.5 py-0.5 text-[10px] font-semibold"
                             data-testid="preview-outdated"
                         >
                             {t('code.preview.outdated')}
                         </span>
                     )}
-                    {preview.loading && <span className="text-xs text-neutral-500">{t('code.preview.loading')}</span>}
+                    {preview.loading && <span className="text-ink-500 text-xs">{t('code.preview.loading')}</span>}
                 </h3>
                 <div className="flex flex-wrap items-center gap-2">
-                    <label htmlFor={ids.source} className="text-xs text-neutral-400">
+                    <label htmlFor={ids.source} className="text-ink-400 text-xs">
                         {t('code.preview.source')}
                     </label>
                     <select
@@ -113,7 +113,7 @@ export default function CodePreview({
                             </option>
                         ))}
                     </select>
-                    <label htmlFor={ids.size} className="text-xs text-neutral-400">
+                    <label htmlFor={ids.size} className="text-ink-400 text-xs">
                         {t('code.preview.size')}
                     </label>
                     <select id={ids.size} className={select} value={preset} onChange={(e) => setPreset(e.target.value)}>
@@ -138,7 +138,7 @@ export default function CodePreview({
                                 }
                                 className={`${select} w-20`}
                             />
-                            <span className="text-xs text-neutral-500">×</span>
+                            <span className="text-ink-500 text-xs">×</span>
                             <input
                                 id={ids.height}
                                 type="number"
@@ -156,7 +156,7 @@ export default function CodePreview({
                 </div>
             </div>
 
-            <div ref={box} className="w-full overflow-hidden rounded-xl border border-neutral-800">
+            <div ref={box} className="border-ink-800 w-full overflow-hidden rounded-xl border">
                 <div style={{ height: size.height * scale, background: CHECKER_BACKGROUND }} className="relative">
                     {srcdoc !== null ? (
                         <iframe
@@ -175,7 +175,7 @@ export default function CodePreview({
                             }}
                         />
                     ) : (
-                        <p className="absolute inset-0 flex items-center justify-center p-4 text-center text-xs text-neutral-700">
+                        <p className="text-ink-700 absolute inset-0 flex items-center justify-center p-4 text-center text-xs">
                             {t('code.preview.empty')}
                         </p>
                     )}
@@ -183,7 +183,7 @@ export default function CodePreview({
             </div>
 
             {notice && (
-                <p role="status" className="text-xs text-amber-300">
+                <p role="status" className="text-brand-300 text-xs">
                     {notice}
                 </p>
             )}

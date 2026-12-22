@@ -21,10 +21,10 @@ export default function Placeholder() {
                 <h1 className="mb-2 text-lg font-bold">
                     Página pendiente: <code>{page.component}</code>
                 </h1>
-                <p className="mb-4 text-neutral-400">
+                <p className="text-ink-400 mb-4">
                     Crea <code>resources/js/Pages/{page.component}.tsx</code> para reemplazar este marcador.
                 </p>
-                <pre className="overflow-x-auto rounded bg-neutral-900 p-4">{JSON.stringify(props, null, 2)}</pre>
+                <pre className="bg-ink-900 overflow-x-auto rounded p-4">{JSON.stringify(props, null, 2)}</pre>
             </div>
         </Shell>
     );

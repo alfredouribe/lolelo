@@ -53,3 +53,10 @@ Textos de UI en `resources/js/i18n/{es,en}.ts` (clave → string) con un helper 
 
 ## D-16 — Redis vía `predis` (✅ 2026-11-16, Fase 0)
 El PHP de Laragon no trae la extensión `phpredis`; usamos `predis/predis ^3.5` (misma versión que Prixma) con `REDIS_CLIENT=predis`. Producción puede cambiar a `phpredis` solo con la variable de entorno. Redis es caché + colas + locks (`ShouldBeUnique`) según C-PERF-3; en local hay que arrancarlo desde Laragon (Menú → Redis).
+
+## D-17 — Paleta ShowmElo como tokens propios (✅ 2026-12-21, CR-010)
+Paleta oficial: Obsidian `#0D0D14`, Graphite `#17171F`, Violet `#9B5DFF`, Lavender `#C9B5FF`, White. En
+`resources/css/app.css` (`@theme`) viven como escalas `ink-*` (neutros con tinte, 950 = Obsidian, 900 =
+Graphite) y `brand-*` (500 = Violet, 300 = Lavender); los demás tonos son derivados. La interfaz no usa
+`amber-*` ni `neutral-*`. Botones: `bg-brand-500` + `text-ink-950` (4.98:1); el blanco sobre Violet no pasa AA.
+Las plantillas de widget conservan sus propios colores: son del producto, no de la marca.

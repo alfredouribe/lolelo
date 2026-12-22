@@ -6,7 +6,7 @@ import type { Platform, Queue, TemplateSlug } from '@/types/generated';
  */
 export type TryDraft = { riotId: string; platform: Platform; queue: Queue; templateSlug: TemplateSlug };
 
-const KEY = 'lolelo.tryDraft';
+const KEY = 'showmelo.tryDraft';
 
 function storage(): Storage | null {
     try {

@@ -27,7 +27,7 @@ export default function Avatar({ name, url, size = 32 }: Props) {
     return (
         <span
             aria-hidden="true"
-            className="inline-flex items-center justify-center rounded-full bg-amber-600 text-xs font-semibold text-white"
+            className="bg-brand-600 inline-flex items-center justify-center rounded-full text-xs font-semibold text-white"
             style={{ width: size, height: size }}
         >
             {initials}

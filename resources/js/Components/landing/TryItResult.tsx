@@ -37,7 +37,7 @@ export default function TryItResult({ result, request, templates }: Props) {
         <section className="try-in flex flex-col gap-5" aria-live="polite" data-testid="try-result">
             <h3 className="text-lg font-semibold">{t('landing.resultTitle')}</h3>
             {config && <WidgetPreview slug={slug} config={config} variables={result.variables} mode="live" />}
-            {result.variables.tier === null && <p className="text-sm text-amber-300">{t('landing.resultUnranked')}</p>}
+            {result.variables.tier === null && <p className="text-brand-300 text-sm">{t('landing.resultUnranked')}</p>}
             <TemplatePicker
                 templates={templates}
                 value={slug}
@@ -49,7 +49,7 @@ export default function TryItResult({ result, request, templates }: Props) {
                     <button
                         type="button"
                         onClick={start}
-                        className="rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-neutral-950 hover:bg-amber-400"
+                        className="bg-brand-500 text-ink-950 hover:bg-brand-400 rounded-lg px-5 py-2.5 text-sm font-semibold"
                     >
                         {t('landing.resultCta')}
                     </button>

@@ -28,10 +28,10 @@ export default function StarterMenu({ starters, hasContent, onPick, disabled = f
         <>
             {variant === 'cards' ? (
                 <div
-                    className="flex flex-col gap-3 rounded-xl border border-dashed border-neutral-700 p-5"
+                    className="border-ink-700 flex flex-col gap-3 rounded-xl border border-dashed p-5"
                     data-testid="starter-cards"
                 >
-                    <p className="text-sm text-neutral-300">{t('code.startersEmpty')}</p>
+                    <p className="text-ink-300 text-sm">{t('code.startersEmpty')}</p>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                         {starters.map((starter) => (
                             <button
@@ -39,7 +39,7 @@ export default function StarterMenu({ starters, hasContent, onPick, disabled = f
                                 type="button"
                                 disabled={disabled}
                                 onClick={() => pick(starter)}
-                                className="rounded-lg border border-neutral-700 px-3 py-2 text-sm hover:border-amber-500 hover:text-amber-300 disabled:opacity-50"
+                                className="border-ink-700 hover:border-brand-500 hover:text-brand-300 rounded-lg border px-3 py-2 text-sm disabled:opacity-50"
                             >
                                 {starter.name}
                             </button>
@@ -47,7 +47,7 @@ export default function StarterMenu({ starters, hasContent, onPick, disabled = f
                     </div>
                 </div>
             ) : (
-                <label className="flex items-center gap-2 text-xs text-neutral-400">
+                <label className="text-ink-400 flex items-center gap-2 text-xs">
                     {t('code.starters')}
                     <select
                         value=""
@@ -56,7 +56,7 @@ export default function StarterMenu({ starters, hasContent, onPick, disabled = f
                             const starter = starters.find((s) => s.slug === e.target.value);
                             if (starter) pick(starter);
                         }}
-                        className="rounded-md border border-neutral-700 bg-neutral-900 px-2 py-1 text-xs text-neutral-200"
+                        className="border-ink-700 bg-ink-900 text-ink-200 rounded-md border px-2 py-1 text-xs"
                         data-testid="starter-select"
                     >
                         <option value="">—</option>

@@ -33,7 +33,7 @@ export default function Landing({ platforms, defaultPlatform, templates, sampleV
     };
 
     const nav = (
-        <nav className="hidden items-center gap-5 text-sm text-neutral-300 md:flex">
+        <nav className="text-ink-300 hidden items-center gap-5 text-sm md:flex">
             <a href="#try" className="hover:text-white">
                 {t('landing.navTry')}
             </a>
@@ -59,13 +59,13 @@ export default function Landing({ platforms, defaultPlatform, templates, sampleV
                 <section
                     id="try"
                     aria-labelledby="try-title"
-                    className="flex scroll-mt-6 flex-col gap-6 rounded-2xl border border-amber-500/30 bg-amber-500/[0.04] p-5 md:p-8"
+                    className="border-brand-500/30 bg-brand-500/[0.04] flex scroll-mt-6 flex-col gap-6 rounded-2xl border p-5 md:p-8"
                 >
                     <div>
                         <h2 id="try-title" className="text-2xl font-bold tracking-tight">
                             {t('landing.tryTitle')}
                         </h2>
-                        <p className="mt-1 text-neutral-400">{t('landing.trySubtitle')}</p>
+                        <p className="text-ink-400 mt-1">{t('landing.trySubtitle')}</p>
                     </div>
                     <TryItForm
                         platforms={platforms}

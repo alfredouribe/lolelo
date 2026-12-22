@@ -103,6 +103,7 @@ const en: Messages = {
     'editor.color.win': 'Wins',
     'editor.color.loss': 'Losses',
     'editor.font': 'Font',
+    'brand.slogan': 'Your rank. Your style.',
     'editor.size': 'Size',
     'editor.size.sm': 'Small',
     'editor.size.md': 'Medium',

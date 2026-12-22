@@ -1,0 +1,22 @@
+{
+    "name": "ShowmElo",
+    "short_name": "ShowmElo",
+    "description": "Your rank. Your style.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0D0D14",
+    "theme_color": "#0D0D14",
+    "icons": [
+        {
+            "src": "/assets/images/png/icono-app.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/assets/images/svg/icono-app.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}

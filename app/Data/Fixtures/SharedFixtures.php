@@ -37,7 +37,7 @@ final class SharedFixtures
     public static function shared(bool $guest = false): SharedPropsData
     {
         return new SharedPropsData(
-            appName: '[NOMBRE_PRODUCTO]',
+            appName: 'ShowmElo',
             locale: Locale::Es,
             auth: new AuthData(user: $guest ? null : self::authUser()),
             flash: new FlashData(success: null, error: null),

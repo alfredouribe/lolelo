@@ -57,6 +57,13 @@ describe('Landing', () => {
         expect(screen.getByText('¿Es oficial de Riot?')).toBeTruthy();
     });
 
+    it('shows the ShowmElo logo in the header and the footer (CR-010)', () => {
+        render(<Landing {...page} />);
+        const home = screen.getAllByRole('link', { name: 'ShowmElo' })[0]!;
+        expect(home.querySelector('img[src$="showmelo-horizontal-color-fondo-oscuro.svg"]')).toBeTruthy();
+        expect(screen.getByText('Your rank. Your style.')).toBeTruthy();
+    });
+
     it('offers the dashboard to signed-in users (AC-006-08)', () => {
         setPageProps(
             sharedProps({

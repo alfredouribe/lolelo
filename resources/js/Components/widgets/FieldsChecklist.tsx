@@ -35,7 +35,7 @@ export default function FieldsChecklist({ all, value, onChange, error }: Props) 
     return (
         <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-medium">{t('editor.fields')}</legend>
-            <p className="text-xs text-neutral-500">{t('editor.fieldsHint')}</p>
+            <p className="text-ink-500 text-xs">{t('editor.fieldsHint')}</p>
             <ul className="flex flex-col gap-1">
                 {ordered.map((field) => {
                     const index = value.indexOf(field);
@@ -43,16 +43,16 @@ export default function FieldsChecklist({ all, value, onChange, error }: Props) 
                     const label = t(`editor.field.${field}`);
 
                     return (
-                        <li key={field} className="flex items-center gap-2 rounded-md px-2 py-1 hover:bg-neutral-900">
+                        <li key={field} className="hover:bg-ink-900 flex items-center gap-2 rounded-md px-2 py-1">
                             <label className="flex flex-1 items-center gap-2 text-sm">
                                 <input
                                     type="checkbox"
                                     checked={checked}
                                     disabled={checked && value.length === 1}
                                     onChange={(e) => toggle(field, e.target.checked)}
-                                    className="accent-amber-500"
+                                    className="accent-brand-500"
                                 />
-                                <span className={checked ? '' : 'text-neutral-500'}>{label}</span>
+                                <span className={checked ? '' : 'text-ink-500'}>{label}</span>
                             </label>
                             {checked && (
                                 <span className="flex gap-1">
@@ -61,7 +61,7 @@ export default function FieldsChecklist({ all, value, onChange, error }: Props) 
                                         onClick={() => move(index, -1)}
                                         disabled={index === 0}
                                         aria-label={t('editor.moveUp', { field: label })}
-                                        className="rounded px-1.5 text-neutral-400 hover:bg-neutral-800 hover:text-white disabled:opacity-30"
+                                        className="text-ink-400 hover:bg-ink-800 rounded px-1.5 hover:text-white disabled:opacity-30"
                                     >
                                         ↑
                                     </button>
@@ -70,7 +70,7 @@ export default function FieldsChecklist({ all, value, onChange, error }: Props) 
                                         onClick={() => move(index, 1)}
                                         disabled={index === value.length - 1}
                                         aria-label={t('editor.moveDown', { field: label })}
-                                        className="rounded px-1.5 text-neutral-400 hover:bg-neutral-800 hover:text-white disabled:opacity-30"
+                                        className="text-ink-400 hover:bg-ink-800 rounded px-1.5 hover:text-white disabled:opacity-30"
                                     >
                                         ↓
                                     </button>

@@ -22,10 +22,8 @@ export default function TemplatePicker({ templates, value, onChange, label }: Pr
                     return (
                         <label
                             key={template.slug}
-                            className={`flex cursor-pointer flex-col gap-2 rounded-xl border p-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-amber-400 ${
-                                selected
-                                    ? 'border-amber-500 bg-amber-500/10'
-                                    : 'border-neutral-800 hover:border-neutral-600'
+                            className={`has-[:focus-visible]:ring-brand-400 flex cursor-pointer flex-col gap-2 rounded-xl border p-3 transition-colors has-[:focus-visible]:ring-2 ${
+                                selected ? 'border-brand-500 bg-brand-500/10' : 'border-ink-800 hover:border-ink-600'
                             }`}
                         >
                             <input
@@ -38,7 +36,7 @@ export default function TemplatePicker({ templates, value, onChange, label }: Pr
                             />
                             <span
                                 aria-hidden="true"
-                                className="pointer-events-none flex h-20 items-center justify-center overflow-hidden rounded-lg bg-neutral-800/70"
+                                className="bg-ink-800/70 pointer-events-none flex h-20 items-center justify-center overflow-hidden rounded-lg"
                             >
                                 <span className="origin-center scale-[0.45]">
                                     <Template
@@ -49,7 +47,7 @@ export default function TemplatePicker({ templates, value, onChange, label }: Pr
                             </span>
                             <span className="text-sm font-semibold">{template.name}</span>
                             {template.description && (
-                                <span className="text-xs text-neutral-400">{template.description}</span>
+                                <span className="text-ink-400 text-xs">{template.description}</span>
                             )}
                         </label>
                     );

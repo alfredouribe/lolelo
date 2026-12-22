@@ -26,7 +26,7 @@ export default function CopyButton({ text, className = '' }: { text: string; cla
         <button
             type="button"
             onClick={() => void copy()}
-            className={`rounded-lg bg-amber-500 px-3 py-1.5 text-sm font-semibold text-neutral-950 hover:bg-amber-400 ${className}`}
+            className={`bg-brand-500 text-ink-950 hover:bg-brand-400 rounded-lg px-3 py-1.5 text-sm font-semibold ${className}`}
         >
             <span aria-live="polite">
                 {state === 'copied' ? t('copy.copied') : state === 'failed' ? t('copy.failed') : t('copy.copy')}

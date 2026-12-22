@@ -50,7 +50,7 @@ export default function UserMenu({ user }: { user: AuthUserData }) {
                 aria-controls={menuId}
                 aria-label={t('nav.userMenu')}
                 onClick={() => setOpen((value) => !value)}
-                className="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-amber-500"
+                className="hover:bg-ink-800 focus-visible:outline-brand-500 flex items-center gap-2 rounded-full py-1 pr-3 pl-1 focus-visible:outline-2"
             >
                 <Avatar name={user.name} url={user.avatarUrl} />
                 <span className="max-w-40 truncate text-sm font-medium">{user.name}</span>
@@ -60,12 +60,12 @@ export default function UserMenu({ user }: { user: AuthUserData }) {
                 <div
                     id={menuId}
                     role="menu"
-                    className="absolute right-0 z-20 mt-2 w-48 overflow-hidden rounded-lg border border-neutral-700 bg-neutral-900 py-1 shadow-xl"
+                    className="border-ink-700 bg-ink-900 absolute right-0 z-20 mt-2 w-48 overflow-hidden rounded-lg border py-1 shadow-xl"
                 >
                     <Link
                         role="menuitem"
                         href={route('profile.edit')}
-                        className="block px-4 py-2 text-sm hover:bg-neutral-800"
+                        className="hover:bg-ink-800 block px-4 py-2 text-sm"
                         onClick={() => setOpen(false)}
                     >
                         {t('nav.profile')}
@@ -75,7 +75,7 @@ export default function UserMenu({ user }: { user: AuthUserData }) {
                         href={route('logout')}
                         method="post"
                         as="button"
-                        className="block w-full px-4 py-2 text-left text-sm hover:bg-neutral-800"
+                        className="hover:bg-ink-800 block w-full px-4 py-2 text-left text-sm"
                     >
                         {t('nav.logout')}
                     </Link>

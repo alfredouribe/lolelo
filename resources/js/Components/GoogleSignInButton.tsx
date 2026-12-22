@@ -16,7 +16,7 @@ export default function GoogleSignInButton({ className = '' }: { className?: str
     return (
         <a
             href={href}
-            className={`inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold whitespace-nowrap text-neutral-900 shadow hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-amber-500 ${className}`}
+            className={`text-ink-900 hover:bg-ink-100 focus-visible:outline-brand-500 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold whitespace-nowrap shadow focus-visible:outline-2 ${className}`}
         >
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48">
                 <path

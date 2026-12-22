@@ -2,7 +2,7 @@
 
 | Término | Definición |
 |---|---|
-| **Usuario** | Persona con cuenta en [NOMBRE_PRODUCTO] (login con Google en el MVP). |
+| **Usuario** | Persona con cuenta en ShowmElo (login con Google en el MVP). |
 | **Jugador** (`player`) | Cuenta de League of Legends que sigue un widget, identificada por su **Riot ID** + **plataforma**. Es una caché interna y compartida **sin dueño** (CR-002): nadie "vincula" cuentas, el usuario solo escribe el Riot ID al crear el widget. |
 | **Riot ID** | `gameName#tagLine` (p. ej. `Faker#KR1`). Reemplaza al antiguo "summoner name". |
 | **PUUID** | Identificador global y permanente de una cuenta Riot. Nunca se expone en respuestas públicas. |

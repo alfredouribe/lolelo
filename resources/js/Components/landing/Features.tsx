@@ -23,16 +23,16 @@ export default function Features() {
             </h2>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {FEATURES.map(({ key, tag }) => (
-                    <li key={key} className="rounded-xl border border-neutral-800 bg-neutral-900/50 p-4">
+                    <li key={key} className="border-ink-800 bg-ink-900/50 rounded-xl border p-4">
                         <h3 className="flex items-center gap-2 font-semibold">
                             {t(`landing.feature${key}Title`)}
                             {tag && (
-                                <span className="rounded-full bg-neutral-800 px-2 py-0.5 text-[0.65rem] font-medium tracking-wide text-neutral-300 uppercase">
+                                <span className="bg-ink-800 text-ink-300 rounded-full px-2 py-0.5 text-[0.65rem] font-medium tracking-wide uppercase">
                                     {t(tag)}
                                 </span>
                             )}
                         </h3>
-                        <p className="mt-1 text-sm text-neutral-400">{t(`landing.feature${key}Body`)}</p>
+                        <p className="text-ink-400 mt-1 text-sm">{t(`landing.feature${key}Body`)}</p>
                     </li>
                 ))}
             </ul>

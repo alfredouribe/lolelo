@@ -14,8 +14,8 @@ export type BrandLook = { font: string; text: string; accent: string; background
 export const NEUTRAL_LOOK: BrandLook = {
     font: FONT_STACK.inter,
     text: '#FFFFFF',
-    accent: '#FFFFFF',
-    background: '#0B0D12E6',
+    accent: '#C9B5FF',
+    background: '#0D0D14E6',
 };
 
 /** Each half of a turn, in ms (the whole turn is 2 × this). */

@@ -16,13 +16,13 @@ export default function DesignModeSwitch({ value, onChange, customAvailable }: P
 
     return (
         <fieldset className="flex flex-col gap-2">
-            <legend className="mb-2 text-sm font-medium text-neutral-300">{t('code.mode.label')}</legend>
-            <div className="inline-flex w-fit overflow-hidden rounded-lg border border-neutral-700" role="radiogroup">
+            <legend className="text-ink-300 mb-2 text-sm font-medium">{t('code.mode.label')}</legend>
+            <div className="border-ink-700 inline-flex w-fit overflow-hidden rounded-lg border" role="radiogroup">
                 {modes.map((mode) => (
                     <label
                         key={mode}
-                        className={`flex cursor-pointer items-center gap-2 px-4 py-1.5 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-amber-400 ${
-                            value === mode ? 'bg-amber-500 text-neutral-950' : 'text-neutral-300 hover:bg-neutral-800'
+                        className={`has-[:focus-visible]:ring-brand-400 flex cursor-pointer items-center gap-2 px-4 py-1.5 text-sm has-[:focus-visible]:ring-2 ${
+                            value === mode ? 'bg-brand-500 text-ink-950' : 'text-ink-300 hover:bg-ink-800'
                         }`}
                     >
                         <input
@@ -37,7 +37,7 @@ export default function DesignModeSwitch({ value, onChange, customAvailable }: P
                         {mode === 'custom' && (
                             <span
                                 className={`rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
-                                    value === mode ? 'bg-neutral-950/20' : 'bg-amber-500/15 text-amber-300'
+                                    value === mode ? 'bg-ink-950/20' : 'bg-brand-500/15 text-brand-300'
                                 }`}
                             >
                                 {t('code.beta')}
@@ -46,7 +46,7 @@ export default function DesignModeSwitch({ value, onChange, customAvailable }: P
                     </label>
                 ))}
             </div>
-            {value === 'custom' && <p className="text-xs text-neutral-500">{t('code.betaHint')}</p>}
+            {value === 'custom' && <p className="text-ink-500 text-xs">{t('code.betaHint')}</p>}
         </fieldset>
     );
 }

@@ -47,13 +47,13 @@ export default function DeleteAccountDialog({ email, open, onClose }: Props) {
             aria-labelledby={titleId}
             onClose={close}
             onCancel={close}
-            className="m-auto w-full max-w-md rounded-xl border border-neutral-700 bg-neutral-900 p-6 text-neutral-100 backdrop:bg-black/70"
+            className="border-ink-700 bg-ink-900 text-ink-100 m-auto w-full max-w-md rounded-xl border p-6 backdrop:bg-black/70"
         >
             <form onSubmit={submit} className="flex flex-col gap-4">
                 <h2 id={titleId} className="text-lg font-semibold">
                     {t('danger.dialogTitle')}
                 </h2>
-                <p className="text-sm text-neutral-400">{t('danger.description')}</p>
+                <p className="text-ink-400 text-sm">{t('danger.description')}</p>
 
                 <label htmlFor={inputId} className="text-sm">
                     {t('danger.confirmLabel', { email })}
@@ -67,7 +67,7 @@ export default function DeleteAccountDialog({ email, open, onClose }: Props) {
                     onChange={(e) => form.setData('confirmation', e.target.value)}
                     aria-invalid={form.errors.confirmation ? true : undefined}
                     aria-describedby={form.errors.confirmation ? errorId : undefined}
-                    className="rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm focus:border-red-500 focus:outline-none"
+                    className="border-ink-700 bg-ink-950 rounded-lg border px-3 py-2 text-sm focus:border-red-500 focus:outline-none"
                 />
                 {form.errors.confirmation && (
                     <p id={errorId} className="text-sm text-red-400">
@@ -76,7 +76,7 @@ export default function DeleteAccountDialog({ email, open, onClose }: Props) {
                 )}
 
                 <div className="mt-2 flex justify-end gap-3">
-                    <button type="button" onClick={close} className="rounded-lg px-4 py-2 text-sm hover:bg-neutral-800">
+                    <button type="button" onClick={close} className="hover:bg-ink-800 rounded-lg px-4 py-2 text-sm">
                         {t('danger.cancel')}
                     </button>
                     <button

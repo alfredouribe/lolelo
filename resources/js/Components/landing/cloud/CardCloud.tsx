@@ -127,10 +127,10 @@ export default function CardCloud({ cards, tileWidth, paused, reducedMotion, lab
                             onPointerLeave={() => (hovered.current = null)}
                             onFocus={() => (hovered.current = i)}
                             onBlur={() => (hovered.current = null)}
-                            className="group absolute top-1/2 left-1/2 cursor-pointer rounded-[6px] opacity-0 will-change-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                            className="group focus-visible:outline-brand-400 absolute top-1/2 left-1/2 cursor-pointer rounded-[6px] opacity-0 will-change-transform focus-visible:outline-2 focus-visible:outline-offset-2"
                             style={{ width: tileWidth }}
                         >
-                            <span className="block overflow-hidden rounded-[6px] bg-[#11141b] shadow-lg ring-1 ring-[#1f2533]/70 transition-shadow group-hover:ring-white/40">
+                            <span className="bg-ink-900 ring-ink-800/70 block overflow-hidden rounded-[6px] shadow-lg ring-1 transition-shadow group-hover:ring-white/40">
                                 <TemplateStage card={card} width={tileWidth} height={tileHeight} />
                             </span>
                         </button>

@@ -19,14 +19,14 @@ export default function Index({ widgets, limits }: DashboardPageData) {
             type="button"
             disabled
             aria-describedby={limitId}
-            className="cursor-not-allowed rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-neutral-950 opacity-50"
+            className="bg-brand-500 text-ink-950 cursor-not-allowed rounded-lg px-4 py-2 text-sm font-semibold opacity-50"
         >
             {t('dashboard.new')}
         </button>
     ) : (
         <Link
             href={route('widgets.create')}
-            className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-neutral-950 hover:bg-amber-400"
+            className="bg-brand-500 text-ink-950 hover:bg-brand-400 rounded-lg px-4 py-2 text-sm font-semibold"
         >
             {t('dashboard.new')}
         </Link>
@@ -40,10 +40,10 @@ export default function Index({ widgets, limits }: DashboardPageData) {
             {widgets.length === 0 ? (
                 <section className="mx-auto flex max-w-md flex-col items-center gap-4 py-16 text-center">
                     <h1 className="text-2xl font-bold">{t('dashboard.emptyTitle')}</h1>
-                    <p className="text-neutral-400">{t('dashboard.emptyText')}</p>
+                    <p className="text-ink-400">{t('dashboard.emptyText')}</p>
                     <Link
                         href={route('widgets.create')}
-                        className="rounded-lg bg-amber-500 px-5 py-2.5 font-semibold text-neutral-950 hover:bg-amber-400"
+                        className="bg-brand-500 text-ink-950 hover:bg-brand-400 rounded-lg px-5 py-2.5 font-semibold"
                     >
                         {t('dashboard.emptyCta')}
                     </Link>
@@ -53,14 +53,14 @@ export default function Index({ widgets, limits }: DashboardPageData) {
                     <div className="flex flex-wrap items-end justify-between gap-4">
                         <div>
                             <h1 className="text-2xl font-bold">{t('dashboard.title')}</h1>
-                            <p className="text-sm text-neutral-400">
+                            <p className="text-ink-400 text-sm">
                                 {t('dashboard.subtitle', { count: limits.widgetsCount, max: limits.maxWidgets })}
                             </p>
                         </div>
                         <div className="flex flex-col items-end gap-1">
                             {newButton}
                             {full && (
-                                <p id={limitId} className="text-xs text-neutral-400">
+                                <p id={limitId} className="text-ink-400 text-xs">
                                     {t('dashboard.limitReached', { max: limits.maxWidgets })}
                                 </p>
                             )}

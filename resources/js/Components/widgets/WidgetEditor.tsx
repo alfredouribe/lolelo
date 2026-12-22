@@ -46,8 +46,7 @@ const CodeWorkspace = lazy(() => import('./code/CodeWorkspace'));
 
 const COLOR_KEYS: (keyof WidgetColorsData)[] = ['text', 'accent', 'background', 'win', 'loss'];
 
-const input =
-    'rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none';
+const input = 'rounded-lg border border-ink-700 bg-ink-900 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none';
 
 /** Create / edit form shared by `Widgets/Create` and `Widgets/Edit` (AC-004-04..15, 20..23). */
 export default function WidgetEditor({
@@ -310,7 +309,7 @@ export default function WidgetEditor({
         <form onSubmit={submit} noValidate className="flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <Link href={route('dashboard')} className="text-xs text-neutral-400 hover:text-white">
+                    <Link href={route('dashboard')} className="text-ink-400 text-xs hover:text-white">
                         ← {t('editor.back')}
                     </Link>
                     <h1 className="text-2xl font-bold">{isNew ? t('editor.createTitle') : t('editor.editTitle')}</h1>
@@ -343,7 +342,7 @@ export default function WidgetEditor({
                     {errors.templateSlug && <p className="text-sm text-red-400">{errors.templateSlug}</p>}
 
                     <section className="flex flex-col gap-4">
-                        <h2 className="text-sm font-medium text-neutral-300">{t('editor.player')}</h2>
+                        <h2 className="text-ink-300 text-sm font-medium">{t('editor.player')}</h2>
                         <PlayerSearch
                             riotId={riotIdInput}
                             onRiotIdChange={changeRiotId}
@@ -399,7 +398,7 @@ export default function WidgetEditor({
                                 {errors.name}
                             </p>
                         ) : (
-                            <p className="text-xs text-neutral-500">{t('editor.nameHint')}</p>
+                            <p className="text-ink-500 text-xs">{t('editor.nameHint')}</p>
                         )}
                     </div>
 
@@ -413,7 +412,7 @@ export default function WidgetEditor({
                     )}
 
                     <section className={`flex flex-col gap-6 ${isCustom ? 'hidden' : ''}`}>
-                        <h2 className="text-sm font-medium text-neutral-300">{t('editor.style')}</h2>
+                        <h2 className="text-ink-300 text-sm font-medium">{t('editor.style')}</h2>
 
                         <FieldsChecklist
                             all={options.fields}
@@ -441,12 +440,12 @@ export default function WidgetEditor({
                                     role="switch"
                                     checked={data.config.transparentBackground}
                                     onChange={(e) => setConfig('transparentBackground', e.target.checked)}
-                                    className="accent-amber-500"
+                                    className="accent-brand-500"
                                 />
                                 {t('editor.transparent')}
                             </label>
                             {lowContrast && (
-                                <p role="status" className="text-xs text-amber-300">
+                                <p role="status" className="text-brand-300 text-xs">
                                     {t('editor.lowContrast', {
                                         ratio: contrastRatio(
                                             data.config.colors.text,
@@ -499,10 +498,7 @@ export default function WidgetEditor({
                                         <label htmlFor={ids.nameScale} className="text-sm font-medium">
                                             {t('editor.nameScale')}
                                         </label>
-                                        <output
-                                            htmlFor={ids.nameScale}
-                                            className="text-sm text-neutral-400 tabular-nums"
-                                        >
+                                        <output htmlFor={ids.nameScale} className="text-ink-400 text-sm tabular-nums">
                                             {data.config.nameScale} %
                                         </output>
                                     </div>
@@ -515,7 +511,7 @@ export default function WidgetEditor({
                                         value={data.config.nameScale}
                                         aria-valuetext={`${data.config.nameScale} %`}
                                         onChange={(e) => setConfig('nameScale', Number(e.target.value))}
-                                        className="h-9 accent-amber-500"
+                                        className="accent-brand-500 h-9"
                                     />
                                     {errors['config.nameScale'] && (
                                         <p className="text-sm text-red-400">{errors['config.nameScale']}</p>
@@ -524,14 +520,14 @@ export default function WidgetEditor({
                             )}
                             <fieldset className="flex flex-col gap-1.5">
                                 <legend className="mb-1.5 text-sm font-medium">{t('editor.align')}</legend>
-                                <div className="inline-flex overflow-hidden rounded-lg border border-neutral-700">
+                                <div className="border-ink-700 inline-flex overflow-hidden rounded-lg border">
                                     {options.aligns.map((align: TextAlign) => (
                                         <label
                                             key={align}
-                                            className={`flex-1 cursor-pointer px-3 py-1.5 text-center text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-amber-400 ${
+                                            className={`has-[:focus-visible]:ring-brand-400 flex-1 cursor-pointer px-3 py-1.5 text-center text-sm has-[:focus-visible]:ring-2 ${
                                                 data.config.align === align
-                                                    ? 'bg-amber-500 text-neutral-950'
-                                                    : 'text-neutral-300 hover:bg-neutral-800'
+                                                    ? 'bg-brand-500 text-ink-950'
+                                                    : 'text-ink-300 hover:bg-ink-800'
                                             }`}
                                         >
                                             <input
@@ -558,17 +554,17 @@ export default function WidgetEditor({
                         </div>
                     </section>
 
-                    <label className="flex items-start gap-3 rounded-xl border border-neutral-800 p-4">
+                    <label className="border-ink-800 flex items-start gap-3 rounded-xl border p-4">
                         <input
                             type="checkbox"
                             role="switch"
                             checked={data.isActive}
                             onChange={(e) => form.setData('isActive', e.target.checked)}
-                            className="mt-1 accent-amber-500"
+                            className="accent-brand-500 mt-1"
                         />
                         <span className="flex flex-col">
                             <span className="text-sm font-medium">{t('editor.active')}</span>
-                            <span className="text-xs text-neutral-500">{t('editor.activeHint')}</span>
+                            <span className="text-ink-500 text-xs">{t('editor.activeHint')}</span>
                         </span>
                     </label>
 
@@ -606,7 +602,7 @@ export default function WidgetEditor({
             </div>
 
             {isCustom && (
-                <Suspense fallback={<p className="text-sm text-neutral-500">{t('code.loading')}</p>}>
+                <Suspense fallback={<p className="text-ink-500 text-sm">{t('code.loading')}</p>}>
                     <CodeWorkspace
                         widgetId={widget?.id ?? null}
                         html={data.customHtml ?? ''}
@@ -687,7 +683,7 @@ function SaveButton({ processing, isNew, disabled }: { processing: boolean; isNe
         <button
             type="submit"
             disabled={processing || disabled}
-            className="rounded-lg bg-amber-500 px-5 py-2 text-sm font-semibold text-neutral-950 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-brand-500 text-ink-950 hover:bg-brand-400 rounded-lg px-5 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
         >
             {processing ? t('editor.saving') : isNew ? t('editor.create') : t('editor.save')}
         </button>

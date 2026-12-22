@@ -46,7 +46,7 @@ export default function SyncStatus({ player, locale }: { player: PlayerData; loc
     }
 
     return (
-        <p className="text-xs text-neutral-500">
+        <p className="text-ink-500 text-xs">
             {player.lastSyncedAt
                 ? t('sync.updated', { when: relativeTime(player.lastSyncedAt, locale, now) })
                 : t('sync.never')}

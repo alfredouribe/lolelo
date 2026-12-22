@@ -17,9 +17,9 @@ describe('tryDraft', () => {
     });
 
     it('ignores broken or incomplete values', () => {
-        sessionStorage.setItem('lolelo.tryDraft', '{nope');
+        sessionStorage.setItem('showmelo.tryDraft', '{nope');
         expect(readTryDraft()).toBeNull();
-        sessionStorage.setItem('lolelo.tryDraft', JSON.stringify({ riotId: 'Kaiser#LAN' }));
+        sessionStorage.setItem('showmelo.tryDraft', JSON.stringify({ riotId: 'Kaiser#LAN' }));
         expect(readTryDraft()).toBeNull();
     });
 });

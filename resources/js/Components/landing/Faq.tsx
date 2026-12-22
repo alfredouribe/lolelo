@@ -13,16 +13,16 @@ export default function Faq() {
             <h2 id="faq-title" className="text-2xl font-bold tracking-tight">
                 {t('landing.faqTitle')}
             </h2>
-            <div className="divide-y divide-neutral-800 rounded-xl border border-neutral-800">
+            <div className="divide-ink-800 border-ink-800 divide-y rounded-xl border">
                 {([1, 2, 3] as const).map((n) => (
                     <details key={n} className="group px-4 py-3">
                         <summary className="cursor-pointer list-none font-medium marker:hidden">
-                            <span className="mr-2 inline-block text-amber-400 transition-transform group-open:rotate-90">
+                            <span className="text-brand-400 mr-2 inline-block transition-transform group-open:rotate-90">
                                 ›
                             </span>
                             {t(`landing.faq${n}Q`)}
                         </summary>
-                        <p className="mt-2 pl-5 text-sm text-neutral-400">{t(`landing.faq${n}A`, { app: appName })}</p>
+                        <p className="text-ink-400 mt-2 pl-5 text-sm">{t(`landing.faq${n}A`, { app: appName })}</p>
                     </details>
                 ))}
             </div>

@@ -172,7 +172,7 @@ describe('startBrandFlip (CR-008)', () => {
         const face = back()!;
         expect(face.parentElement).toBe(document.body);
         expect(face.style.width).toBe('auto');
-        expect(face.style.background).toContain('rgba(11, 13, 18');
+        expect(face.style.background).toContain('rgba(13, 13, 20');
         stop();
     });
 

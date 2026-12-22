@@ -57,28 +57,28 @@ export default function CloudPreviewDialog({ card, onClose, onTry }: Props) {
             onClick={(e) => {
                 if (e.target === e.currentTarget) onClose();
             }}
-            className="m-auto w-[1024px] max-w-[92vw] overflow-visible bg-transparent p-0 text-neutral-100 backdrop:bg-neutral-950/60 backdrop:backdrop-blur-md"
+            className="text-ink-100 backdrop:bg-ink-950/60 m-auto w-[1024px] max-w-[92vw] overflow-visible bg-transparent p-0 backdrop:backdrop-blur-md"
         >
             {card && (
-                <div className="flex flex-col gap-2 rounded-xl border border-white/10 bg-[#0d1117] p-2 shadow-2xl">
+                <div className="bg-ink-900 flex flex-col gap-2 rounded-xl border border-white/10 p-2 shadow-2xl">
                     <div
-                        className="flex items-center justify-center rounded-lg bg-[#11141b]"
+                        className="bg-ink-900 flex items-center justify-center rounded-lg"
                         style={{
                             viewTransitionName: PREVIEW_TRANSITION,
                             height,
-                            backgroundImage: 'conic-gradient(#14171f 25%, #181c25 0 50%, #14171f 0 75%, #181c25 0)',
+                            backgroundImage: 'conic-gradient(#14141c 25%, #1b1b24 0 50%, #14141c 0 75%, #1b1b24 0)',
                             backgroundSize: '28px 28px',
                         }}
                         data-testid="cloud-preview"
                     >
                         <TemplateStage card={card} width={width} height={height} maxScale={2.2} />
                     </div>
-                    <div className="flex flex-col gap-3 rounded-lg bg-neutral-950 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="bg-ink-950 flex flex-col gap-3 rounded-lg px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="min-w-0">
                             <h2 id={titleId} className="truncate text-sm font-medium">
                                 {card.template.name} · {card.variables.rank_label}
                             </h2>
-                            <p id={descId} className="text-xs text-neutral-400">
+                            <p id={descId} className="text-ink-400 text-xs">
                                 {t('landing.cloudPreviewHint')}
                             </p>
                         </div>
@@ -86,7 +86,7 @@ export default function CloudPreviewDialog({ card, onClose, onTry }: Props) {
                             <button
                                 type="button"
                                 onClick={() => onTry(card)}
-                                className="inline-flex h-9 items-center rounded-full bg-white px-4 text-sm font-medium text-neutral-950 hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                                className="text-ink-950 hover:bg-ink-200 focus-visible:outline-brand-400 inline-flex h-9 items-center rounded-full bg-white px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
                             >
                                 {t('landing.cloudTry')} ↓
                             </button>
@@ -104,7 +104,7 @@ export default function CloudPreviewDialog({ card, onClose, onTry }: Props) {
                                 type="button"
                                 onClick={onClose}
                                 aria-label={t('landing.cloudClose')}
-                                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-neutral-300 hover:bg-white/5 hover:text-white"
+                                className="text-ink-300 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 hover:bg-white/5 hover:text-white"
                             >
                                 <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14">
                                     <path
