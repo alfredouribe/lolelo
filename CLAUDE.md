@@ -45,3 +45,22 @@ php artisan boost:install
 
 Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
 </laravel-boost-guidelines>
+
+# Producción (VPS)
+
+## Al cambiar claves del `.env`
+
+La configuración está en caché: un cambio en `.env` (`RIOT_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, etc.) **no se aplica** hasta correr estos dos comandos:
+
+```sh
+sudo -iu lolelo php /var/www/lolelo/artisan optimize
+sudo -iu lolelo php /var/www/lolelo/artisan queue:restart
+```
+
+- La *development key* de Riot caduca cada 24 horas: al renovarla, repite los dos comandos. Si no, los widgets dejan de actualizarse.
+- Con la *production key*, copia también sus límites en `RIOT_APP_LIMITS`.
+- Nunca muestres los valores del `.env` ni los subas a git.
+
+Después haz commit y push a main. Para actualizar el VPS, de preferencia en horas de poco tráfico, corre allá:
+
+sudo -iu lolelo /var/www/lolelo/deploy/deploy.sh
