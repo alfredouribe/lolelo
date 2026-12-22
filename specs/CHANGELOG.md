@@ -2,6 +2,18 @@
 
 Formato: [SemVer](https://semver.org/lang/es/). Ver regla C-CON-5 en la constitución.
 
+## [0.9.0] — 2026-12-21 — ✅ APROBADO ([CR-011](change-requests/CR-011-lighthouse-seo-legal.md))
+
+Lighthouse ≥ 90 en móvil, SEO pensado también para LLMs y textos legales completos. Cambio *minor*: rutas nuevas y un parámetro opcional.
+
+### Añadido
+- Rutas `seo.robots` (`/robots.txt`, antes archivo estático), `seo.sitemap` (`/sitemap.xml`) y `seo.llms` (`/llms.txt`).
+- `home?lang=es|en`: idioma por URL, por encima de la cookie, sin cambiarla.
+- 006: SSR de las páginas públicas, `canonical`, `hreflang`, `og:locale` y JSON-LD (AC-006-09).
+
+### Cambiado
+- 006: AC-006-09 (Lighthouse medido y extras de SEO), AC-006-10 (textos legales completos, sin aviso de borrador), AC-006-18 (`?lang`).
+
 ## [0.8.1] — 2026-12-21 — ✅ APROBADO ([CR-010](change-requests/CR-010-showmelo-brand.md))
 
 Marca ShowmElo (`showmelo.site`): nombre, logo, íconos, imagen para compartir y paleta oficial en la web. Cambio *patch*: sin cambios de DTOs ni rutas.

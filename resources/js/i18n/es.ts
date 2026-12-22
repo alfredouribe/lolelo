@@ -243,7 +243,6 @@ const es = {
     'landing.faq3A':
         'No. :app no está respaldado por Riot Games; usa la API pública de Riot Games conforme a sus políticas para desarrolladores.',
     'legalPage.updated': 'Última actualización: :date',
-    'legalPage.draft': 'Texto provisional, pendiente de revisión legal.',
     'dashboard.draftTitle': 'Continuar donde quedaste',
     'dashboard.draftBody': 'Probaste :riotId en la página principal. ¿Creamos su widget?',
     'dashboard.draftContinue': 'Continuar',

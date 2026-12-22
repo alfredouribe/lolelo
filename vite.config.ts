@@ -10,6 +10,8 @@ export default defineConfig({
     plugins: [
         laravel({
             input: ['resources/js/app.tsx'],
+            // CR-011: `vite build --ssr` → bootstrap/ssr/ssr.js (public pages only, see PublicPagesSsrGateway).
+            ssr: 'resources/js/ssr.tsx',
             refresh: true,
         }),
         react(),

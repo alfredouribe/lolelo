@@ -23,6 +23,7 @@
     <php>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_STUBS" value="false"/>
+        <env name="INERTIA_SSR_ENABLED" value="false"/>
         <env name="RENDER_DOMAIN" value="render.lolelo.test"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>

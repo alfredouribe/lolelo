@@ -68,22 +68,58 @@ export const nameFont = (fit = 1) => `calc(var(--w-name-scale, 1) * ${fit}em)`;
 
 export const NAME_FONT = nameFont();
 
+type Fit = { box: HTMLElement; text: HTMLElement; fit: number; min: number };
+
 /**
- * Shrinks the name text so it fits its box. The floor is NAME_MIN_FIT of the template size (of the
+ * Shrinks name texts so they fit their boxes. The floor is NAME_MIN_FIT of the template size (of the
  * chosen size when nameScale < 100 %), so a big nameScale shows off short names without cutting long
  * ones. Width is close to linear in font-size (letter-spacing in the template's em is not), so a few
  * measures settle it; the ellipsis covers what is left.
+ *
+ * All boxes are handled together, reads apart from writes (CR-011): one layout per round instead of
+ * one per name, which on the landing (30+ live widgets) was hundreds of ms of forced reflow.
  */
-export function fitName(box: HTMLElement, text: HTMLElement): void {
-    text.style.fontSize = NAME_FONT;
-    if (box.clientWidth === 0) return;
-    const scale = Number.parseFloat(getComputedStyle(box).getPropertyValue('--w-name-scale')) || 1;
-    const min = Math.round((NAME_MIN_FIT / Math.max(1, scale)) * 1000) / 1000;
-    let fit = 1;
-    for (let i = 0; i < 4 && fit > min && box.scrollWidth > box.clientWidth; i++) {
-        fit = Math.max(min, Math.floor(fit * ((box.clientWidth - 1) / box.scrollWidth) * 1000) / 1000);
-        text.style.fontSize = nameFont(fit);
+function runFits(pairs: [HTMLElement, HTMLElement][]): void {
+    for (const [, text] of pairs) text.style.fontSize = NAME_FONT;
+    let active: Fit[] = [];
+    for (const [box, text] of pairs) {
+        if (box.clientWidth === 0) continue;
+        const scale = Number.parseFloat(getComputedStyle(box).getPropertyValue('--w-name-scale')) || 1;
+        active.push({ box, text, fit: 1, min: Math.round((NAME_MIN_FIT / Math.max(1, scale)) * 1000) / 1000 });
     }
+    for (let round = 0; round < 4 && active.length > 0; round++) {
+        const reads = active.map((a) => [a, a.box.clientWidth, a.box.scrollWidth] as const);
+        active = [];
+        for (const [a, client, scroll] of reads) {
+            if (a.fit <= a.min || scroll <= client) continue;
+            a.fit = Math.max(a.min, Math.floor(a.fit * ((client - 1) / scroll) * 1000) / 1000);
+            a.text.style.fontSize = nameFont(a.fit);
+            active.push(a);
+        }
+    }
+}
+
+/** Fits one name now (measures synchronously). */
+export function fitName(box: HTMLElement, text: HTMLElement): void {
+    runFits([[box, text]]);
+}
+
+const queued = new Map<HTMLElement, HTMLElement>();
+let frame = 0;
+
+/** Fits the name before the next paint, batched with every other name queued in this frame. */
+export function scheduleFit(box: HTMLElement, text: HTMLElement): void {
+    if (typeof requestAnimationFrame !== 'function') {
+        fitName(box, text);
+        return;
+    }
+    queued.set(box, text);
+    frame ||= requestAnimationFrame(() => {
+        frame = 0;
+        const pairs = [...queued].filter(([box]) => box.isConnected);
+        queued.clear();
+        runFits(pairs);
+    });
 }
 
 export const ellipsis: CSSProperties = {

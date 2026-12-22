@@ -9,6 +9,7 @@ use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\PlayerLookupController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Seo\SeoController;
 use App\Http\Controllers\TryPreviewController;
 use App\Http\Controllers\WidgetController;
 use App\Http\Controllers\WidgetPreviewController;
@@ -24,6 +25,11 @@ Route::post('/try/preview', TryPreviewController::class)->middleware('throttle:t
 Route::post('/locale', LocaleController::class)->middleware('guest')->name('locale.update');
 Route::inertia('/legal/terms', 'Legal/Terms')->name('legal.terms');
 Route::inertia('/legal/privacy', 'Legal/Privacy')->name('legal.privacy');
+
+// CR-011 — crawlers and LLMs
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/llms.txt', [SeoController::class, 'llms'])->name('seo.llms');
 
 // 001 — auth: Google OAuth (the only sign-in method, AC-001-01..05)
 Route::middleware(['guest', 'throttle:oauth'])->group(function (): void {

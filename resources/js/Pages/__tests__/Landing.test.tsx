@@ -42,20 +42,29 @@ afterEach(() => {
 });
 
 describe('Landing', () => {
-    it('shows the cloud hero, features, FAQ and the sign-in CTA (AC-006-01, CR-003)', () => {
+    it('shows the cloud hero, features, FAQ and the sign-in CTA (AC-006-01, CR-003)', async () => {
         render(<Landing {...page} />);
+        // CR-011: the headline is there at once; the cloud mounts once the page has loaded.
+        expect(screen.queryByTestId('card-cloud')).toBeNull();
+        await screen.findByTestId('card-cloud');
 
         expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Tu próximo overlay de LoL');
         expect(screen.getByRole('link', { name: /Pruébalo sin cuenta/ }).getAttribute('href')).toBe('#try');
         expect(screen.getAllByText('Entrar con Google').length).toBeGreaterThan(0);
-        // 34 live cards on desktop; only the first 8 are in the tab order.
-        expect(screen.getByTestId('card-cloud').querySelectorAll('[data-card] [data-template]')).toHaveLength(34);
+        // 34 live cards on desktop, mounted a few at a time; only the first 8 are in the tab order.
+        await waitFor(
+            () =>
+                expect(screen.getByTestId('card-cloud').querySelectorAll('[data-card] [data-template]')).toHaveLength(
+                    34,
+                ),
+            { timeout: 15_000 },
+        );
         expect(screen.getAllByRole('button', { name: /^Ver .+ · / })).toHaveLength(8);
         expect(screen.getAllByText('Próximamente')).toHaveLength(1);
         expect(screen.getByText('Beta')).toBeTruthy();
         expect(screen.getByText('14 diseños para OBS que se actualizan solos')).toBeTruthy();
         expect(screen.getByText('¿Es oficial de Riot?')).toBeTruthy();
-    });
+    }, 20_000);
 
     it('shows the ShowmElo logo in the header and the footer (CR-010)', () => {
         render(<Landing {...page} />);
@@ -98,8 +107,9 @@ describe('Landing', () => {
         );
     });
 
-    it('opens a cloud card and preselects its template in the form (AC-006-15/16)', () => {
+    it('opens a cloud card and preselects its template in the form (AC-006-15/16)', async () => {
         render(<Landing {...page} />);
+        await screen.findByTestId('card-cloud');
         const dialog = () => screen.getByTestId('cloud-preview').closest('dialog')!;
 
         // Card order cycles the selection of 8: card → clockwork → neon → … (CR-006).

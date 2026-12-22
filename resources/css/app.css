@@ -39,6 +39,18 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+/*
+ * CR-011: Inter for the web UI with font-display: swap. The widget fonts (widget-fonts.css) block on
+ * purpose for OBS, which hid the hero headline until the file arrived (LCP). Same file, other name.
+ */
+@font-face {
+    font-family: 'Inter UI';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+
 /* 006 — preview entrance (AC-006-12), only for users who accept motion. */
 @media (prefers-reduced-motion: no-preference) {
     .try-in {

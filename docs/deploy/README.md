@@ -179,12 +179,19 @@ sudo certbot --nginx -d "$APP_HOST" -d "$RENDER_HOST" --redirect --agree-tos -m 
 sudo certbot renew --dry-run
 ```
 
-## 9. Worker de colas y scheduler
+**HTTP/2 (CR-011, Lighthouse):** certbot deja `listen 443 ssl;`. Con nginx 1.24 (Ubuntu 24.04) cámbialo a
+`listen 443 ssl http2;` en los dos `server` de `/etc/nginx/sites-available/lolelo`; con nginx ≥ 1.25.1 agrega
+`http2 on;`. Luego `sudo nginx -t && sudo systemctl reload nginx` y verifica con
+`curl -sI --http2 "https://$APP_HOST/" | head -1` (`HTTP/2 200`).
+
+## 9. Worker de colas, SSR y scheduler
 
 ```bash
 sudo cp /var/www/lolelo/deploy/supervisor/lolelo-worker.conf /etc/supervisor/conf.d/lolelo-worker.conf
+# CR-011: SSR de la landing y las páginas legales (Node, puerto local 13714)
+sudo cp /var/www/lolelo/deploy/supervisor/lolelo-ssr.conf /etc/supervisor/conf.d/lolelo-ssr.conf
 sudo supervisorctl reread && sudo supervisorctl update
-sudo supervisorctl status lolelo-worker:*
+sudo supervisorctl status lolelo-worker:* lolelo-ssr
 
 # Scheduler (limpieza diaria 04:30), como usuario lolelo
 sudo cp /var/www/lolelo/deploy/cron /etc/cron.d/lolelo && sudo chmod 644 /etc/cron.d/lolelo
@@ -198,6 +205,9 @@ curl -s -o /dev/null -w "%{http_code}\n" "https://$APP_HOST/legal/privacy"      
 curl -s -o /dev/null -w "%{http_code}\n" "https://$RENDER_HOST/"                    # 404 (render solo sirve /w/…)
 curl -s -o /dev/null -w "%{http_code}\n" "https://$RENDER_HOST/w/$(printf 'a%.0s' {1..32})"  # 404
 curl -sI -H 'Accept-Encoding: gzip' "https://$APP_HOST/" | grep -i content-encoding  # gzip
+curl -s "https://$APP_HOST/" | grep -c 'id="hero-title"'                     # 1 (SSR activo)
+curl -s "https://$APP_HOST/robots.txt" | tail -1                                # Sitemap: https://…/sitemap.xml
+curl -s -o /dev/null -w "%{http_code}\n" "https://$APP_HOST/llms.txt"             # 200
 sudo -iu lolelo php8.3 /var/www/lolelo/artisan about --only=environment
 ```
 
@@ -225,4 +235,5 @@ sudo -iu lolelo /var/www/lolelo/deploy/deploy.sh
 | 502 Bad Gateway | `sudo systemctl status php8.3-fpm`, socket del paso 6, `/var/log/nginx/lolelo.error.log` |
 | 500 | `storage/logs/laravel-*.log`; permisos: `sudo chown -R lolelo:lolelo /var/www/lolelo` |
 | Widget siempre "pending" | `sudo supervisorctl status`, `storage/logs/worker.log`, `RIOT_API_KEY` vigente |
+| La landing llega sin HTML (solo `data-page`) | `sudo supervisorctl status lolelo-ssr`, `storage/logs/ssr.log`, que exista `bootstrap/ssr/ssr.js` |
 | Página sin estilos | `npm run build` y que exista `public/build/manifest.json` |

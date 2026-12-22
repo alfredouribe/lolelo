@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Data\Enums\ErrorCode;
 use App\Data\Shared\ErrorData;
+use App\Inertia\PublicPagesSsrGateway;
 use App\Riot\Contracts\RiotClient;
 use App\Riot\HttpRiotClient;
 use App\Riot\RateLimiter\RiotRateLimiter;
@@ -13,11 +14,15 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Inertia\Ssr\Gateway;
 
 class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        // CR-011: SSR for public pages only, with short timeouts.
+        $this->app->singleton(Gateway::class, PublicPagesSsrGateway::class);
+
         // BR-003-4: tests bind FakeRiotClient instead (tests/TestCase.php).
         $this->app->singleton(RiotClient::class, fn ($app) => new HttpRiotClient(
             $app->make(RiotRateLimiter::class),
