@@ -3,7 +3,7 @@
 - **Autor:** orquestador
 - **Fecha:** 2026-12-21
 - **Feature(s) afectada(s):** 004-widgets-templates, 005-public-render
-- **Estado:** aprobado (implementado en `feat/cr-009-name-fit`, v0.8.0)
+- **Estado:** aplicado (v0.8.0)
 
 ## Motivo
 Con un Riot ID normal de 16 letras (`ElReyDeLaGrieta7#LAN1`), el nombre se recorta con "…" en 9 de las 12
@@ -75,4 +75,4 @@ crece y un nombre de 16 letras cabe completo.
 - **Un select chico/mediano/grande:** el deslizador permite un ajuste más fino y ocupa lo mismo.
 
 ## Resolución (la llena el orquestador)
-Aprobada por el dueño el 2026-12-21. Él mismo pidió agregar la escala del nombre con un deslizador.
+Aprobada por el dueño el 2026-12-21, que pidió agregar la escala del nombre con un deslizador. Revisada en el editor y mergeada a main (6805440).
