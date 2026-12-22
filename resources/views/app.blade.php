@@ -4,6 +4,16 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
+        {{-- Google Tag Manager (production only) --}}
+        @production
+            <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WKP9MQM8"></script>
+            <script>
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            </script>
+        @endproduction
+
         {{-- CR-010: ShowmElo icons --}}
         <link rel="icon" href="/favicon.ico" sizes="32x32">
         <link rel="icon" href="/assets/images/svg/favicon.svg" type="image/svg+xml">
