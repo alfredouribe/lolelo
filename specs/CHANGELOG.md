@@ -2,6 +2,17 @@
 
 Formato: [SemVer](https://semver.org/lang/es/). Ver regla C-CON-5 en la constitución.
 
+## [0.8.0] — 2026-12-21 — ✅ APROBADO ([CR-009](change-requests/CR-009-name-fit-and-scale.md))
+
+El Riot ID se encoge para caber antes de recortarse, y su tamaño se elige con un deslizador. Cambio *minor*: campo nuevo con valor por defecto.
+
+### Añadido
+- `WidgetConfigData.nameScale: int` (50..150, paso 5, por defecto 100).
+- 004: AC-004-27 (escala del nombre) y AC-004-28 (deslizador en el editor).
+
+### Cambiado
+- 004: AC-004-18, los nombres largos se reducen hasta el 65 % antes del ellipsis.
+
 ## [0.7.0] — 2026-12-21 — ✅ APROBADO ([CR-008](change-requests/CR-008-overlay-brand-flip.md))
 
 Firma en el overlay: el widget gira de vez en cuando y muestra el nombre y el host del sitio. Cambio *minor*: campo nuevo.

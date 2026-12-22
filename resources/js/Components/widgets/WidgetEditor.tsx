@@ -64,7 +64,15 @@ export default function WidgetEditor({
 }: WidgetFormPageData) {
     const t = useT();
     const isNew = widget === null;
-    const ids = { name: useId(), queue: useId(), font: useId(), size: useId(), locale: useId(), nameError: useId() };
+    const ids = {
+        name: useId(),
+        queue: useId(),
+        font: useId(),
+        size: useId(),
+        nameScale: useId(),
+        locale: useId(),
+        nameError: useId(),
+    };
 
     // AC-006-07: "Continuar donde quedaste" opens /widgets/create?draft=1 with what was tried on the landing.
     const [draft] = useState(() =>
@@ -485,6 +493,35 @@ export default function WidgetEditor({
                                     ))}
                                 </select>
                             </div>
+                            {!isCustom && (
+                                <div className="flex flex-col gap-1.5">
+                                    <div className="flex items-baseline justify-between">
+                                        <label htmlFor={ids.nameScale} className="text-sm font-medium">
+                                            {t('editor.nameScale')}
+                                        </label>
+                                        <output
+                                            htmlFor={ids.nameScale}
+                                            className="text-sm text-neutral-400 tabular-nums"
+                                        >
+                                            {data.config.nameScale} %
+                                        </output>
+                                    </div>
+                                    <input
+                                        id={ids.nameScale}
+                                        type="range"
+                                        min={50}
+                                        max={150}
+                                        step={5}
+                                        value={data.config.nameScale}
+                                        aria-valuetext={`${data.config.nameScale} %`}
+                                        onChange={(e) => setConfig('nameScale', Number(e.target.value))}
+                                        className="h-9 accent-amber-500"
+                                    />
+                                    {errors['config.nameScale'] && (
+                                        <p className="text-sm text-red-400">{errors['config.nameScale']}</p>
+                                    )}
+                                </div>
+                            )}
                             <fieldset className="flex flex-col gap-1.5">
                                 <legend className="mb-1.5 text-sm font-medium">{t('editor.align')}</legend>
                                 <div className="inline-flex overflow-hidden rounded-lg border border-neutral-700">

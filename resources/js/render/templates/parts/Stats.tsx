@@ -1,18 +1,48 @@
-import type { CSSProperties } from 'react';
+import { type CSSProperties, useLayoutEffect, useRef } from 'react';
 
 import type { Locale, WidgetVariablesData } from '@/types/generated';
 
 import { formatWinrate, labels, streakLong, streakShort } from '../labels';
-import { ellipsis } from '../styles';
+import { ellipsis, fitName, NAME_FONT } from '../styles';
 
 type V = { v: WidgetVariablesData; style?: CSSProperties };
 type VL = V & { locale: Locale };
 
+/**
+ * The box keeps the template's width; only the inner text scales: by the widget's nameScale
+ * (--w-name-scale) and, when it still does not fit, down to NAME_MIN_FIT before the ellipsis
+ * (AC-004-18, CR-009). Styles go through CSSOM: the render CSP has no unsafe-inline.
+ */
 export function RiotId({ v, style }: V) {
+    const box = useRef<HTMLSpanElement>(null);
+    const text = useRef<HTMLSpanElement>(null);
+
+    // Every render: name, font, size or scale may have changed. No state, so no render loop.
+    useLayoutEffect(() => {
+        if (box.current && text.current) fitName(box.current, text.current);
+    });
+
+    useLayoutEffect(() => {
+        const outer = box.current;
+        const inner = text.current;
+        if (!outer || !inner) return;
+        const refit = () => fitName(outer, inner);
+        // Web fonts change the width after the first paint; hidden boxes (landing deck) fit on show.
+        document.fonts?.addEventListener('loadingdone', refit);
+        const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(refit);
+        observer?.observe(outer);
+        return () => {
+            document.fonts?.removeEventListener('loadingdone', refit);
+            observer?.disconnect();
+        };
+    }, []);
+
     return (
-        <span data-part="riot_id" style={{ ...ellipsis, fontWeight: 700, ...style }} title={v.riot_id}>
-            {v.summoner_name}
-            <span style={{ opacity: 0.6, fontWeight: 400 }}>#{v.tag_line}</span>
+        <span ref={box} data-part="riot_id" style={{ ...ellipsis, fontWeight: 700, ...style }} title={v.riot_id}>
+            <span ref={text} data-name-text="" style={{ fontSize: NAME_FONT }}>
+                {v.summoner_name}
+                <span style={{ opacity: 0.6, fontWeight: 400 }}>#{v.tag_line}</span>
+            </span>
         </span>
     );
 }

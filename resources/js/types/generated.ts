@@ -232,6 +232,7 @@ size: WidgetSize,
 align: TextAlign,
 transparentBackground: boolean,
 locale: Locale,
+nameScale: number,
 };
 export type WidgetDetailData = {
 id: string,

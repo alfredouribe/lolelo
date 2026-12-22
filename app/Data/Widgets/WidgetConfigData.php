@@ -10,8 +10,10 @@ use App\Data\Enums\TextAlign;
 use App\Data\Enums\WidgetField;
 use App\Data\Enums\WidgetSize;
 use Illuminate\Validation\Rule;
+use Spatie\LaravelData\Attributes\Validation\Between;
 use Spatie\LaravelData\Attributes\Validation\Max;
 use Spatie\LaravelData\Attributes\Validation\Min;
+use Spatie\LaravelData\Attributes\Validation\MultipleOf;
 use Spatie\LaravelData\Data;
 
 /**
@@ -31,6 +33,9 @@ final class WidgetConfigData extends Data
         public bool $transparentBackground,
         /** Language of the widget labels (rank_label, queue_label). */
         public Locale $locale,
+        /** Percent applied to the riot_id font size on top of `size` (CR-009). Missing in stored JSON → 100. */
+        #[Between(50, 150), MultipleOf(5)]
+        public int $nameScale = 100,
     ) {}
 
     /** @return array<string, array<int, mixed>> */

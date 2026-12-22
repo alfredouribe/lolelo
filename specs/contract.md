@@ -1,4 +1,4 @@
-# Contrato — Fases 1–2 (v0.7.0)
+# Contrato — Fases 1–2 (v0.8.0)
 
 > **Fuente de verdad ejecutable:** DTOs en [`app/Data/`](../app/Data/) y enums en [`app/Data/Enums/`](../app/Data/Enums/). Tipos TS generados en [`resources/js/types/generated.ts`](../resources/js/types/generated.ts).
 > Este documento describe rutas, qué DTO usa cada una, reglas de validación, errores y rate limits. Si hay discrepancia entre este documento y un DTO, **gana el DTO** y se abre un CR para alinear el documento.
@@ -154,6 +154,7 @@ Token inexistente → 404 (HTML mínimo transparente en `show`, `ErrorData{code:
 | align | `TextAlign` | `left` \| `center` \| `right` |
 | transparentBackground | boolean | true → se ignora `colors.background` |
 | locale | `Locale` | Idioma de etiquetas del widget |
+| nameScale | integer | 50..150, múltiplo de 5; por defecto 100 (falta en JSON guardado → 100). Escala del Riot ID en plantillas *(CR-009, v0.8.0)* |
 
 - **`TemplateSummaryData`** `{ slug: TemplateSlug, name: string, description: string|null, version: number, defaultConfig: WidgetConfigData }`
 - **`WidgetSummaryData`** `{ id: string, name: string, mode: WidgetMode, templateSlug: TemplateSlug|null, templateName: string|null, player: PlayerData, queue: Queue, isActive: boolean, publicUrl: string, lastViewedAt: string|null, updatedAt: string }`

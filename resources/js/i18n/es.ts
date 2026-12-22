@@ -107,6 +107,7 @@ const es = {
     'editor.size.md': 'Mediano',
     'editor.size.lg': 'Grande',
     'editor.size.xl': 'Muy grande',
+    'editor.nameScale': 'Tamaño del nombre',
     'editor.align': 'Alineación',
     'editor.align.left': 'Izquierda',
     'editor.align.center': 'Centro',

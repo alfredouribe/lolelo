@@ -25,10 +25,10 @@ Fuente de verdad del proyecto (Spec-Driven Development). Si el código y una spe
 | [constitution.md](constitution.md) | Principios no negociables | ✅ Aprobado v0.1.0 |
 | [glossary.md](glossary.md) | Términos del dominio | ✅ Aprobado v0.1.0 |
 | [data-model.md](data-model.md) | Entidades, columnas, índices, relaciones | ✅ Aprobado v0.7.0 |
-| [contract.md](contract.md) | Rutas, props Inertia, endpoints JSON, errores (Fases 1–2) | ✅ Aprobado v0.3.0 |
+| [contract.md](contract.md) | Rutas, props Inertia, endpoints JSON, errores (Fases 1–2) | ✅ Aprobado v0.8.0 |
 | [decisions.md](decisions.md) | Decisiones de arquitectura | ✅ Aprobado v0.1.0 |
 | [CHANGELOG.md](CHANGELOG.md) | Historial de versiones del contrato y las specs | — |
-| [change-requests/](change-requests/) | Solicitudes de cambio al contrato | CR-001 en pausa (magic link) · CR-002 ✅ aplicado en v0.2.0 (jugador dentro del widget) · CR-004 ✅ v0.3.0 (modo código) · CR-005 ✅ v0.4.0 (8 templates y 8 starters) · CR-006 ✅ v0.5.0 (14 templates y 14 starters) · CR-007 ✅ v0.6.0 (landing es/en según el navegador) · CR-008 ✅ v0.7.0 (firma que gira en el overlay) |
+| [change-requests/](change-requests/) | Solicitudes de cambio al contrato | CR-001 en pausa (magic link) · CR-002 ✅ aplicado en v0.2.0 (jugador dentro del widget) · CR-004 ✅ v0.3.0 (modo código) · CR-005 ✅ v0.4.0 (8 templates y 8 starters) · CR-006 ✅ v0.5.0 (14 templates y 14 starters) · CR-007 ✅ v0.6.0 (landing es/en según el navegador) · CR-008 ✅ v0.7.0 (firma que gira en el overlay) · CR-009 ✅ v0.8.0 (el nombre se ajusta y tiene tamaño propio) |
 
 ### Features
 

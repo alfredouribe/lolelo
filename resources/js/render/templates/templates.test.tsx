@@ -28,6 +28,7 @@ function config(overrides: Partial<WidgetConfigData> = {}): WidgetConfigData {
         align: 'left',
         transparentBackground: false,
         locale: 'es',
+        nameScale: 100,
         ...overrides,
     };
 }

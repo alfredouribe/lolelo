@@ -17,6 +17,7 @@ const base = {
         align: 'left',
         transparentBackground: true,
         locale: 'es',
+        nameScale: 100,
     },
     pollIntervalSeconds: 5,
     serverTime: '2026-11-15T18:30:00Z',

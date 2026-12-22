@@ -101,6 +101,23 @@ describe('WidgetEditor — create', () => {
         });
     });
 
+    it('scales the name with a slider, live in the preview, and posts it (AC-004-27/28)', () => {
+        render(<WidgetEditor {...formPage(false)} />);
+        fireEvent.click(screen.getByRole('radio', { name: /Tarjeta/ }));
+        const slider = screen.getByRole('slider', { name: 'Tamaño del nombre' }) as HTMLInputElement;
+        expect(slider.value).toBe('100');
+        expect([slider.min, slider.max, slider.step]).toEqual(['50', '150', '5']);
+
+        fireEvent.change(slider, { target: { value: '70' } });
+
+        expect(screen.getByText('70 %')).toBeTruthy();
+        const root = screen.getByTestId('widget-preview').querySelector('[data-template="card"]') as HTMLElement;
+        expect(root.style.getPropertyValue('--w-name-scale')).toBe('0.7');
+        fireEvent.click(screen.getAllByRole('button', { name: 'Crear widget' })[0]!);
+        const [, data] = formCalls.post.mock.calls[0]!;
+        expect(data).toMatchObject({ config: { nameScale: 70 } });
+    });
+
     it('warns about low contrast with an opaque background (AC-004-12)', () => {
         render(<WidgetEditor {...formPage(false)} />);
         expect(screen.queryByText(/contrasta poco/)).toBeNull();
@@ -223,6 +240,7 @@ describe('WidgetEditor — code mode (007)', () => {
         expect(screen.queryByTestId('widget-preview')).toBeNull();
         expect(screen.getByText('Función nueva: si algo no se ve bien, avísanos')).toBeTruthy();
         expect(screen.getByLabelText('Idioma del widget')).toBeTruthy();
+        expect(screen.queryByRole('slider', { name: 'Tamaño del nombre' })).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: 'Línea compacta' }));
         fireEvent.click(screen.getByRole('radio', { name: 'Plantilla' }));

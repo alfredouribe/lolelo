@@ -16,6 +16,7 @@ function payload(over: Partial<WidgetRenderData> = {}): WidgetRenderData {
             align: 'left',
             transparentBackground: true,
             locale: 'es',
+            nameScale: 100,
         },
         status: 'ok',
         variables: null,
