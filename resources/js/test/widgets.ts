@@ -18,6 +18,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'left',
         transparentBackground: true,
         locale: 'es',
+        nameScale: 100,
     },
     card: {
         visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'winrate', 'streak'],
@@ -27,6 +28,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'left',
         transparentBackground: false,
         locale: 'es',
+        nameScale: 100,
     },
     'badge-only': {
         visibleFields: ['emblem', 'lp'],
@@ -36,6 +38,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'center',
         transparentBackground: true,
         locale: 'es',
+        nameScale: 100,
     },
     vertical: {
         visibleFields: ['emblem', 'rank', 'lp', 'wins_losses', 'winrate', 'streak', 'queue_label'],
@@ -45,6 +48,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'center',
         transparentBackground: true,
         locale: 'es',
+        nameScale: 100,
     },
     // CR-005
     neon: {
@@ -55,6 +59,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'left',
         transparentBackground: false,
         locale: 'es',
+        nameScale: 100,
     },
     esports: {
         visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
@@ -64,6 +69,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'left',
         transparentBackground: false,
         locale: 'es',
+        nameScale: 100,
     },
     glass: {
         visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
@@ -73,6 +79,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'left',
         transparentBackground: false,
         locale: 'es',
+        nameScale: 100,
     },
     split: {
         visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
@@ -82,6 +89,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'left',
         transparentBackground: false,
         locale: 'es',
+        nameScale: 100,
     },
     // CR-006
     clockwork: {
@@ -92,6 +100,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'left',
         transparentBackground: false,
         locale: 'es',
+        nameScale: 100,
     },
     abyss: {
         visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
@@ -101,6 +110,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'left',
         transparentBackground: false,
         locale: 'es',
+        nameScale: 100,
     },
     stripes: {
         visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
@@ -110,6 +120,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'left',
         transparentBackground: false,
         locale: 'es',
+        nameScale: 100,
     },
     forge: {
         visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
@@ -119,6 +130,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'left',
         transparentBackground: false,
         locale: 'es',
+        nameScale: 100,
     },
     circuit: {
         visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
@@ -128,6 +140,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'left',
         transparentBackground: false,
         locale: 'es',
+        nameScale: 100,
     },
     spectral: {
         visibleFields: ['icon', 'riot_id', 'emblem', 'rank', 'lp', 'wins_losses', 'streak'],
@@ -137,6 +150,7 @@ export const configs: Record<TemplateSummaryData['slug'], WidgetConfigData> = {
         align: 'left',
         transparentBackground: false,
         locale: 'es',
+        nameScale: 100,
     },
 };
 

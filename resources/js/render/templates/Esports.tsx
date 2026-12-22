@@ -139,7 +139,7 @@ export function Esports({ config, variables: v }: TemplateProps) {
                                         fontWeight: 800,
                                         textTransform: 'uppercase',
                                         letterSpacing: '0.04em',
-                                        maxWidth: '10em',
+                                        maxWidth: '12em',
                                         textShadow: '0 0.06em 0 rgba(0,0,0,.6)',
                                     }}
                                 />

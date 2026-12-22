@@ -14,6 +14,7 @@ const config: WidgetConfigData = {
     align: 'left',
     transparentBackground: false,
     locale: 'es',
+    nameScale: 100,
 };
 
 /** A template-like widget: #widget > [data-template] > panel, with a measurable panel. */

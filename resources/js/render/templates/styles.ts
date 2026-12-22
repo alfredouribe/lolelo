@@ -34,6 +34,7 @@ export function rootStyle(config: WidgetConfigData): CSSProperties {
         '--w-bg': config.transparentBackground ? 'transparent' : colors.background,
         '--w-win': colors.win,
         '--w-loss': colors.loss,
+        '--w-name-scale': String(config.nameScale / 100),
         boxSizing: 'border-box',
         color: 'var(--w-text)',
         fontFamily: FONT_STACK[config.fontFamily],
@@ -58,6 +59,31 @@ export function isVisible(config: WidgetConfigData, field: WidgetField): boolean
 /** Visible fields in the user's order, restricted to the ones a template can place. */
 export function orderedFields(config: WidgetConfigData, allowed: readonly WidgetField[]): WidgetField[] {
     return config.visibleFields.filter((f) => allowed.includes(f));
+}
+
+/** Smallest share of the (scaled) name size a long Riot ID may shrink to before the ellipsis. */
+export const NAME_MIN_FIT = 0.65;
+
+export const nameFont = (fit = 1) => `calc(var(--w-name-scale, 1) * ${fit}em)`;
+
+export const NAME_FONT = nameFont();
+
+/**
+ * Shrinks the name text so it fits its box. The floor is NAME_MIN_FIT of the template size (of the
+ * chosen size when nameScale < 100 %), so a big nameScale shows off short names without cutting long
+ * ones. Width is close to linear in font-size (letter-spacing in the template's em is not), so a few
+ * measures settle it; the ellipsis covers what is left.
+ */
+export function fitName(box: HTMLElement, text: HTMLElement): void {
+    text.style.fontSize = NAME_FONT;
+    if (box.clientWidth === 0) return;
+    const scale = Number.parseFloat(getComputedStyle(box).getPropertyValue('--w-name-scale')) || 1;
+    const min = Math.round((NAME_MIN_FIT / Math.max(1, scale)) * 1000) / 1000;
+    let fit = 1;
+    for (let i = 0; i < 4 && fit > min && box.scrollWidth > box.clientWidth; i++) {
+        fit = Math.max(min, Math.floor(fit * ((box.clientWidth - 1) / box.scrollWidth) * 1000) / 1000);
+        text.style.fontSize = nameFont(fit);
+    }
 }
 
 export const ellipsis: CSSProperties = {

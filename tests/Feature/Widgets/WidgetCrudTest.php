@@ -14,6 +14,7 @@ use App\Models\Widget;
 use App\Riot\Exceptions\RiotUnavailable;
 use Database\Seeders\TemplateSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 
 require_once __DIR__.'/WidgetTestHelpers.php';
 
@@ -126,6 +127,31 @@ it('validates the config against WidgetConfigData (AC-004-11, BR-004-2)', functi
     $this->actingAs($this->user)->from('/widgets/create')
         ->post('/widgets', widgetPayload(['config' => ['colors' => ['text' => 'red']], 'name' => '']))
         ->assertSessionHasErrors(['config.colors.text', 'name']);
+});
+
+it('saves the name scale (AC-004-27, CR-009)', function (): void {
+    $this->actingAs($this->user)->post('/widgets', widgetPayload(['config' => ['nameScale' => 70]]))
+        ->assertSessionHasNoErrors();
+
+    expect(Widget::sole()->config->nameScale)->toBe(70);
+});
+
+it('rejects a name scale out of range or off the 5 step (AC-004-27)', function (int $scale): void {
+    $this->actingAs($this->user)->from('/widgets/create')
+        ->post('/widgets', widgetPayload(['config' => ['nameScale' => $scale]]))
+        ->assertSessionHasErrors('config.nameScale');
+
+    expect(Widget::count())->toBe(0);
+})->with(['too small' => 45, 'too big' => 155, 'off step' => 72]);
+
+it('reads a stored config without nameScale as 100 (AC-004-27)', function (): void {
+    $this->actingAs($this->user)->post('/widgets', widgetPayload());
+    $widget = Widget::sole();
+    $config = json_decode((string) DB::table('widgets')->value('config'), true);
+    unset($config['nameScale']);
+    DB::table('widgets')->update(['config' => json_encode($config)]);
+
+    expect($widget->fresh()->config->nameScale)->toBe(100);
 });
 
 it('enforces the 20 widget limit (BR-004-1)', function (): void {

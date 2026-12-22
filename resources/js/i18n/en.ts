@@ -108,6 +108,7 @@ const en: Messages = {
     'editor.size.md': 'Medium',
     'editor.size.lg': 'Large',
     'editor.size.xl': 'Extra large',
+    'editor.nameScale': 'Name size',
     'editor.align': 'Alignment',
     'editor.align.left': 'Left',
     'editor.align.center': 'Center',

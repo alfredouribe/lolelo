@@ -52,7 +52,7 @@ El corazón del producto: el streamer elige un template minimalista, lo configur
   - `vertical`: columna angosta, elementos apilados.
   - `neon`, `esports`, `glass`, `split`: ver AC-004-25.
   - `clockwork`, `abyss`, `stripes`, `forge`, `circuit`, `spectral`: ver AC-004-26.
-- **AC-004-18** Cada template respeta `visibleFields` (oculta lo no listado), colores, fuente, tamaño (escala: sm 0.75, md 1, lg 1.5, xl 2), alineación y fondo transparente; maneja sin clasificar (oculta LP, muestra "Sin clasificar"), Master+ (sin división), racha 0 (oculta racha) y nombres largos (ellipsis).
+- **AC-004-18** Cada template respeta `visibleFields` (oculta lo no listado), colores, fuente, tamaño (escala: sm 0.75, md 1, lg 1.5, xl 2), alineación y fondo transparente; maneja sin clasificar (oculta LP, muestra "Sin clasificar"), Master+ (sin división), racha 0 (oculta racha) y nombres largos: la letra del Riot ID se reduce lo necesario, hasta el 65 % de su tamaño, para que quepa en su espacio sin mover la plantilla; si aún no cabe, ellipsis *(CR-009)*.
 - **AC-004-19** Racha: "🔥 3V" / "3 victorias seguidas" según espacio, color `win`; derrotas con color `loss`. Etiquetas traducidas por `config.locale`. *(Íconos SVG propios, no emojis, para consistencia en OBS.)*
 - **AC-004-25** *(CR-005, v0.4.0)* Cuatro templates decorativos, todos con las reglas de AC-004-18/19 (orden de bloques fijo por diseño, como `card`); `transparentBackground` quita el relleno pero conserva el marco; solo CSS (sin imágenes nuevas); segundos tonos derivados de los 5 colores; el lugar del "LP de la sesión" muestra la racha hasta la 010:
   - `neon` (Neón): marco neón con esquinas cortadas (degradado `accent` → `loss`), ícono hexagonal, Riot ID grande y chips de rango, LP y W/L; racha a la derecha.
@@ -66,6 +66,8 @@ El corazón del producto: el streamer elige un template minimalista, lo configur
   - `forge` (Forja): anillo de bloques de piedra con bloques salientes, runas en `accent` (formas CSS), lava y chispas.
   - `circuit` (Circuito): doble marco con esquinas cortadas en `accent`, segmentos gruesos, rejilla y una pestaña inferior que muestra la cola si `queue_label` está visible.
   - `spectral` (Espectral): niebla y llamas en `accent` alrededor del panel, una cadena a la izquierda y torres a contraluz a la derecha.
+- **AC-004-27** *(CR-009, v0.8.0)* `config.nameScale` (50..150, múltiplo de 5, por defecto 100) escala el Riot ID en todas las plantillas, sobre el tamaño que cada una le da; el ajuste de AC-004-18 parte de ese tamaño y su mínimo es el 65 % del tamaño normal (o del elegido, si es menor que 100 %). Un `config` guardado sin `nameScale` se lee como 100. Fuera de rango o fuera del paso de 5 → 422 con clave `config.nameScale`. En modo código no se aplica.
+- **AC-004-28** *(CR-009)* En modo plantilla, el editor tiene un deslizador "Tamaño del nombre" (50–150 %, paso 5) con su valor visible y etiqueta accesible. La vista previa cambia al moverlo y el valor se guarda con el resto de `config`.
 
 ## Reglas de negocio
 - **BR-004-1** Máximo 20 widgets por usuario (`LimitsData.maxWidgets`).
