@@ -4,7 +4,36 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/*
+ * CR-010 — ShowmElo palette. Official: Obsidian #0D0D14 (ink-950), Graphite #17171F (ink-900),
+ * Violet #9B5DFF (brand-500), Lavender #C9B5FF (brand-300), White. Other steps are derived.
+ * Buttons: brand-500 with ink-950 text (4.98:1, AA); white on Violet is 3.89:1 and fails.
+ */
 @theme {
+    --color-brand-50: #f5f0ff;
+    --color-brand-100: #ede4ff;
+    --color-brand-200: #ddccff;
+    --color-brand-300: #c9b5ff;
+    --color-brand-400: #b38bff;
+    --color-brand-500: #9b5dff;
+    --color-brand-600: #8645f0;
+    --color-brand-700: #7034d4;
+    --color-brand-800: #5a2aaa;
+    --color-brand-900: #472385;
+    --color-brand-950: #2a1452;
+
+    --color-ink-50: #f9f9fb;
+    --color-ink-100: #f4f4f8;
+    --color-ink-200: #e6e6ee;
+    --color-ink-300: #d6d6e3;
+    --color-ink-400: #a3a3b8;
+    --color-ink-500: #82829c;
+    --color-ink-600: #52526a;
+    --color-ink-700: #3a3a48;
+    --color-ink-800: #24242f;
+    --color-ink-900: #17171f;
+    --color-ink-950: #0d0d14;
+
     --font-sans:
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';

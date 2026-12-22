@@ -28,7 +28,7 @@ export default function RefreshButton({ href }: { href: string }) {
             type="button"
             onClick={refresh}
             disabled={cooldown > 0}
-            className="rounded-md px-2 py-1 text-xs text-neutral-300 hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="text-ink-300 hover:bg-ink-800 rounded-md px-2 py-1 text-xs disabled:cursor-not-allowed disabled:opacity-50"
         >
             {cooldown > 0 ? t('sync.refreshIn', { seconds: cooldown }) : t('sync.refresh')}
         </button>

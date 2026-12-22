@@ -38,8 +38,8 @@ export default function LanguageSwitch() {
                         onClick={() => pick(option)}
                         className={
                             option === locale
-                                ? 'font-semibold text-neutral-100'
-                                : 'cursor-pointer hover:text-neutral-200 hover:underline'
+                                ? 'text-ink-100 font-semibold'
+                                : 'hover:text-ink-200 cursor-pointer hover:underline'
                         }
                     >
                         {label}

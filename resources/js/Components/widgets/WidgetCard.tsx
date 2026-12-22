@@ -13,18 +13,18 @@ export default function WidgetCard({ widget, locale }: { widget: WidgetSummaryDa
     const { player } = widget;
 
     return (
-        <article className="flex flex-col gap-4 rounded-xl border border-neutral-800 bg-neutral-900/60 p-5">
+        <article className="border-ink-800 bg-ink-900/60 flex flex-col gap-4 rounded-xl border p-5">
             <header className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                     <h2 className="truncate font-semibold">{widget.name}</h2>
-                    <p className="text-xs text-neutral-500">
+                    <p className="text-ink-500 text-xs">
                         {widget.mode === 'custom' ? t('widget.code') : widget.templateName} ·{' '}
                         {t(`widget.queue.${widget.queue}`)}
                     </p>
                 </div>
                 <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${
-                        widget.isActive ? 'bg-emerald-500/15 text-emerald-300' : 'bg-neutral-700/60 text-neutral-300'
+                        widget.isActive ? 'bg-emerald-500/15 text-emerald-300' : 'bg-ink-700/60 text-ink-300'
                     }`}
                 >
                     {widget.isActive ? t('widget.active') : t('widget.paused')}
@@ -33,15 +33,15 @@ export default function WidgetCard({ widget, locale }: { widget: WidgetSummaryDa
 
             <div className="flex items-center gap-3">
                 {player.iconUrl ? (
-                    <img src={player.iconUrl} alt="" className="h-10 w-10 rounded-full border border-amber-500/40" />
+                    <img src={player.iconUrl} alt="" className="border-brand-500/40 h-10 w-10 rounded-full border" />
                 ) : (
-                    <span className="h-10 w-10 rounded-full bg-neutral-800" aria-hidden="true" />
+                    <span className="bg-ink-800 h-10 w-10 rounded-full" aria-hidden="true" />
                 )}
                 <div className="min-w-0">
                     <p className="truncate text-sm font-medium">
                         {player.gameName}
-                        <span className="text-neutral-500">#{player.tagLine}</span>
-                        <span className="ml-2 rounded bg-neutral-800 px-1.5 py-0.5 text-[10px] text-neutral-400">
+                        <span className="text-ink-500">#{player.tagLine}</span>
+                        <span className="bg-ink-800 text-ink-400 ml-2 rounded px-1.5 py-0.5 text-[10px]">
                             {player.platform}
                         </span>
                     </p>
@@ -49,7 +49,7 @@ export default function WidgetCard({ widget, locale }: { widget: WidgetSummaryDa
                 </div>
             </div>
 
-            <p className="text-xs text-neutral-500">
+            <p className="text-ink-500 text-xs">
                 {widget.lastViewedAt
                     ? t('widget.lastViewed', { when: relativeTime(widget.lastViewedAt, locale) })
                     : t('widget.neverViewed')}
@@ -59,7 +59,7 @@ export default function WidgetCard({ widget, locale }: { widget: WidgetSummaryDa
                 <CopyButton text={widget.publicUrl} />
                 <Link
                     href={route('widgets.edit', widget.id)}
-                    className="rounded-lg border border-neutral-700 px-3 py-1.5 text-sm hover:bg-neutral-800"
+                    className="border-ink-700 hover:bg-ink-800 rounded-lg border px-3 py-1.5 text-sm"
                 >
                     {t('widget.edit')}
                 </Link>

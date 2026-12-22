@@ -9,7 +9,7 @@
 - Fechas ISO 8601 UTC. Nulos explícitos (`null`), nunca campos ausentes.
 - Enums como strings (uniones literales en TS).
 - Rutas nombradas expuestas al frontend vía Ziggy ([D-15](decisions.md#d-15)).
-- Dominio principal: `APP_URL` (p. ej. `https://lolelo.test`). Dominio de render: `RENDER_DOMAIN` (p. ej. `render.lolelo.test`).
+- Dominio principal: `APP_URL` (producción `https://showmelo.site`; local `http://lolelo.test`). Dominio de render: `RENDER_DOMAIN` (producción `render.showmelo.site`; local `render.lolelo.test`).
 - Acciones Inertia (POST/PUT/PATCH/DELETE): éxito → `redirect` + flash; error de negocio → errores de validación por campo ([D-09](decisions.md#d-09)).
 - Endpoints JSON: éxito 200 con el DTO; error → `ErrorData` con el status HTTP indicado; validación → 422 estándar de Laravel. *Nota de implementación:* un `Data` devuelto directamente desde un POST responde **201** (comportamiento de laravel-data); usar `response()->json($dto)` para cumplir el 200.
 

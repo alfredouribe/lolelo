@@ -38,12 +38,12 @@ export default function DiagnosticsList({
                     <button
                         type="button"
                         onClick={() => onGo(d)}
-                        className={`flex w-full items-start gap-2 rounded px-2 py-1 text-left hover:bg-neutral-800 ${
-                            d.severity === 'error' ? 'text-red-300' : 'text-amber-300'
+                        className={`hover:bg-ink-800 flex w-full items-start gap-2 rounded px-2 py-1 text-left ${
+                            d.severity === 'error' ? 'text-red-300' : 'text-brand-300'
                         }`}
                     >
                         <span aria-hidden="true">{d.severity === 'error' ? '✕' : '⚠'}</span>
-                        <span className="shrink-0 font-mono text-neutral-500">
+                        <span className="text-ink-500 shrink-0 font-mono">
                             {d.source.toUpperCase()} {d.line}:{d.column}
                         </span>
                         <span>{d.message}</span>

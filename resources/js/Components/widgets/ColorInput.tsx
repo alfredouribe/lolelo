@@ -19,7 +19,7 @@ export default function ColorInput({ label, value, onChange, error }: Props) {
 
     return (
         <div className="flex flex-col gap-1">
-            <label htmlFor={id} className="text-xs text-neutral-400">
+            <label htmlFor={id} className="text-ink-400 text-xs">
                 {label}
             </label>
             <div className="flex items-center gap-2">
@@ -30,7 +30,7 @@ export default function ColorInput({ label, value, onChange, error }: Props) {
                     tabIndex={-1}
                     value={value.slice(0, 7).toLowerCase()}
                     onChange={(e) => onChange(`${e.target.value.toUpperCase()}${alpha}`)}
-                    className="h-8 w-10 cursor-pointer rounded border border-neutral-700 bg-transparent"
+                    className="border-ink-700 h-8 w-10 cursor-pointer rounded border bg-transparent"
                 />
                 <input
                     id={id}
@@ -44,7 +44,7 @@ export default function ColorInput({ label, value, onChange, error }: Props) {
                     onBlur={() => setText(value)}
                     aria-invalid={error ? true : undefined}
                     aria-describedby={error ? errorId : undefined}
-                    className="w-28 rounded-md border border-neutral-700 bg-neutral-900 px-2 py-1 font-mono text-xs uppercase focus:border-amber-500 focus:outline-none"
+                    className="border-ink-700 bg-ink-900 focus:border-brand-500 w-28 rounded-md border px-2 py-1 font-mono text-xs uppercase focus:outline-none"
                 />
             </div>
             {error && (

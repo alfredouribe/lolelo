@@ -21,7 +21,7 @@ export default function Edit({ user, locales }: ProfilePageData) {
     };
 
     const field =
-        'rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none';
+        'rounded-lg border border-ink-700 bg-ink-900 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none';
 
     return (
         <AppLayout>
@@ -33,7 +33,7 @@ export default function Edit({ user, locales }: ProfilePageData) {
                         <Avatar name={user.name} url={user.avatarUrl} size={56} />
                         <div>
                             <h1 className="text-2xl font-bold">{t('profile.title')}</h1>
-                            <p className="text-sm text-neutral-400">{t('profile.subtitle')}</p>
+                            <p className="text-ink-400 text-sm">{t('profile.subtitle')}</p>
                         </div>
                     </div>
 
@@ -70,7 +70,7 @@ export default function Edit({ user, locales }: ProfilePageData) {
                                 disabled
                                 className={`${field} opacity-60`}
                             />
-                            <p className="text-xs text-neutral-500">{t('profile.emailHint')}</p>
+                            <p className="text-ink-500 text-xs">{t('profile.emailHint')}</p>
                         </div>
 
                         <div className="flex flex-col gap-1.5">
@@ -102,7 +102,7 @@ export default function Edit({ user, locales }: ProfilePageData) {
                             <button
                                 type="submit"
                                 disabled={form.processing || !form.isDirty}
-                                className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-neutral-950 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="bg-brand-500 text-ink-950 hover:bg-brand-400 rounded-lg px-4 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {form.processing ? t('profile.saving') : t('profile.save')}
                             </button>
@@ -112,7 +112,7 @@ export default function Edit({ user, locales }: ProfilePageData) {
 
                 <section className="flex flex-col gap-3 rounded-xl border border-red-900/60 p-5">
                     <h2 className="font-semibold text-red-400">{t('danger.title')}</h2>
-                    <p className="text-sm text-neutral-400">{t('danger.description')}</p>
+                    <p className="text-ink-400 text-sm">{t('danger.description')}</p>
                     <div>
                         <button
                             type="button"

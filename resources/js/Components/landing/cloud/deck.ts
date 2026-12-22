@@ -140,7 +140,7 @@ const PLAYERS: Player[] = [
 ];
 
 const PALETTES: Pick<WidgetColorsData, 'accent' | 'background'>[] = [
-    { accent: '#f59e0b', background: '#111318' },
+    { accent: '#9b5dff', background: '#0d0d14' },
     { accent: '#38bdf8', background: '#0b1220' },
     { accent: '#a78bfa', background: '#14111f' },
     { accent: '#34d399', background: '#0c1713' },

@@ -1,4 +1,4 @@
-# Constitución — [NOMBRE_PRODUCTO]
+# Constitución — ShowmElo
 
 > Principios no negociables. Cualquier excepción requiere un Change Request aprobado que modifique este documento.
 > Versión: 0.1.0

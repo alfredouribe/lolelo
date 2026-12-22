@@ -43,19 +43,19 @@ export default function ConfirmDialog({
                 e.preventDefault();
                 onCancel();
             }}
-            className="m-auto w-full max-w-md rounded-xl border border-neutral-700 bg-neutral-900 p-6 text-neutral-100 backdrop:bg-black/70"
+            className="border-ink-700 bg-ink-900 text-ink-100 m-auto w-full max-w-md rounded-xl border p-6 backdrop:bg-black/70"
         >
             {open && (
                 <div className="flex flex-col gap-4">
                     <h2 id={titleId} className="text-lg font-semibold">
                         {title}
                     </h2>
-                    {children && <div className="text-sm text-neutral-400">{children}</div>}
+                    {children && <div className="text-ink-400 text-sm">{children}</div>}
                     <div className="flex justify-end gap-2">
                         <button
                             type="button"
                             onClick={onCancel}
-                            className="rounded-lg px-4 py-2 text-sm text-neutral-300 hover:bg-neutral-800"
+                            className="text-ink-300 hover:bg-ink-800 rounded-lg px-4 py-2 text-sm"
                         >
                             {cancelLabel}
                         </button>
@@ -66,7 +66,7 @@ export default function ConfirmDialog({
                             className={`rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50 ${
                                 danger
                                     ? 'bg-red-600 text-white hover:bg-red-500'
-                                    : 'bg-amber-500 text-neutral-950 hover:bg-amber-400'
+                                    : 'bg-brand-500 text-ink-950 hover:bg-brand-400'
                             }`}
                         >
                             {confirmLabel}

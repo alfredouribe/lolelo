@@ -9,7 +9,7 @@ import { vi } from 'vitest';
 import type { SharedPropsData } from '@/types/generated';
 
 export const sharedProps = (overrides: Partial<SharedPropsData> = {}): SharedPropsData => ({
-    appName: 'lolelo',
+    appName: 'ShowmElo',
     locale: 'es',
     auth: { user: null },
     flash: { success: null, error: null },

@@ -31,7 +31,7 @@ export default function WidgetPreview({ slug, config, variables, mode }: Props) 
                     type="button"
                     onClick={() => setDark((d) => !d)}
                     aria-pressed={!dark}
-                    className="rounded-md px-2 py-1 text-xs text-neutral-400 hover:bg-neutral-800"
+                    className="text-ink-400 hover:bg-ink-800 rounded-md px-2 py-1 text-xs"
                 >
                     {dark ? t('preview.light') : t('preview.dark')}
                 </button>
@@ -39,7 +39,7 @@ export default function WidgetPreview({ slug, config, variables, mode }: Props) 
 
             <div
                 data-testid="widget-preview"
-                className="relative flex min-h-48 items-center overflow-auto rounded-xl border border-neutral-800 p-6"
+                className="border-ink-800 relative flex min-h-48 items-center overflow-auto rounded-xl border p-6"
                 style={{
                     backgroundImage: `conic-gradient(${a} 25%, ${b} 0 50%, ${a} 0 75%, ${b} 0)`,
                     backgroundSize: '24px 24px',
@@ -47,8 +47,8 @@ export default function WidgetPreview({ slug, config, variables, mode }: Props) 
             >
                 {mode === 'pending' ? (
                     <div className="flex w-full flex-col items-center gap-3" role="status">
-                        <span className="h-10 w-64 max-w-full animate-pulse rounded-full bg-neutral-500/40" />
-                        <span className="text-xs text-neutral-300">{t('preview.pending')}</span>
+                        <span className="bg-ink-500/40 h-10 w-64 max-w-full animate-pulse rounded-full" />
+                        <span className="text-ink-300 text-xs">{t('preview.pending')}</span>
                     </div>
                 ) : (
                     <div className="w-full">
@@ -57,8 +57,8 @@ export default function WidgetPreview({ slug, config, variables, mode }: Props) 
                 )}
             </div>
 
-            {mode === 'sample' && <p className="text-xs text-amber-300">{t('preview.sample')}</p>}
-            {mode === 'stale' && <p className="text-xs text-neutral-500">{t('preview.stale')}</p>}
+            {mode === 'sample' && <p className="text-brand-300 text-xs">{t('preview.sample')}</p>}
+            {mode === 'stale' && <p className="text-ink-500 text-xs">{t('preview.stale')}</p>}
         </section>
     );
 }

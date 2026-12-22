@@ -91,6 +91,6 @@ Modo código (007), duplicar widget, carpetas/etiquetas, compartir en galería (
 - Rutas: `dashboard`, `widgets.create|store|edit|update|destroy`.
 
 ## Preguntas abiertas
-- **Q-004-1** ¿Marca de agua "hecho con [NOMBRE_PRODUCTO]" en widgets gratuitos desde el MVP? (Fase 3 la quita en premium.) *Propuesta: no en MVP, para ganar adopción.* **→ Resuelta 2026-11-16: se acepta la propuesta.**
+- **Q-004-1** ¿Marca de agua "hecho con ShowmElo" en widgets gratuitos desde el MVP? (Fase 3 la quita en premium.) *Propuesta: no en MVP, para ganar adopción.* **→ Resuelta 2026-11-16: se acepta la propuesta.**
 - **Q-004-2** ¿Dimensiones sugeridas para OBS por template? Necesitamos mockups finales para fijarlas. **→ Pendiente de producto (no bloquea la implementación).**
 - **Q-004-3** ¿Diseño visual de los 4 templates? Esta spec define estructura y comportamiento; falta dirección de arte (referencias, paleta por defecto). **→ Pendiente de producto (no bloquea la implementación).**

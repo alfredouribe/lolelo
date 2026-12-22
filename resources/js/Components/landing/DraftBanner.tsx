@@ -16,11 +16,11 @@ export default function DraftBanner({ canCreate }: { canCreate: boolean }) {
     return (
         <section
             data-testid="draft-banner"
-            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3"
+            className="border-brand-500/40 bg-brand-500/10 mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3"
         >
             <div>
-                <h2 className="text-sm font-semibold text-amber-200">{t('dashboard.draftTitle')}</h2>
-                <p className="text-sm text-neutral-300">{t('dashboard.draftBody', { riotId: draft.riotId })}</p>
+                <h2 className="text-brand-200 text-sm font-semibold">{t('dashboard.draftTitle')}</h2>
+                <p className="text-ink-300 text-sm">{t('dashboard.draftBody', { riotId: draft.riotId })}</p>
             </div>
             <div className="flex items-center gap-2">
                 <button
@@ -29,13 +29,13 @@ export default function DraftBanner({ canCreate }: { canCreate: boolean }) {
                         clearTryDraft();
                         setDraft(null);
                     }}
-                    className="rounded-md px-3 py-1.5 text-sm text-neutral-300 hover:bg-neutral-800"
+                    className="text-ink-300 hover:bg-ink-800 rounded-md px-3 py-1.5 text-sm"
                 >
                     {t('dashboard.draftDiscard')}
                 </button>
                 <Link
                     href={`${route('widgets.create')}?draft=1`}
-                    className="rounded-md bg-amber-500 px-3 py-1.5 text-sm font-semibold text-neutral-950 hover:bg-amber-400"
+                    className="bg-brand-500 text-ink-950 hover:bg-brand-400 rounded-md px-3 py-1.5 text-sm font-semibold"
                 >
                     {t('dashboard.draftContinue')}
                 </Link>

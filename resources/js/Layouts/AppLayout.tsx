@@ -25,7 +25,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                         key={link.name}
                         href={link.href}
                         aria-current={active ? 'page' : undefined}
-                        className={active ? 'text-white' : 'text-neutral-400 hover:text-white'}
+                        className={active ? 'text-white' : 'text-ink-400 hover:text-white'}
                     >
                         {link.label}
                     </Link>

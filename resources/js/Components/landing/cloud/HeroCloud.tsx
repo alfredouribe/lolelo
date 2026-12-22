@@ -91,22 +91,22 @@ export default function HeroCloud({ header, templates, sample, onTry }: Props) {
     );
 
     return (
-        <section className="relative h-[220vh] bg-[#05060b]" aria-labelledby="hero-title">
+        <section className="bg-ink-950 relative h-[220vh]" aria-labelledby="hero-title">
             <div className="sticky top-0 z-[300]">{header}</div>
             <div className="sticky top-0 -mt-16 h-svh overflow-hidden">
                 <div className="pointer-events-none absolute inset-0 z-[200] flex items-center justify-center px-6 pt-16">
                     <div className="flex max-w-4xl flex-col items-center gap-6 text-center">
                         <p
-                            className="hero-fade pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0d1117]/80 px-3 py-1 text-xs font-medium text-white/70 backdrop-blur-sm"
+                            className="hero-fade bg-ink-900/80 pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 text-xs font-medium text-white/70 backdrop-blur-sm"
                             style={{ animationDelay: '0.2s' }}
                         >
-                            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                            <span aria-hidden="true" className="bg-brand-400 h-1.5 w-1.5 rounded-full" />
                             {t('landing.heroBadge', { count: templates.length })}
                         </p>
 
                         <h1
                             id="hero-title"
-                            className="pointer-events-auto font-['Inter',ui-sans-serif,system-ui,sans-serif] text-5xl leading-[1.05] font-medium tracking-[-0.04em] text-[#e7e8ec] [text-shadow:0_2px_24px_#05060b] md:text-7xl"
+                            className="pointer-events-auto font-['Inter',ui-sans-serif,system-ui,sans-serif] text-5xl leading-[1.05] font-medium tracking-[-0.04em] text-white [text-shadow:0_2px_24px_#0d0d14] md:text-7xl"
                         >
                             <span className="block">{line1.map(word)}</span>
                             <span className="block">
@@ -122,7 +122,7 @@ export default function HeroCloud({ header, templates, sample, onTry }: Props) {
                                         aria-hidden="true"
                                         viewBox="0 0 200 20"
                                         preserveAspectRatio="none"
-                                        className="absolute -bottom-[0.06em] left-0 h-[0.18em] w-full overflow-visible text-amber-400"
+                                        className="text-brand-400 absolute -bottom-[0.06em] left-0 h-[0.18em] w-full overflow-visible"
                                     >
                                         <path
                                             className="hero-underline"
@@ -140,7 +140,7 @@ export default function HeroCloud({ header, templates, sample, onTry }: Props) {
                         </h1>
 
                         <p
-                            className="hero-fade max-w-xl text-base text-pretty text-white/70 [text-shadow:0_1px_14px_#05060b,0_0_4px_#05060b] md:text-lg"
+                            className="hero-fade max-w-xl text-base text-pretty text-white/70 [text-shadow:0_1px_14px_#0d0d14,0_0_4px_#0d0d14] md:text-lg"
                             style={{ animationDelay: `${accentDelay + 0.2}s` }}
                         >
                             {t('landing.heroLead1')}
@@ -154,14 +154,14 @@ export default function HeroCloud({ header, templates, sample, onTry }: Props) {
                             {auth.user && dashboard ? (
                                 <Link
                                     href={dashboard}
-                                    className="inline-flex h-10 items-center rounded-full bg-[#e7e8ec] px-6 text-sm font-medium text-neutral-950 hover:bg-white"
+                                    className="bg-brand-500 text-ink-950 hover:bg-brand-400 inline-flex h-10 items-center rounded-full px-6 text-sm font-medium"
                                 >
                                     {t('landing.goToPanel')} →
                                 </Link>
                             ) : (
                                 <a
                                     href="#try"
-                                    className="inline-flex h-10 items-center rounded-full bg-[#e7e8ec] px-6 text-sm font-medium text-neutral-950 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                                    className="bg-brand-500 text-ink-950 hover:bg-brand-400 focus-visible:outline-brand-400 inline-flex h-10 items-center rounded-full px-6 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
                                 >
                                     {t('landing.tryLink')} →
                                 </a>
@@ -185,7 +185,7 @@ export default function HeroCloud({ header, templates, sample, onTry }: Props) {
                     className="hero-fade pointer-events-none absolute inset-x-0 bottom-6 z-[200] flex justify-center px-6"
                     style={{ animationDelay: `${accentDelay + 0.5}s` }}
                 >
-                    <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0d1117]/80 px-3.5 py-1.5 text-xs font-medium text-white/70 shadow-sm backdrop-blur-sm">
+                    <p className="bg-ink-900/80 inline-flex items-center gap-2 rounded-full border border-white/10 px-3.5 py-1.5 text-xs font-medium text-white/70 shadow-sm backdrop-blur-sm">
                         <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12">
                             <path
                                 d="M8 1.5v13M4.5 5 8 1.5 11.5 5M4.5 11 8 14.5 11.5 11"

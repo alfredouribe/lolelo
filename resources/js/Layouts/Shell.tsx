@@ -6,6 +6,7 @@ import GoogleSignInButton from '@/Components/GoogleSignInButton';
 import SiteFooter from '@/Components/SiteFooter';
 import UserMenu from '@/Components/UserMenu';
 import { useT } from '@/i18n';
+import { LOGO } from '@/lib/brand';
 import { routeIf } from '@/lib/routes';
 import type { SharedPropsData } from '@/types/generated';
 
@@ -28,10 +29,12 @@ export default function Shell({ nav, hero, footer, children }: Props) {
     const brandHref = (auth.user ? routeIf('dashboard') : null) ?? routeIf('home') ?? '/';
 
     const header = (
-        <header className={hero ? 'flex h-16 items-center px-6' : 'border-b border-neutral-800 px-6 py-3'}>
+        <header className={hero ? 'flex h-16 items-center px-6' : 'border-ink-800 border-b px-6 py-3'}>
             <div className={`mx-auto flex w-full items-center gap-6 ${hero ? 'max-w-[1280px]' : 'max-w-5xl'}`}>
-                <Link href={brandHref} className="min-w-0 truncate text-lg font-bold tracking-tight text-amber-400">
-                    {appName}
+                <Link href={brandHref} className="flex shrink-0 items-center" aria-label={appName}>
+                    {/* CR-010: full wordmark from sm up, the symbol alone on narrow phones. */}
+                    <img src={LOGO.horizontal} alt="" width={208} height={28} className="hidden h-7 w-auto sm:block" />
+                    <img src={LOGO.symbol} alt="" width={31} height={28} className="h-7 w-auto sm:hidden" />
                 </Link>
                 {nav}
                 <div className="ml-auto shrink-0">
@@ -42,9 +45,9 @@ export default function Shell({ nav, hero, footer, children }: Props) {
     );
 
     return (
-        <div className="flex min-h-screen flex-col bg-neutral-950 text-neutral-100">
+        <div className="bg-ink-950 text-ink-100 flex min-h-screen flex-col">
             {stubs && (
-                <p className="bg-amber-400 px-4 py-1 text-center text-xs font-semibold text-amber-950">
+                <p className="bg-brand-400 text-brand-950 px-4 py-1 text-center text-xs font-semibold">
                     {t('app.stubsBanner')}
                 </p>
             )}

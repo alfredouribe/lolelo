@@ -30,34 +30,34 @@ export default function ObsUrlPanel({ url, slug, size, onRegenerate, regeneratin
 
     return (
         <section
-            className="flex flex-col gap-3 rounded-xl border border-amber-500/40 bg-amber-500/5 p-4"
+            className="border-brand-500/40 bg-brand-500/5 flex flex-col gap-3 rounded-xl border p-4"
             data-testid="obs-panel"
         >
-            <h2 className="text-sm font-semibold text-amber-300">{t('obs.title')}</h2>
+            <h2 className="text-brand-300 text-sm font-semibold">{t('obs.title')}</h2>
             <div className="flex flex-wrap items-center gap-2">
                 <input
                     readOnly
                     value={url}
                     aria-label={t('obs.title')}
                     onFocus={(e) => e.currentTarget.select()}
-                    className="min-w-0 flex-1 rounded-md border border-neutral-700 bg-neutral-950 px-2 py-1.5 font-mono text-xs"
+                    className="border-ink-700 bg-ink-950 min-w-0 flex-1 rounded-md border px-2 py-1.5 font-mono text-xs"
                 />
                 <CopyButton text={url} />
             </div>
-            <ol className="list-decimal space-y-1 pl-5 text-xs text-neutral-300">
+            <ol className="text-ink-300 list-decimal space-y-1 pl-5 text-xs">
                 <li>{t('obs.step1')}</li>
                 <li>{t(slug ? 'obs.step2' : 'obs.step2Custom', { width, height })}</li>
                 <li>{t('obs.step3')}</li>
             </ol>
-            <p className="text-xs text-neutral-400">{t('obs.brand', { app: appName, host })}</p>
+            <p className="text-ink-400 text-xs">{t('obs.brand', { app: appName, host })}</p>
             <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs text-neutral-500">{t('obs.private')}</p>
+                <p className="text-ink-500 text-xs">{t('obs.private')}</p>
                 {onRegenerate && (
                     <button
                         type="button"
                         onClick={() => setConfirming(true)}
                         disabled={regenerating}
-                        className="rounded-md border border-neutral-700 px-2.5 py-1 text-xs text-neutral-300 hover:border-neutral-500 hover:text-white disabled:opacity-50"
+                        className="border-ink-700 text-ink-300 hover:border-ink-500 rounded-md border px-2.5 py-1 text-xs hover:text-white disabled:opacity-50"
                     >
                         {regenerating ? t('obs.regenerating') : t('obs.regenerate')}
                     </button>

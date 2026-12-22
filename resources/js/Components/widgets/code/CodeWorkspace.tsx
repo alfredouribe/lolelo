@@ -112,7 +112,7 @@ export default function CodeWorkspace(props: CodeWorkspaceProps) {
                 {readOnly && (
                     <p
                         role="status"
-                        className="rounded-lg border border-amber-800 bg-amber-950/40 p-3 text-sm text-amber-200"
+                        className="border-brand-800 bg-brand-950/40 text-brand-200 rounded-lg border p-3 text-sm"
                     >
                         {t('code.paused')}
                     </p>
@@ -141,7 +141,7 @@ export default function CodeWorkspace(props: CodeWorkspaceProps) {
                     </div>
                 )}
 
-                <div className="flex flex-wrap items-end justify-between gap-2 border-b border-neutral-800">
+                <div className="border-ink-800 flex flex-wrap items-end justify-between gap-2 border-b">
                     <div role="tablist" className="flex gap-1">
                         {TABS.map((name) => (
                             <button
@@ -152,14 +152,14 @@ export default function CodeWorkspace(props: CodeWorkspaceProps) {
                                 onClick={() => setTab(name)}
                                 className={`-mb-px rounded-t-md border-b-2 px-4 py-1.5 text-sm font-medium ${
                                     tab === name
-                                        ? 'border-amber-500 text-white'
-                                        : 'border-transparent text-neutral-400 hover:text-neutral-200'
+                                        ? 'border-brand-500 text-white'
+                                        : 'text-ink-400 hover:text-ink-200 border-transparent'
                                 }`}
                                 data-testid={`tab-${name}`}
                             >
                                 {name.toUpperCase()}
                                 {values[name] !== saved[name] && (
-                                    <span className="ml-1 text-amber-400" aria-label={t('code.unsavedTab')}>
+                                    <span className="text-brand-400 ml-1" aria-label={t('code.unsavedTab')}>
                                         •
                                     </span>
                                 )}
@@ -171,7 +171,7 @@ export default function CodeWorkspace(props: CodeWorkspaceProps) {
                             <StarterMenu starters={props.starters} hasContent={!empty} onPick={pickStarter} />
                         )}
                         <span
-                            className={`text-xs tabular-nums ${sizes[tab] > MAX_CODE_BYTES ? 'text-red-400' : 'text-neutral-500'}`}
+                            className={`text-xs tabular-nums ${sizes[tab] > MAX_CODE_BYTES ? 'text-red-400' : 'text-ink-500'}`}
                             data-testid="code-size"
                         >
                             {formatKb(sizes[tab], locale)} / 50 KB
@@ -179,7 +179,7 @@ export default function CodeWorkspace(props: CodeWorkspaceProps) {
                     </div>
                 </div>
 
-                <div className="h-[460px] overflow-hidden rounded-lg border border-neutral-800">
+                <div className="border-ink-800 h-[460px] overflow-hidden rounded-lg border">
                     {TABS.map((name) => (
                         <div key={name} className={`h-full ${tab === name ? '' : 'hidden'}`} role="tabpanel">
                             <CodeEditor

@@ -2,6 +2,14 @@
 
 Formato: [SemVer](https://semver.org/lang/es/). Ver regla C-CON-5 en la constitución.
 
+## [0.8.1] — 2026-12-21 — ✅ APROBADO ([CR-010](change-requests/CR-010-showmelo-brand.md))
+
+Marca ShowmElo (`showmelo.site`): nombre, logo, íconos, imagen para compartir y paleta oficial en la web. Cambio *patch*: sin cambios de DTOs ni rutas.
+
+### Cambiado
+- `[NOMBRE_PRODUCTO]` → ShowmElo en specs y stub. Ejemplos de dominio de producción → `showmelo.site` / `render.showmelo.site`.
+- Paleta de la web: tokens `brand-*` (Violet / Lavender) e `ink-*` (Obsidian / Graphite), decisión D-17.
+
 ## [0.8.0] — 2026-12-21 — ✅ APROBADO ([CR-009](change-requests/CR-009-name-fit-and-scale.md))
 
 El Riot ID se encoge para caber antes de recortarse, y su tamaño se elige con un deslizador. Cambio *minor*: campo nuevo con valor por defecto.

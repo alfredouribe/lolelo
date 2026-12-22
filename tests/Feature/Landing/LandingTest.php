@@ -29,6 +29,20 @@ it('renders the landing with platforms, templates and demo data (AC-006-01)', fu
             ->where('sampleVariables.rank_label', 'Platino II'));
 });
 
+it('ships the ShowmElo icons, manifest and share image (CR-010)', function (): void {
+    $this->get('/')->assertOk()
+        ->assertSee('/assets/images/svg/favicon.svg', false)
+        ->assertSee('rel="manifest" href="/site.webmanifest"', false)
+        ->assertSee('<meta name="theme-color" content="#0D0D14">', false)
+        ->assertSee('og.png', false);
+
+    $manifest = json_decode((string) file_get_contents(public_path('site.webmanifest')), true);
+    expect($manifest['name'])->toBe('ShowmElo')
+        ->and(public_path(ltrim($manifest['icons'][0]['src'], '/')))->toBeFile()
+        ->and(public_path('assets/images/svg/showmelo-horizontal-color-fondo-oscuro.svg'))->toBeFile()
+        ->and(public_path('assets/images/svg/simbolo-color.svg'))->toBeFile();
+});
+
 it('is also served to signed-in users (AC-006-08)', function (): void {
     $this->actingAs(User::factory()->create())->get('/')->assertOk();
 });

@@ -88,7 +88,7 @@ export default function TryItForm({
     };
 
     const input =
-        'rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none disabled:opacity-60';
+        'rounded-lg border border-ink-700 bg-ink-900 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none disabled:opacity-60';
 
     return (
         <form onSubmit={submit} noValidate className="flex flex-col gap-5" aria-busy={submitting}>
@@ -175,17 +175,17 @@ export default function TryItForm({
                 <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-2.5 text-sm font-semibold text-neutral-950 hover:bg-amber-400 disabled:opacity-70"
+                    className="bg-brand-500 text-ink-950 hover:bg-brand-400 inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold disabled:opacity-70"
                 >
                     {submitting && (
                         <span
                             aria-hidden="true"
-                            className="h-4 w-4 animate-spin rounded-full border-2 border-neutral-950/30 border-t-neutral-950"
+                            className="border-ink-950/30 border-t-ink-950 h-4 w-4 animate-spin rounded-full border-2"
                         />
                     )}
                     {submitting ? t('landing.trySubmitting') : t('landing.trySubmit')}
                 </button>
-                <p id={ids.trust} className="text-xs text-neutral-400">
+                <p id={ids.trust} className="text-ink-400 text-xs">
                     {t('landing.tryTrust')}
                 </p>
             </div>
