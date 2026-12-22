@@ -21,6 +21,7 @@ function payload(over: Partial<WidgetRenderData> = {}): WidgetRenderData {
         variables: null,
         pollIntervalSeconds: 45,
         serverTime: '2026-12-20T12:00:00Z',
+        brand: { name: 'lolelo', host: 'lolelo.gg', everySeconds: 300, showSeconds: 3 },
         customHtml: null,
         customCss: null,
         customHash: null,

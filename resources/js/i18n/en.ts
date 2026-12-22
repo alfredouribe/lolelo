@@ -135,6 +135,7 @@ const en: Messages = {
     'obs.step1': 'In OBS, add a "Browser" source.',
     'obs.step2': 'Paste the URL and use :width × :height px.',
     'obs.step3': 'Leave "Shutdown source when not visible" unchecked.',
+    'obs.brand': 'Now and then the widget turns around for a few seconds and shows “:app · :host”.',
     'obs.private': 'Anyone with this URL can see the widget; do not share it in chat.',
     'obs.regenerate': 'Regenerate URL',
     'obs.regenerating': 'Regenerating…',

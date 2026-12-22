@@ -1,9 +1,10 @@
+import { usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 import ConfirmDialog from '@/Components/ConfirmDialog';
 import { useT } from '@/i18n';
 import { OBS_SIZE, SCALE } from '@/render/templates';
-import type { TemplateSlug, WidgetSize } from '@/types/generated';
+import type { SharedPropsData, TemplateSlug, WidgetSize } from '@/types/generated';
 
 import CopyButton from './CopyButton';
 
@@ -20,7 +21,10 @@ type Props = {
 /** Public URL + OBS Browser Source instructions with a size suggestion (AC-004-09). */
 export default function ObsUrlPanel({ url, slug, size, onRegenerate, regenerating = false }: Props) {
     const t = useT();
+    const { appName } = usePage<SharedPropsData>().props;
     const [confirming, setConfirming] = useState(false);
+    // The render shows APP_NAME · host now and then (CR-008); the editor runs on that same host.
+    const host = window.location.hostname.replace(/^www\./, '');
     const width = slug ? Math.round(OBS_SIZE[slug].width * SCALE[size]) : 1920;
     const height = slug ? Math.round(OBS_SIZE[slug].height * SCALE[size]) : 1080;
 
@@ -45,6 +49,7 @@ export default function ObsUrlPanel({ url, slug, size, onRegenerate, regeneratin
                 <li>{t(slug ? 'obs.step2' : 'obs.step2Custom', { width, height })}</li>
                 <li>{t('obs.step3')}</li>
             </ol>
+            <p className="text-xs text-neutral-400">{t('obs.brand', { app: appName, host })}</p>
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs text-neutral-500">{t('obs.private')}</p>
                 {onRegenerate && (

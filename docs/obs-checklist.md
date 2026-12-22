@@ -65,3 +65,14 @@ En OBS Studio:
 Si (a), (b) o (d) fallan en OBS pero pasan en Chrome con la misma URL, anotar la versión de OBS
 (Ayuda → Acerca de) y el error de la consola: la alternativa prevista (Q-009-2) es servir el
 documento del iframe desde una ruta propia (`render.frame`) con su propia CSP.
+
+## Firma que gira — CR-008 (AC-005-16)
+
+Para probar rápido, en `.env`: `RENDER_BRAND_EVERY=30` y `RENDER_BRAND_SHOW=10` (y `php artisan config:clear`).
+
+- [ ] En un múltiplo de 30 s (`:00` o `:30`) el widget da media vuelta y muestra «nombre · host».
+- [ ] La cara de atrás tiene el tamaño, la fuente y los colores del widget (prueba una plantilla con fondo y otra transparente).
+- [ ] El giro se ve en 3D (no un parpadeo) en el navegador de OBS.
+- [ ] Un widget de código muestra la pastilla neutra arriba a la izquierda.
+- [ ] Dos fuentes con widgets distintos giran a la vez.
+- [ ] Volver a los valores de producción: quitar las dos líneas de `.env` (300 s / 3 s).

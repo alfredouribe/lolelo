@@ -6,6 +6,7 @@ namespace App\Render;
 
 use App\CustomCode\CustomRenderCache;
 use App\Data\Enums\WidgetStatus;
+use App\Data\Render\RenderBrandData;
 use App\Data\Render\WidgetRenderData;
 use App\Models\Widget;
 use App\Stats\StatsReader;
@@ -101,6 +102,7 @@ final class WidgetRenderer
                 default => $poll['normal'],
             },
             serverTime: $serverTime->format('Y-m-d\TH:i:s\Z'),
+            brand: RenderBrandData::fromConfig(),
             customHtml: $customHtml,
             customCss: $snapshot->isCustom() && $withCss ? ($snapshot->customCss ?? '') : null,
             customHash: $customHtml !== null ? sha1($customHtml) : null,

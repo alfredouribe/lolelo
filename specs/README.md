@@ -24,11 +24,11 @@ Fuente de verdad del proyecto (Spec-Driven Development). Si el código y una spe
 |---|---|---|
 | [constitution.md](constitution.md) | Principios no negociables | ✅ Aprobado v0.1.0 |
 | [glossary.md](glossary.md) | Términos del dominio | ✅ Aprobado v0.1.0 |
-| [data-model.md](data-model.md) | Entidades, columnas, índices, relaciones | ✅ Aprobado v0.6.0 |
+| [data-model.md](data-model.md) | Entidades, columnas, índices, relaciones | ✅ Aprobado v0.7.0 |
 | [contract.md](contract.md) | Rutas, props Inertia, endpoints JSON, errores (Fases 1–2) | ✅ Aprobado v0.3.0 |
 | [decisions.md](decisions.md) | Decisiones de arquitectura | ✅ Aprobado v0.1.0 |
 | [CHANGELOG.md](CHANGELOG.md) | Historial de versiones del contrato y las specs | — |
-| [change-requests/](change-requests/) | Solicitudes de cambio al contrato | CR-001 en pausa (magic link) · CR-002 ✅ aplicado en v0.2.0 (jugador dentro del widget) · CR-004 ✅ v0.3.0 (modo código) · CR-005 ✅ v0.4.0 (8 templates y 8 starters) · CR-006 ✅ v0.5.0 (14 templates y 14 starters) · CR-007 ✅ v0.6.0 (landing es/en según el navegador) |
+| [change-requests/](change-requests/) | Solicitudes de cambio al contrato | CR-001 en pausa (magic link) · CR-002 ✅ aplicado en v0.2.0 (jugador dentro del widget) · CR-004 ✅ v0.3.0 (modo código) · CR-005 ✅ v0.4.0 (8 templates y 8 starters) · CR-006 ✅ v0.5.0 (14 templates y 14 starters) · CR-007 ✅ v0.6.0 (landing es/en según el navegador) · CR-008 ✅ v0.7.0 (firma que gira en el overlay) |
 
 ### Features
 
@@ -41,7 +41,7 @@ Columnas: **S** spec · **P** plan · **T** tasks escritos — **Apr** aprobada 
 | ~~002~~ | [~~riot-account-link~~](features/002-riot-account-link/spec.md) | — | ⛔ Retirada (CR-002: fusionada en 003/004) | — | — | — | — | — | — | — | — | — |
 | 003 | [riot-data-sync](features/003-riot-data-sync/spec.md) | 1 | 🚧 Implementada (verificada con API real; falta production key) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 22/23 |
 | 004 | [widgets-templates](features/004-widgets-templates/spec.md) | 1 | 🚧 Implementada, en `main` (14 templates tras CR-005/006; diseño pendiente de visto bueno) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 28/29 |
-| 005 | [public-render](features/005-public-render/spec.md) | 1 | 🚧 Implementada, en `main` (falta pasada manual en OBS) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 18/19 |
+| 005 | [public-render](features/005-public-render/spec.md) | 1 | 🚧 Implementada, en `main` (falta pasada manual en OBS, incluye el giro de CR-008) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 18/19 |
 | 006 | [landing-preview](features/006-landing-preview/spec.md) | 1 | 🚧 Implementada, en `main` (hero rehecho por CR-003; es/en según el navegador por CR-007; textos provisionales; Lighthouse 82, re-medir) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 16/18 |
 | 007 | [custom-code-editor](features/007-custom-code-editor/spec.md) | 2 | 🚧 Implementada, en `main` (render custom probado en OBS por el dueño 2026-12-21) | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☑ | ☐ | 20/20 |
 | 008 | [template-engine](features/008-template-engine/spec.md) | 2 | 🚧 Implementada, en `main` | ☑ | ☑ | ☑ | ☑ | ☑ | — | ☑ | ☐ | 10/10 |

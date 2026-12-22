@@ -163,6 +163,12 @@ name: string,
 locale: Locale,
 };
 export type Queue = 'RANKED_SOLO_5x5' | 'RANKED_FLEX_SR';
+export type RenderBrandData = {
+name: string,
+host: string,
+everySeconds: number,
+showSeconds: number,
+};
 export type RiotRegion = 'americas' | 'europe' | 'asia' | 'sea';
 export type SharedPropsData = {
 appName: string,
@@ -274,6 +280,7 @@ status: WidgetStatus,
 variables: WidgetVariablesData | null,
 pollIntervalSeconds: number,
 serverTime: string,
+brand: RenderBrandData,
 customHtml: string | null,
 customCss: string | null,
 customHash: string | null,

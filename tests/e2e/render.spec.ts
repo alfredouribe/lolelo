@@ -81,3 +81,20 @@ test('?bg=checker paints a checkerboard to test in a browser (Q-005-2)', async (
     const image = await page.evaluate(() => getComputedStyle(document.body).backgroundImage);
     expect(image).toContain('conic-gradient');
 });
+
+test('turns around now and then and shows the site signature (CR-008)', async ({ page }) => {
+    // Two seconds before a 5-minute mark (also a 30-second mark, the local test value).
+    await page.clock.install({ time: new Date('2026-12-21T12:04:58Z') });
+    await page.goto(widgetUrl('?template=card'));
+    await expect(page.locator('[data-template="card"]')).toBeVisible();
+    await expect(page.locator('[data-brand]')).toHaveCount(0);
+
+    await page.clock.runFor(2_700);
+    const face = page.locator('[data-brand]');
+    await expect(face).toBeVisible();
+    await expect(face).toContainText('·');
+
+    // Gone after the hold (at most 10 s locally) and the turn back.
+    await page.clock.runFor(12_000);
+    await expect(face).toHaveCount(0);
+});

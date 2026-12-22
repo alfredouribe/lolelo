@@ -27,6 +27,8 @@ final class WidgetRenderData extends Data
         /** 30..60 normally, 5 while pending, 300 when disabled. */
         public int $pollIntervalSeconds,
         public string $serverTime,
+        /** Site signature shown by the brand flip (CR-008). */
+        public RenderBrandData $brand,
         /** Custom-code widgets only (CR-004): rendered body, sanitized again (009). Null if pending/disabled. */
         public ?string $customHtml = null,
         /** Custom-code widgets only, and only in render.show (always null in render.data). */
